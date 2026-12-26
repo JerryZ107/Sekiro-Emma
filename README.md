@@ -1,16 +1,16 @@
 # 永真 Mod · 防反与 3 秒吐纳
 
-当前本地快照使用 EndureAttack 处理左右滑步、蹁跹和收刀十字斩的防反起手。吐纳持续 3 秒，2.024 秒时触发回血，期间仍可防反。
+当前本地快照使用 EndureAttack 处理左右滑步、蹁跹和收刀十字斩的防反起手。吐纳持续 3 秒，2.024 秒时触发回血，期间仍可防反。收刀十字斩（3060）与后撤收刀十字斩（3080）共用吐纳判定，玩家出刀时优先快速十字斩。
 
 | 仓库文件 | 相对游戏目录的安装路径 |
 | --- | --- |
 | endure/ai.dcx | mods/script/aicommon.luabnd.dcx |
-| breath3/ani.dcx | mods/chr/c7400.anibnd.dcx |
-| breath3/dinput8_Emma.dll | dinput8_Emma.dll |
+| sheath3060/ani.dcx | mods/chr/c7400.anibnd.dcx |
+| sheath3060/dinput8_Emma.dll | dinput8_Emma.dll |
 
 退出游戏后再替换文件。Git 切换版本不会自动修改游戏目录。根目录的 Install-pauseonly.cmd 等脚本用于历史版本。
 
-AI 源码和测试在 endure，动画重定时脚本、DLL 源码和测试在 breath3。修改动画时同步检查 chain.inc 的回血触发时间。从仓库根目录运行 python -m breath3.retime 和 lua.exe endure/test.lua，在 breath3 目录运行 build.cmd。打包使用 PowerShell 7 和 SoulsFormats。仓库含本地游戏资源，仅供本机使用。
+AI 源码和测试在 endure。收刀事件、DLL 源码和测试在 sheath3060。以 breath3 的 3 秒吐纳资源为基础，从仓库根目录运行 python -m sheath3060.add 和 lua.exe endure/test.lua，在 sheath3060 目录运行 pack.ps1 和 build.cmd。打包使用 PowerShell 7 和 SoulsFormats。仓库含本地游戏资源，仅供本机使用。
 
 ## 历史版本 · 停顿期反击版
 
