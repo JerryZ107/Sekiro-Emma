@@ -1,0 +1,8 @@
+*.obj
+*.log
+*.bak
+*.pdb
+__pycache__/
+sample.csv
+test.exe
+luac.out

@@ -1,0 +1,13 @@
+# 永真 Mod · 停顿期反击版
+
+本地快照保留当前安装文件、源代码、测试和上一版回退资源。蹁跹 3061 仅在 0.6 秒至 1.2 秒前的停顿期响应玩家攻击，切换到 3075。原版和快速版均保留后两段变招。AI 采用 breath45 版本。
+
+| 仓库文件 | 相对游戏目录的安装路径 |
+| --- | --- |
+| breath45/ai.dcx | mods/script/aicommon.luabnd.dcx |
+| pauseonly/ani.dcx | mods/chr/c7400.anibnd.dcx |
+| pauseonly/dinput8_Emma.dll | dinput8_Emma.dll |
+
+仓库位于游戏目录下的 `mods1/EmmaTest`。退出游戏后，`Install-pauseonly.cmd` 从 breath45 版升级，`Back-to-breath45.cmd` 回退。脚本会检查已有文件的哈希。Git 切换版本不会自动修改游戏安装目录。
+
+AI 源码和测试在 `breath45`，动画事件、DLL 源码和测试在 `pauseonly`。短版动作生成脚本在 `instant/clip.py`。构建依赖本机 Lua 5.0.3、Python、NumPy、SciPy、VS 2022、MinHook 和 SoulsFormats。仓库含本地游戏资源，仅供本机使用。
