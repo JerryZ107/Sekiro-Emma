@@ -12,3 +12,5 @@ breath45/logic.lua binary
 endure/ai.lua binary
 endure/logic.lua binary
 confirm/logic.lua binary
+horizontal/ai.lua binary
+horizontal/logic.lua binary

@@ -2,15 +2,17 @@
 
 当前本地快照使用 EndureAttack 处理左右滑步、蹁跹和收刀十字斩的防反起手。吐纳持续 3 秒，2.024 秒时触发回血，期间仍可防反。收刀十字斩（3060）与后撤收刀十字斩（3080）共用吐纳判定，玩家出刀时优先快速十字斩。
 
+防反时识别到水平斩、手里剑追斩、爆竹追斩、机关斧横扫或长枪追斩的标记后，左右滑步的 20% 概率转给原版防反。EmmaCombat.csv 中的 SWEEP 记录命中的标记。
+
 | 仓库文件 | 相对游戏目录的安装路径 |
 | --- | --- |
-| endure/ai.dcx | mods/script/aicommon.luabnd.dcx |
+| horizontal/ai.dcx | mods/script/aicommon.luabnd.dcx |
 | sheath3060/ani.dcx | mods/chr/c7400.anibnd.dcx |
-| sheath3060/dinput8_Emma.dll | dinput8_Emma.dll |
+| horizontal/dinput8_Emma.dll | dinput8_Emma.dll |
 
 退出游戏后再替换文件。Git 切换版本不会自动修改游戏目录。根目录的 Install-pauseonly.cmd 等脚本用于历史版本。
 
-AI 源码和测试在 endure。收刀事件、DLL 源码和测试在 sheath3060。以 breath3 的 3 秒吐纳资源为基础，从仓库根目录运行 python -m sheath3060.add 和 lua.exe endure/test.lua，在 sheath3060 目录运行 pack.ps1 和 build.cmd。打包使用 PowerShell 7 和 SoulsFormats。仓库含本地游戏资源，仅供本机使用。
+AI、DLL 源码和测试在 horizontal。使用 Lua 5.0.3 从仓库根目录依次运行 `luac.exe -s -o horizontal/ai.luac horizontal/Parry.lua`、`python horizontal/splice.py` 和 `lua.exe horizontal/test.lua`，在 horizontal 目录运行 pack.ps1 和 build.cmd。动画包沿用 sheath3060。打包使用 PowerShell 7 和 SoulsFormats。仓库含本地游戏资源，仅供本机使用。
 
 ## 历史版本 · 停顿期反击版
 
