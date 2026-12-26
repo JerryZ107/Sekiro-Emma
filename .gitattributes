@@ -9,3 +9,6 @@
 reaction/common.lua binary
 breath45/ai.lua binary
 breath45/logic.lua binary
+endure/ai.lua binary
+endure/logic.lua binary
+confirm/logic.lua binary

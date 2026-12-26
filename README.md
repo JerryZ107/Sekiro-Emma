@@ -1,4 +1,18 @@
-# 永真 Mod · 停顿期反击版
+# 永真 Mod · 防反与 3 秒吐纳
+
+当前本地快照使用 EndureAttack 处理左右滑步、蹁跹和收刀十字斩的防反起手。吐纳持续 3 秒，2.024 秒时触发回血，期间仍可防反。
+
+| 仓库文件 | 相对游戏目录的安装路径 |
+| --- | --- |
+| endure/ai.dcx | mods/script/aicommon.luabnd.dcx |
+| breath3/ani.dcx | mods/chr/c7400.anibnd.dcx |
+| breath3/dinput8_Emma.dll | dinput8_Emma.dll |
+
+退出游戏后再替换文件。Git 切换版本不会自动修改游戏目录。根目录的 Install-pauseonly.cmd 等脚本用于历史版本。
+
+AI 源码和测试在 endure，动画重定时脚本、DLL 源码和测试在 breath3。修改动画时同步检查 chain.inc 的回血触发时间。从仓库根目录运行 python -m breath3.retime 和 lua.exe endure/test.lua，在 breath3 目录运行 build.cmd。打包使用 PowerShell 7 和 SoulsFormats。仓库含本地游戏资源，仅供本机使用。
+
+## 历史版本 · 停顿期反击版
 
 本地快照保留当前安装文件、源代码、测试和上一版回退资源。蹁跹 3061 仅在 0.6 秒至 1.2 秒前的停顿期响应玩家攻击，切换到 3075。原版和快速版均保留后两段变招。AI 采用 breath45 版本。
 
