@@ -1,0 +1,23 @@
+// Only a live 3040 frame acknowledges a request. Replanning can discard subgoals.
+struct PendingBreath {
+ int reason=0,tries=0;
+ ULONGLONG until=0,next=0;
+ void request(int value,ULONGLONG now){
+  if(reason && now<=until && reason<=value)return;
+  reason=value;tries=1;next=now+180;until=now+(value==3?2100:3500);
+  record("BREATH_REQUEST,reason=%d",value);
+ }
+ void frame(ULONGLONG now){
+  if(reason)record("BREATH_START,reason=%d;tries=%d;time=%llu",reason,tries,now);
+  *this={};
+ }
+ int check(ULONGLONG now,bool planning){
+  if(!reason)return 0;
+  if(now>until){record("BREATH_EXPIRED,reason=%d",reason);*this={};return 0;}
+  if(now<next && !planning)return -1;
+  ++tries;next=now+220;
+  record("BREATH_RETRY,reason=%d;tries=%d",reason,tries);
+  return reason;
+ }
+};
+static PendingBreath pendingBreath;
