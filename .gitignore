@@ -6,3 +6,7 @@ __pycache__/
 sample.csv
 test.exe
 luac.out
+
+.code-review-graph/
+/chr/_DSAS_CACHE/
+/chr/_DSAS_TEMP/

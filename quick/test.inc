@@ -1,0 +1,115 @@
+#include <vector>
+static void traceTest(){
+ QueryPerformanceFrequency(&freq);QueryPerformanceCounter(&startQ);
+ logfile=fopen("sample.csv","w");assert(logfile);
+ std::vector<unsigned char> player(0x2100),actor(0x2100),bag(0x100),ta(0x110),data(0x200),table(0x100),rows(72*5),payload(48*5),world(0x100);
+ Ptr w=(Ptr)world.data();base=(Ptr)&w-0x3D7A1E0;
+ *(Ptr*)(w+0x88)=(Ptr)player.data();
+ *(Ptr*)(actor.data()+0x1ff8)=(Ptr)bag.data();
+ *(Ptr*)(bag.data()+0x10)=(Ptr)ta.data();
+ *(Ptr*)(bag.data()+0x18)=(Ptr)data.data();
+ *(Ptr*)(ta.data()+0x10)=(Ptr)table.data();
+ *(int*)(data.data()+0x130)=*(int*)(data.data()+0x134)=1000;
+ *(int*)(table.data()+0x68)=5;*(Ptr*)(table.data()+0x70)=(Ptr)rows.data();
+ int ids[]={3040,3061,3080,5202,5203},sizes[]={29,77,72,31,30};
+ for(int i=0;i<5;i++){
+  *(int*)(rows.data()+72*i+48)=ids[i];*(Ptr*)(rows.data()+72*i+8)=(Ptr)(payload.data()+48*i);
+  *(int*)(payload.data()+48*i+32)=sizes[i];
+ }
+ number0=[](Ptr,int){return 0.f;};
+ tick0=[](int id,float a,float b,float,Ptr){int jt=8;Cursor c={id==5202?0u:1u,0,&jt,a,b,1,0};inspectEvent(&c);};
+ set0=[](Ptr d,int v){*(int*)(d+0x130)=v;};
+ number(1,740000);number(1,740106);number(1,755202);
+ tick(5202,0,.0167f,1.8f,(Ptr)actor.data());tick(3001,.1f,.1167f,1.f,(Ptr)player.data());
+ setHP((Ptr)data.data(),900);
+ tick(8000,0,.0167f,.7f,(Ptr)actor.data());
+ assert(previousHP==900 && !lost && count>=10);
+ drain();fclose(logfile);
+}
+static void chainTest(){
+ Chain c;
+ c.frame(3061,1.62f,1.64f,10);assert(c.read(11)==3061);
+ c.frame(3061,1.73f,1.75f,20);c.frame(8604,0,.016f,36);assert(!c.pending);
+ c.frame(3061,2.56f,2.58f,100);c.frame(8601,0,.016f,116);assert(!c.pending);
+ c.frame(3061,2.56f,2.58f,200);c.frame(8604,0,.016f,216);assert(c.pending);
+ c.frame(5202,0,.016f,500);c.frame(3061,0,.016f,800);
+ c.frame(3061,2.46f,2.48f,3000);assert(c.read(3005)==3067 && !c.read(3200));
+ c.frame(3061,0,.016f,5000);c.frame(3061,2.46f,2.48f,7500);assert(c.read(7505)==3061);
+ c.frame(3080,1.66f,1.68f,9500);assert(c.read(9501)==3080);
+ for(int fps:{30,60,90,120}){
+  Chain fresh;int draws=0;
+  for(int i=0;i<fps*3;i++){
+   fresh.frame(3061,float(i)/fps,float(i+1)/fps,1000+i*1000/fps);
+   if(fresh.stage){assert(fresh.stage==3061);draws++;fresh.stage=0;}
+  }
+  assert(draws==2);
+ }
+ puts("two synchronized dance windows at 30/60/90/120 fps passed");
+}
+static void recoveryTest(){
+ Recovery r;
+ int total=0;
+ for(int j=0;j<2;++j){
+  assert(!r.advance(3040,1.01f,1.03f,100,12345));
+  for(int i=1;i<=3200;++i){
+   int x=r.advance(3000,0,.01f,100+10*i,12345);
+   assert((x>0)==(i%200==0 && i<=3000));
+   assert(!r.advance(41010,0,.01f,100+10*i,12345));
+   total+=x;
+  }
+  assert(total==12345*15/100);total=0;
+ }
+ r.advance(3040,1.01f,1.03f,40000,1000);
+ for(int j=1;j<=19;++j)assert(!r.advance(0,0,.1f,40000+j*100,1000));
+ r.advance(3040,1.01f,1.03f,42000,1000);
+ assert(!r.advance(0,0,.1f,42100,1000));
+ assert(!r.advance(0,0,.1f,65000,1000));
+ assert(r.elapsed==100 && !r.pulses);
+ int mock[128]={};Ptr d=(Ptr)mock;emmaData=d;
+ mock[0x130/4]=995;mock[0x134/4]=1000;
+ healReady=true;restorePulse(d,10);assert(mock[0x130/4]==1000);
+ mock[0x130/4]=0;restorePulse(d,10);assert(!mock[0x130/4]);
+ for(int id:{5201,5202,5203}){
+  Chain state;state.frame(id,0,.01f,100);
+  state.frame(id,.49f,.61f,200);assert(state.read(220)==id);
+ }
+ Chain forced;forced.reserveUntil=600;forced.frame(5201,0,.01f,100);
+ forced.frame(5201,.59f,.61f,700);assert(forced.read(710)==5204);
+ puts("15 ticks, overwrite, pause, HP cap, death and step reservations passed");
+}
+static void sixTest(){
+ Retreat r;
+ for(int n=0;n<40;n++){
+  r.sample(3,0,-n*.1f,0,0,0,1000+n*40);
+  assert(!r.take(1000+n*40));
+ }
+ r={};
+ for(int n=0;n<40;n++){
+  r.sample(3+n*.08f,0,0,0,1,0,3000+n*40);
+  assert(r.take(3000+n*40)==(n==1));
+ }
+ for(int n=0;n<10;n++)r.sample(6.12f,0,0,0,0,0,4600+n*40);
+ r.sample(6.2f,0,0,0,1,0,5000);assert(r.take(5000));
+ r={};r.sample(3,0,0,0,0,0,1000);
+ r.sample(3.3f,0,0,0,0,0,1040);assert(!r.take(1040));
+ r.sample(3.5f,0,.3f,0,1,0,1080);assert(!r.take(1080));
+ r.sample(3.5f,0,0,0,1,0,1120);assert(!r.take(1120));
+ puts("Emma retreat, forced motion, pursuit, continuous retreat and restart passed");
+ Chain c;
+ c.frame(3015,.79f,.81f,10);assert(c.read(15)==-1);
+ c.frame(3016,.99f,1.01f,570);assert(c.read(580)==-1);
+ c.upper=-1;c.upperUntil=5500;
+ c.frame(3061,2.48f,2.50f,800);
+ c.frame(3015,0,.0167f,810);
+ c.frame(3015,.78333f,.80000f,1610);
+ assert(c.read(1620)==3015);
+ c.frame(3015,1.f,1.01666f,1826);
+ assert(c.continuation(1826)==3015);
+ c.frame(3016,0,.01667f,1830);
+ c.frame(3016,.99f,1.01f,2830);
+ assert(c.read(2840)==3016 && c.continuation(2840)==3016);
+ c.frame(3019,0,.0167f,2850);assert(!c.continuation(2851));
+ c.upper=-1;c.frame(3015,0,.01f,2900);c.frame(8010,0,.01f,3000);
+ assert(!c.continuation(3001));
+ puts("dance-only continuation, interruption and normal uppercut isolation passed");
+}

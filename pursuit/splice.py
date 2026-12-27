@@ -1,0 +1,33 @@
+from pathlib import Path
+from io import BytesIO
+def children(b):
+ f=BytesIO(b);f.seek(22)
+ def num(n=4):return int.from_bytes(f.read(n),'little')
+ def string():f.read(num(8))
+ def func():
+  start=f.tell()
+  string();f.read(8)
+  f.read(num()*4)
+  for _ in range(num()):string();f.read(8)
+  for _ in range(num()):string()
+  for _ in range(num()):
+   k=num(1)
+   if k==4:string()
+   elif k==3:f.read(8)
+   else:assert k==0
+  subs=[func() for _ in range(num())]
+  f.read(num()*4)
+  return start,f.tell(),subs
+ _,end,subs=func();assert end==len(b)
+ return subs
+b=Path('740000_battle.lua').read_bytes()
+p=Path('pursuit/ai.luac').read_bytes()
+assert b[:22]==p[:22]
+i,j,_=children(b)[37]
+u,v,_=children(p)[0]
+assert int.from_bytes(b[i+8:i+12],'little')==1442 and b[i:i+8]==p[u:u+8]==bytes(8)
+out=b[:i]+p[u:v]+b[j:]
+assert len(children(out))==70
+Path('pursuit/ai.lua').write_bytes(out)
+
+

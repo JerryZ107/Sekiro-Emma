@@ -1,0 +1,211 @@
+#include <share.h>
+#include <atomic>
+#include <cstdarg>
+#include <cstring>
+#include <cstddef>
+static LARGE_INTEGER freq,startQ;
+static SRWLOCK qlock=SRWLOCK_INIT;
+static char lines[4096][224],pending[4096][224];
+static unsigned count=0,lost=0;
+static void record(const char *fmt,...){
+ LARGE_INTEGER t;QueryPerformanceCounter(&t);
+ long long us=(t.QuadPart-startQ.QuadPart)*1000000LL/freq.QuadPart;
+ AcquireSRWLockExclusive(&qlock);
+ if(count<4096){
+  char* line=lines[count++];
+  int n=sprintf_s(line,224,"%lld,%lu,",us,GetCurrentThreadId());
+  va_list args;va_start(args,fmt);_vsnprintf_s(line+n,224-n,_TRUNCATE,fmt,args);va_end(args);
+ }else lost++;
+ ReleaseSRWLockExclusive(&qlock);
+}
+static void drain(){
+ AcquireSRWLockExclusive(&qlock);
+ unsigned n=count,drop=lost;count=lost=0;
+ memcpy(pending,lines,n*sizeof(lines[0]));
+ ReleaseSRWLockExclusive(&qlock);
+ if(logfile && (n||drop)){
+  for(unsigned i=0;i<n;i++)fprintf(logfile,"%s\n",pending[i]);
+  if(drop)fprintf(logfile,"# lost=%u\n",drop);
+  fflush(logfile);
+ }
+}
+#include "chain.inc"
+using Ptr=uintptr_t;
+template<class T> static T at(Ptr a){return *(const T*)a;}
+#include "retreat.inc"
+static std::atomic<Ptr> emmaData{0},activeTable{0};
+static std::atomic<int> previousHP{-1};
+static thread_local int currentActor=0,currentAnim=-1;
+static thread_local bool saw8=false;
+static Ptr lookup(Ptr table,int id){
+ int l=0,r=at<int>(table+0x68)-1;
+ Ptr rows=at<Ptr>(table+0x70);
+ if(!rows||r<0||r>100000)return 0;
+ while(l<=r){
+  int m=(l+r)/2;Ptr p=rows+m*0x48;
+  int key=at<int>(p+0x30);
+  if(key==id)return at<Ptr>(p+8);
+  if(key<id)l=m+1;else r=m-1;
+ }
+ return 0;
+}
+static bool fingerprint(Ptr table){
+ Ptr a=lookup(table,3061),b=lookup(table,3040),c=lookup(table,3080);
+ if(!a||!b||!c||!lookup(table,5202)||!lookup(table,5203))return false;
+ int na=at<int>(a+32),nb=at<int>(b+32),nc=at<int>(c+32);
+ if(na==77&&nb==29&&nc==72)return true;
+ return at<int>(table+0x68)==186 && lookup(table,3102)&&lookup(table,8500);
+}
+static int identify(Ptr chr,int id,Ptr &data,int &hp,int &maxhp){
+ __try{
+  if(!chr)return 0;
+  Ptr w=at<Ptr>(base+0x3D7A1E0);
+  if(w && chr==at<Ptr>(w+0x88))return 1;
+  Ptr bag=at<Ptr>(chr+0x1ff8);
+  if(!bag)return 0;
+  Ptr ta=at<Ptr>(bag+0x10);
+  if(!ta)return 0;
+  Ptr table=at<Ptr>(ta+0x10);
+  if(!table)return 0;
+  data=at<Ptr>(bag+0x18);
+  if(!data)return 0;
+  if(table!=activeTable.load()||data!=emmaData.load()){
+   if(!fingerprint(table))return 0;
+   AcquireSRWLockExclusive(&chainLock);chain={};recovery={};retreat={};ReleaseSRWLockExclusive(&chainLock);
+   wolfStrike=attackUntil=guardUntil=breathUntil=sheathUntil=0;activeTable=table;emmaData=data;previousHP=-1;
+   record("EMMA,table=%d;events3061=%d",at<int>(table+0x68),at<int>(lookup(table,3061)+32));
+  }
+  hp=at<int>(data+0x130);maxhp=at<int>(data+0x134);
+  return 2;
+ }__except(EXCEPTION_EXECUTE_HANDLER){return 0;}
+}
+static void health(int hp,int maxhp,const char* src){
+ int old=previousHP.exchange(hp);
+ if(old!=hp)record("HP,source=%s;old=%d;new=%d;max=%d",src,old,hp,maxhp);
+}
+using SetHP=void(*)(Ptr,int);
+static SetHP set0;
+static std::atomic<bool> healReady{false};
+static void restorePulse(Ptr data,int amount){
+ if(!amount||!healReady.load()||data!=emmaData.load())return;
+ __try{
+  int hp=at<int>(data+0x130),cap=at<int>(data+0x134);
+  if(hp>0 && hp<cap)set0(data,hp+(std::min)(amount,cap-hp));
+ }__except(EXCEPTION_EXECUTE_HANDLER){}
+}
+using Tick=void(*)(int,float,float,float,Ptr);
+static Tick tick0;
+static std::atomic<bool> tickSeen{false};
+static void tick(int id,float a,float b,float duration,Ptr chr){
+ if(!tickSeen.exchange(true))record("TICK_FIRST,id=%d",id);
+ Ptr data=0;int hp=-1,maximum=-1;
+ int who=identify(chr,id,data,hp,maximum);
+ int parent=currentActor,oldAnim=currentAnim;bool old8=saw8;
+ currentActor=who;currentAnim=id;saw8=false;
+ if(who==1 && b>a && emmaData.load()){
+  auto now=GetTickCount64();
+  observeWolf(id,now);
+  if(a<.025f && ((id>=50300000&&id<=50300111)||(id>=50301000&&id<=50302111)||
+       (id>=50313000&&id<=50315100)))wolfStrike=now;
+ }
+ if(who==2){
+  AcquireSRWLockExclusive(&chainLock);
+  int amount=0;
+  if(hp<=0){chain={};recovery={};retreat={};}
+  else {
+   auto now=GetTickCount64();
+   if(b>a && id<40000){
+    if(id==3040)breathUntil=now+120;
+    sheathUntil=id==3080?now+80:0;
+   }
+   if(b>a)sampleRetreat(chr,now);
+   chain.frame(id,a,b,now);
+   amount=recovery.advance(id,a,b,now,maximum);
+  }
+  ReleaseSRWLockExclusive(&chainLock);
+  health(hp,maximum,"frame");
+  restorePulse(data,amount);
+ }
+ tick0(id,a,b,duration,chr);
+ if(who==2)record("FRAME,id=%d;a=%.5f;b=%.5f;dur=%.4f;hp=%d;event8=%d",id,a,b,duration,hp,int(saw8));
+ if(who==1 && emmaData.load() && (a<0.04f||id>=3000))record("WOLF,id=%d;a=%.4f;b=%.4f",id,a,b);
+ currentActor=parent;currentAnim=oldAnim;saw8=old8;
+}
+static void setHP(Ptr data,int value){
+ bool match=data && data==emmaData.load();
+ int before=match?at<int>(data+0x130):0;
+ set0(data,value);
+ if(match){
+  int now=at<int>(data+0x130);
+  if(before!=now)record("HP_WRITE,old=%d;new=%d;requested=%d",before,now,value);
+  health(now,at<int>(data+0x134),"setter");
+ }
+}
+using GetNum=float(*)(Ptr,int);
+static GetNum number0;
+static float number(Ptr ai,int key){
+ if(key==740091 || key==740092){
+  AcquireSRWLockExclusive(&chainLock);
+  bool selected=chain.route(GetTickCount64(),wolfStrike.load(),key==740092);
+  ReleaseSRWLockExclusive(&chainLock);
+  if(selected)record("SHORT,requested=1;parry=%d",int(key==740092));
+  return selected?1.f:0.f;
+ }
+ if(key==740098){
+  static std::atomic<bool> first{true};
+  if(first.exchange(false))record("RETREAT,update=1");
+  AcquireSRWLockExclusive(&chainLock);
+  bool ready=retreat.take(GetTickCount64());
+  float d=retreat.range;
+  ReleaseSRWLockExclusive(&chainLock);
+  if(ready)record("RETREAT,range=%.3f",d);
+  return ready?1.f:0.f;
+ }
+
+ if(key==740096 || key==740097){
+  AcquireSRWLockExclusive(&chainLock);
+  auto now=GetTickCount64();
+  if(key==740096){chain.upper=-1;chain.upperUntil=now+4800;}
+  int result=chain.continuation(now);
+  ReleaseSRWLockExclusive(&chainLock);
+  return float(result);
+ }
+ if(key==740093){attackUntil=GetTickCount64()+65;return 0;}
+ if(key==740094)return GetTickCount64()<=breathUntil.load()?1.f:0.f;
+ if(key==740095)return GetTickCount64()<=sheathUntil.load()?1.f:0.f;
+ if(key==745201){
+  AcquireSRWLockExclusive(&chainLock);
+  chain.reserveUntil=GetTickCount64()+600;
+  ReleaseSRWLockExclusive(&chainLock);
+  record("QUEUED,id=5201;follow=3040");
+  return 0.f;
+ }
+ if(key==740090){
+  AcquireSRWLockShared(&chainLock);
+  int stage=chain.read(GetTickCount64());
+  ReleaseSRWLockShared(&chainLock);
+  record("BRANCH,stage=%d",stage);
+  return float(stage);
+ }
+ if(key>=740000&&key<=755211){
+  if(key>=750000)record("CHOICE,id=%d",key-750000);
+  else if(key>=740101&&key<=740110)record("ROLL,value=%d",key-740100);
+  else if(key>=743000&&key<744000)record("QUEUED,id=%d",key-740000);
+  else if(key==740000)record("PARRY,check=1");
+  else record("SKIP,reason=%d",key-740000);
+ }
+ return number0(ai,key);
+}
+static void inspectEvent(Cursor* c){
+ __try{
+  if(!c||!currentActor)return;
+  if(currentActor==2 && c->type==0 && c->params && *(int*)c->params==8){
+   saw8=true;
+   record("EVENT8,id=%d;a=%.5f;b=%.5f;begin=%d;end=%d",currentAnim,c->from,c->to,int(c->begin),int(c->finish));
+  }
+  if(currentActor==1 && c->type==1 && c->begin && !c->finish)wolfStrike=GetTickCount64();
+  if(currentActor==1 && c->type==1 && !c->finish)attackUntil=GetTickCount64()+65;
+  if(currentActor==1 && emmaData.load() && c->type==1 && (c->begin||c->finish))
+   record("WOLF_ATTACK,id=%d;t=%.4f;begin=%d;end=%d",currentAnim,c->to,int(c->begin),int(c->finish));
+ }__except(EXCEPTION_EXECUTE_HANDLER){}
+}

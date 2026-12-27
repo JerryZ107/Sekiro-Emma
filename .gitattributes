@@ -14,3 +14,8 @@ endure/logic.lua binary
 confirm/logic.lua binary
 horizontal/ai.lua binary
 horizontal/logic.lua binary
+
+*.exe binary
+*.bin binary
+*/ai.lua binary
+*/logic.lua binary

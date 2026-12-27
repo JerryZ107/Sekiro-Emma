@@ -1,0 +1,4201 @@
+
+main <(none):0> (219 instructions, 876 bytes at 00000243BAB48930)
+0 params, 3 stacks, 0 upvalues, 0 locals, 74 constants, 70 functions
+	1	[-]	GETGLOBAL	0 0	; RegisterTableGoal
+	2	[-]	GETGLOBAL	1 1	; GOAL_Iseinomusume_740000_Battle
+	3	[-]	LOADK    	2 1	; "GOAL_Iseinomusume_740000_Battle"
+	4	[-]	CALL     	0 3 1
+	5	[-]	GETGLOBAL	0 2	; REGISTER_GOAL_NO_UPDATE
+	6	[-]	GETGLOBAL	1 1	; GOAL_Iseinomusume_740000_Battle
+	7	[-]	LOADBOOL 	2 1 0
+	8	[-]	CALL     	0 3 1
+	9	[-]	GETGLOBAL	0 3	; Goal
+	10	[-]	CLOSURE  	1 0	; 00000243BAB46740
+	11	[-]	SETTABLE 	0 254 1	; "Initialize" 
+	12	[-]	GETGLOBAL	0 3	; Goal
+	13	[-]	CLOSURE  	1 1	; 00000243BAB467C0
+	14	[-]	SETTABLE 	0 255 1	; "Activate" 
+	15	[-]	GETGLOBAL	0 3	; Goal
+	16	[-]	CLOSURE  	1 2	; 00000243BAB46840
+	17	[-]	SETTABLE 	0 256 1	; "Act01" 
+	18	[-]	GETGLOBAL	0 3	; Goal
+	19	[-]	CLOSURE  	1 3	; 00000243BAB468C0
+	20	[-]	SETTABLE 	0 257 1	; "Act02" 
+	21	[-]	GETGLOBAL	0 3	; Goal
+	22	[-]	CLOSURE  	1 4	; 00000243BAB4C180
+	23	[-]	SETTABLE 	0 258 1	; "Act03" 
+	24	[-]	GETGLOBAL	0 3	; Goal
+	25	[-]	CLOSURE  	1 5	; 00000243BAB4C400
+	26	[-]	SETTABLE 	0 259 1	; "Act04" 
+	27	[-]	GETGLOBAL	0 3	; Goal
+	28	[-]	CLOSURE  	1 6	; 00000243BAB4C680
+	29	[-]	SETTABLE 	0 260 1	; "Act05" 
+	30	[-]	GETGLOBAL	0 3	; Goal
+	31	[-]	CLOSURE  	1 7	; 00000243BAB4C7D0
+	32	[-]	SETTABLE 	0 261 1	; "Act06" 
+	33	[-]	GETGLOBAL	0 3	; Goal
+	34	[-]	CLOSURE  	1 8	; 00000243BAB4CA40
+	35	[-]	SETTABLE 	0 262 1	; "Act07" 
+	36	[-]	GETGLOBAL	0 3	; Goal
+	37	[-]	CLOSURE  	1 9	; 00000243BAB4CB60
+	38	[-]	SETTABLE 	0 263 1	; "Act08" 
+	39	[-]	GETGLOBAL	0 3	; Goal
+	40	[-]	CLOSURE  	1 10	; 00000243BAB4CD50
+	41	[-]	SETTABLE 	0 264 1	; "Act09" 
+	42	[-]	GETGLOBAL	0 3	; Goal
+	43	[-]	CLOSURE  	1 11	; 00000243BAB4CF40
+	44	[-]	SETTABLE 	0 265 1	; "Act10" 
+	45	[-]	GETGLOBAL	0 3	; Goal
+	46	[-]	CLOSURE  	1 12	; 00000243BAB4D0F0
+	47	[-]	SETTABLE 	0 266 1	; "Act11" 
+	48	[-]	GETGLOBAL	0 3	; Goal
+	49	[-]	CLOSURE  	1 13	; 00000243BAB4D6F0
+	50	[-]	SETTABLE 	0 267 1	; "Act12" 
+	51	[-]	GETGLOBAL	0 3	; Goal
+	52	[-]	CLOSURE  	1 14	; 00000243BAB4DF70
+	53	[-]	SETTABLE 	0 268 1	; "Act13" 
+	54	[-]	GETGLOBAL	0 3	; Goal
+	55	[-]	CLOSURE  	1 15	; 00000243BAB4E1F0
+	56	[-]	SETTABLE 	0 269 1	; "Act14" 
+	57	[-]	GETGLOBAL	0 3	; Goal
+	58	[-]	CLOSURE  	1 16	; 00000243BAB4E270
+	59	[-]	SETTABLE 	0 270 1	; "Act15" 
+	60	[-]	GETGLOBAL	0 3	; Goal
+	61	[-]	CLOSURE  	1 17	; 00000243BAB4DA70
+	62	[-]	SETTABLE 	0 271 1	; "Act16" 
+	63	[-]	GETGLOBAL	0 3	; Goal
+	64	[-]	CLOSURE  	1 18	; 00000243BAB4DFF0
+	65	[-]	SETTABLE 	0 272 1	; "Act17" 
+	66	[-]	GETGLOBAL	0 3	; Goal
+	67	[-]	CLOSURE  	1 19	; 00000243BAB4D5F0
+	68	[-]	SETTABLE 	0 273 1	; "Act18" 
+	69	[-]	GETGLOBAL	0 3	; Goal
+	70	[-]	CLOSURE  	1 20	; 00000243BAB4D470
+	71	[-]	SETTABLE 	0 274 1	; "Act19" 
+	72	[-]	GETGLOBAL	0 3	; Goal
+	73	[-]	CLOSURE  	1 21	; 00000243BAB4D770
+	74	[-]	SETTABLE 	0 275 1	; "Act20" 
+	75	[-]	GETGLOBAL	0 3	; Goal
+	76	[-]	CLOSURE  	1 22	; 00000243BAB4D370
+	77	[-]	SETTABLE 	0 276 1	; "Act21" 
+	78	[-]	GETGLOBAL	0 3	; Goal
+	79	[-]	CLOSURE  	1 23	; 00000243BAB4D9F0
+	80	[-]	SETTABLE 	0 277 1	; "Act22" 
+	81	[-]	GETGLOBAL	0 3	; Goal
+	82	[-]	CLOSURE  	1 24	; 00000243BAB4D3F0
+	83	[-]	SETTABLE 	0 278 1	; "Act23" 
+	84	[-]	GETGLOBAL	0 3	; Goal
+	85	[-]	CLOSURE  	1 25	; 00000243BAB4D4F0
+	86	[-]	SETTABLE 	0 279 1	; "Act24" 
+	87	[-]	GETGLOBAL	0 3	; Goal
+	88	[-]	CLOSURE  	1 26	; 00000243BAB4DE70
+	89	[-]	SETTABLE 	0 280 1	; "Act25" 
+	90	[-]	GETGLOBAL	0 3	; Goal
+	91	[-]	CLOSURE  	1 27	; 00000243BAB4DCF0
+	92	[-]	SETTABLE 	0 281 1	; "Act26" 
+	93	[-]	GETGLOBAL	0 3	; Goal
+	94	[-]	CLOSURE  	1 28	; 00000243BAB4DBF0
+	95	[-]	SETTABLE 	0 282 1	; "Act27" 
+	96	[-]	GETGLOBAL	0 3	; Goal
+	97	[-]	CLOSURE  	1 29	; 00000243BAB4DC70
+	98	[-]	SETTABLE 	0 283 1	; "Act28" 
+	99	[-]	GETGLOBAL	0 3	; Goal
+	100	[-]	CLOSURE  	1 30	; 00000243BAB4D570
+	101	[-]	SETTABLE 	0 284 1	; "Act29" 
+	102	[-]	GETGLOBAL	0 3	; Goal
+	103	[-]	CLOSURE  	1 31	; 00000243BAB4D7F0
+	104	[-]	SETTABLE 	0 285 1	; "Act30" 
+	105	[-]	GETGLOBAL	0 3	; Goal
+	106	[-]	CLOSURE  	1 32	; 00000243BAB4DAF0
+	107	[-]	SETTABLE 	0 286 1	; "Act31" 
+	108	[-]	GETGLOBAL	0 3	; Goal
+	109	[-]	CLOSURE  	1 33	; 00000243BAB4DDF0
+	110	[-]	SETTABLE 	0 287 1	; "Act40" 
+	111	[-]	GETGLOBAL	0 3	; Goal
+	112	[-]	CLOSURE  	1 34	; 00000243BAB4D870
+	113	[-]	SETTABLE 	0 288 1	; "Act41" 
+	114	[-]	GETGLOBAL	0 3	; Goal
+	115	[-]	CLOSURE  	1 35	; 00000243BAB4D8F0
+	116	[-]	SETTABLE 	0 289 1	; "Act42" 
+	117	[-]	GETGLOBAL	0 3	; Goal
+	118	[-]	CLOSURE  	1 36	; 00000243BAB4E070
+	119	[-]	SETTABLE 	0 290 1	; "Interrupt" 
+	120	[-]	GETGLOBAL	0 3	; Goal
+	121	[-]	CLOSURE  	1 37	; 00000243BAB4D970
+	122	[-]	SETTABLE 	0 291 1	; "Parry" 
+	123	[-]	GETGLOBAL	0 3	; Goal
+	124	[-]	CLOSURE  	1 38	; 00000243BAB4DB70
+	125	[-]	SETTABLE 	0 292 1	; "Damaged" 
+	126	[-]	GETGLOBAL	0 3	; Goal
+	127	[-]	CLOSURE  	1 39	; 00000243BAB4D670
+	128	[-]	SETTABLE 	0 293 1	; "ShootReaction" 
+	129	[-]	GETGLOBAL	0 3	; Goal
+	130	[-]	CLOSURE  	1 40	; 00000243BAB4E0F0
+	131	[-]	SETTABLE 	0 294 1	; "Kengeki_Activate" 
+	132	[-]	GETGLOBAL	0 3	; Goal
+	133	[-]	CLOSURE  	1 41	; 00000243BAB4DD70
+	134	[-]	SETTABLE 	0 295 1	; "Kengeki01" 
+	135	[-]	GETGLOBAL	0 3	; Goal
+	136	[-]	CLOSURE  	1 42	; 00000243BAB4E170
+	137	[-]	SETTABLE 	0 296 1	; "Kengeki02" 
+	138	[-]	GETGLOBAL	0 3	; Goal
+	139	[-]	CLOSURE  	1 43	; 00000243BAB54D70
+	140	[-]	SETTABLE 	0 297 1	; "Kengeki03" 
+	141	[-]	GETGLOBAL	0 3	; Goal
+	142	[-]	CLOSURE  	1 44	; 00000243BAB54970
+	143	[-]	SETTABLE 	0 298 1	; "Kengeki04" 
+	144	[-]	GETGLOBAL	0 3	; Goal
+	145	[-]	CLOSURE  	1 45	; 00000243BAB543F0
+	146	[-]	SETTABLE 	0 299 1	; "Kengeki05" 
+	147	[-]	GETGLOBAL	0 3	; Goal
+	148	[-]	CLOSURE  	1 46	; 00000243BAB54270
+	149	[-]	SETTABLE 	0 300 1	; "Kengeki06" 
+	150	[-]	GETGLOBAL	0 3	; Goal
+	151	[-]	CLOSURE  	1 47	; 00000243BAB54CF0
+	152	[-]	SETTABLE 	0 301 1	; "Kengeki07" 
+	153	[-]	GETGLOBAL	0 3	; Goal
+	154	[-]	CLOSURE  	1 48	; 00000243BAB55DF0
+	155	[-]	SETTABLE 	0 302 1	; "Kengeki08" 
+	156	[-]	GETGLOBAL	0 3	; Goal
+	157	[-]	CLOSURE  	1 49	; 00000243BAB55B70
+	158	[-]	SETTABLE 	0 303 1	; "Kengeki09" 
+	159	[-]	GETGLOBAL	0 3	; Goal
+	160	[-]	CLOSURE  	1 50	; 00000243BAB54DF0
+	161	[-]	SETTABLE 	0 304 1	; "Kengeki10" 
+	162	[-]	GETGLOBAL	0 3	; Goal
+	163	[-]	CLOSURE  	1 51	; 00000243BAB54E70
+	164	[-]	SETTABLE 	0 305 1	; "Kengeki11" 
+	165	[-]	GETGLOBAL	0 3	; Goal
+	166	[-]	CLOSURE  	1 52	; 00000243BAB55570
+	167	[-]	SETTABLE 	0 306 1	; "Kengeki12" 
+	168	[-]	GETGLOBAL	0 3	; Goal
+	169	[-]	CLOSURE  	1 53	; 00000243BAB54670
+	170	[-]	SETTABLE 	0 307 1	; "Kengeki13" 
+	171	[-]	GETGLOBAL	0 3	; Goal
+	172	[-]	CLOSURE  	1 54	; 00000243BAB557F0
+	173	[-]	SETTABLE 	0 308 1	; "Kengeki14" 
+	174	[-]	GETGLOBAL	0 3	; Goal
+	175	[-]	CLOSURE  	1 55	; 00000243BAB550F0
+	176	[-]	SETTABLE 	0 309 1	; "Kengeki20" 
+	177	[-]	GETGLOBAL	0 3	; Goal
+	178	[-]	CLOSURE  	1 56	; 00000243BAB55970
+	179	[-]	SETTABLE 	0 310 1	; "Kengeki21" 
+	180	[-]	GETGLOBAL	0 3	; Goal
+	181	[-]	CLOSURE  	1 57	; 00000243BAB55AF0
+	182	[-]	SETTABLE 	0 311 1	; "Kengeki22" 
+	183	[-]	GETGLOBAL	0 3	; Goal
+	184	[-]	CLOSURE  	1 58	; 00000243BAB55370
+	185	[-]	SETTABLE 	0 312 1	; "Kengeki23" 
+	186	[-]	GETGLOBAL	0 3	; Goal
+	187	[-]	CLOSURE  	1 59	; 00000243BAB54EF0
+	188	[-]	SETTABLE 	0 313 1	; "Kengeki30" 
+	189	[-]	GETGLOBAL	0 3	; Goal
+	190	[-]	CLOSURE  	1 60	; 00000243BAB55BF0
+	191	[-]	SETTABLE 	0 314 1	; "Kengeki31" 
+	192	[-]	GETGLOBAL	0 3	; Goal
+	193	[-]	CLOSURE  	1 61	; 00000243BAB55A70
+	194	[-]	SETTABLE 	0 315 1	; "Kengeki32" 
+	195	[-]	GETGLOBAL	0 3	; Goal
+	196	[-]	CLOSURE  	1 62	; 00000243BAB54BF0
+	197	[-]	SETTABLE 	0 316 1	; "Kengeki33" 
+	198	[-]	GETGLOBAL	0 3	; Goal
+	199	[-]	CLOSURE  	1 63	; 00000243BAB54A70
+	200	[-]	SETTABLE 	0 317 1	; "Kengeki40" 
+	201	[-]	GETGLOBAL	0 3	; Goal
+	202	[-]	CLOSURE  	1 64	; 00000243BAB541F0
+	203	[-]	SETTABLE 	0 318 1	; "Kengeki41" 
+	204	[-]	GETGLOBAL	0 3	; Goal
+	205	[-]	CLOSURE  	1 65	; 00000243BAB54F70
+	206	[-]	SETTABLE 	0 319 1	; "Kengeki42" 
+	207	[-]	GETGLOBAL	0 3	; Goal
+	208	[-]	CLOSURE  	1 66	; 00000243BAB55170
+	209	[-]	SETTABLE 	0 320 1	; "NoAction" 
+	210	[-]	GETGLOBAL	0 3	; Goal
+	211	[-]	CLOSURE  	1 67	; 00000243BAB55E70
+	212	[-]	SETTABLE 	0 321 1	; "ActAfter_AdjustSpace" 
+	213	[-]	GETGLOBAL	0 3	; Goal
+	214	[-]	CLOSURE  	1 68	; 00000243BAB55070
+	215	[-]	SETTABLE 	0 322 1	; "Update" 
+	216	[-]	GETGLOBAL	0 3	; Goal
+	217	[-]	CLOSURE  	1 69	; 00000243BAB559F0
+	218	[-]	SETTABLE 	0 323 1	; "Terminate" 
+	219	[-]	RETURN   	0 1 0
+
+function <(none):83> (1 instruction, 4 bytes at 00000243BAB46740)
+4 params, 4 stacks, 0 upvalues, 0 locals, 0 constants, 0 functions
+	1	[-]	RETURN   	0 1 0
+
+function <(none):91> (692 instructions, 2768 bytes at 00000243BAB467C0)
+3 params, 18 stacks, 0 upvalues, 0 locals, 137 constants, 0 functions
+	1	[-]	GETGLOBAL	3 0	; Init_Pseudo_Global
+	2	[-]	MOVE     	4 1 0
+	3	[-]	MOVE     	5 2 0
+	4	[-]	CALL     	3 3 1
+	5	[-]	SELF     	3 1 251	; "DeleteObserve"
+	6	[-]	LOADK    	5 2	; 0
+	7	[-]	CALL     	3 3 1
+	8	[-]	NEWTABLE 	3 0 0
+	9	[-]	NEWTABLE 	4 0 0
+	10	[-]	NEWTABLE 	5 0 0
+	11	[-]	GETGLOBAL	6 3	; Common_Clear_Param
+	12	[-]	MOVE     	7 3 0
+	13	[-]	MOVE     	8 4 0
+	14	[-]	MOVE     	9 5 0
+	15	[-]	CALL     	6 4 1
+	16	[-]	SELF     	6 1 254	; "GetDist"
+	17	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	18	[-]	CALL     	6 3 2
+	19	[-]	SELF     	7 1 256	; "GetExcelParam"
+	20	[-]	GETGLOBAL	9 7	; AI_EXCEL_THINK_PARAM_TYPE__thinkAttr_doAdmirer
+	21	[-]	CALL     	7 3 2
+	22	[-]	LOADK    	8 2	; 0
+	23	[-]	SELF     	9 1 258	; "HasSpecialEffectId"
+	24	[-]	GETGLOBAL	11 5	; TARGET_ENE_0
+	25	[-]	LOADK    	12 9	; 109031
+	26	[-]	CALL     	9 4 2
+	27	[-]	LOADBOOL 	10 1 0
+	28	[-]	EQ       	1 9 10
+	29	[-]	JMP      	0 7	; to 37
+	30	[-]	SELF     	9 1 258	; "HasSpecialEffectId"
+	31	[-]	GETGLOBAL	11 5	; TARGET_ENE_0
+	32	[-]	LOADK    	12 10	; 110125
+	33	[-]	CALL     	9 4 2
+	34	[-]	LOADBOOL 	10 1 0
+	35	[-]	EQ       	0 9 10
+	36	[-]	JMP      	0 2	; to 39
+	37	[-]	LOADK    	8 11	; 1
+	38	[-]	JMP      	0 1	; to 40
+	39	[-]	LOADK    	8 2	; 0
+	40	[-]	LOADK    	9 2	; 0
+	41	[-]	SELF     	10 1 262	; "GetHpRate"
+	42	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	43	[-]	CALL     	10 3 2
+	44	[-]	LT       	1 10 263	; - 0.6
+	45	[-]	JMP      	0 15	; to 61
+	46	[-]	SELF     	10 1 264	; "GetSpRate"
+	47	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	48	[-]	CALL     	10 3 2
+	49	[-]	LT       	1 10 263	; - 0.6
+	50	[-]	JMP      	0 10	; to 61
+	51	[-]	SELF     	10 1 262	; "GetHpRate"
+	52	[-]	GETGLOBAL	12 15	; TARGET_SELF
+	53	[-]	CALL     	10 3 2
+	54	[-]	LT       	1 10 263	; - 0.6
+	55	[-]	JMP      	0 5	; to 61
+	56	[-]	SELF     	10 1 264	; "GetSpRate"
+	57	[-]	GETGLOBAL	12 15	; TARGET_SELF
+	58	[-]	CALL     	10 3 2
+	59	[-]	LT       	0 10 263	; - 0.6
+	60	[-]	JMP      	0 2	; to 63
+	61	[-]	LOADK    	9 11	; 1
+	62	[-]	JMP      	0 1	; to 64
+	63	[-]	LOADK    	9 2	; 0
+	64	[-]	SELF     	10 1 251	; "DeleteObserve"
+	65	[-]	LOADK    	12 11	; 1
+	66	[-]	CALL     	10 3 1
+	67	[-]	SELF     	10 1 266	; "AddObserveSpecialEffectAttribute"
+	68	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	69	[-]	LOADK    	13 17	; 110111
+	70	[-]	CALL     	10 4 1
+	71	[-]	SELF     	10 1 266	; "AddObserveSpecialEffectAttribute"
+	72	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	73	[-]	LOADK    	13 9	; 109031
+	74	[-]	CALL     	10 4 1
+	75	[-]	SELF     	10 1 266	; "AddObserveSpecialEffectAttribute"
+	76	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	77	[-]	LOADK    	13 10	; 110125
+	78	[-]	CALL     	10 4 1
+	79	[-]	SELF     	10 1 266	; "AddObserveSpecialEffectAttribute"
+	80	[-]	GETGLOBAL	12 15	; TARGET_SELF
+	81	[-]	LOADK    	13 18	; 5025
+	82	[-]	CALL     	10 4 1
+	83	[-]	SELF     	10 1 266	; "AddObserveSpecialEffectAttribute"
+	84	[-]	GETGLOBAL	12 15	; TARGET_SELF
+	85	[-]	LOADK    	13 19	; 5027
+	86	[-]	CALL     	10 4 1
+	87	[-]	SELF     	10 1 266	; "AddObserveSpecialEffectAttribute"
+	88	[-]	GETGLOBAL	12 15	; TARGET_SELF
+	89	[-]	LOADK    	13 20	; 5028
+	90	[-]	CALL     	10 4 1
+	91	[-]	SELF     	10 1 266	; "AddObserveSpecialEffectAttribute"
+	92	[-]	GETGLOBAL	12 15	; TARGET_SELF
+	93	[-]	LOADK    	13 21	; 5029
+	94	[-]	CALL     	10 4 1
+	95	[-]	SELF     	10 1 266	; "AddObserveSpecialEffectAttribute"
+	96	[-]	GETGLOBAL	12 15	; TARGET_SELF
+	97	[-]	LOADK    	13 22	; 3740000
+	98	[-]	CALL     	10 4 1
+	99	[-]	GETGLOBAL	10 23	; Set_ConsecutiveGuardCount_Interrupt
+	100	[-]	MOVE     	11 1 0
+	101	[-]	CALL     	10 2 1
+	102	[-]	GETTABLE 	10 0 274	; "Kengeki_Activate"
+	103	[-]	MOVE     	11 0 0
+	104	[-]	MOVE     	12 1 0
+	105	[-]	MOVE     	13 2 0
+	106	[-]	CALL     	10 4 2
+	107	[-]	TEST     	10 10 0
+	108	[-]	JMP      	0 1	; to 110
+	109	[-]	RETURN   	0 1 0
+	110	[-]	SELF     	10 1 258	; "HasSpecialEffectId"
+	111	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	112	[-]	LOADK    	13 25	; 110060
+	113	[-]	CALL     	10 4 2
+	114	[-]	TEST     	10 10 1
+	115	[-]	JMP      	0 6	; to 122
+	116	[-]	SELF     	10 1 258	; "HasSpecialEffectId"
+	117	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	118	[-]	LOADK    	13 26	; 110010
+	119	[-]	CALL     	10 4 2
+	120	[-]	TEST     	10 10 0
+	121	[-]	JMP      	0 12	; to 134
+	122	[-]	SELF     	10 1 277	; "IsInsideTarget"
+	123	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	124	[-]	GETGLOBAL	13 28	; AI_DIR_TYPE_F
+	125	[-]	LOADK    	14 29	; 90
+	126	[-]	CALL     	10 5 2
+	127	[-]	TEST     	10 10 0
+	128	[-]	JMP      	0 3	; to 132
+	129	[-]	SETTABLE 	3 280 261	; 21 1
+	130	[-]	SETTABLE 	3 281 282	; 28 100
+	131	[-]	JMP      	0 93	; to 225
+	132	[-]	SETTABLE 	3 280 282	; 21 100
+	133	[-]	JMP      	0 91	; to 225
+	134	[-]	GETGLOBAL	10 33	; Common_ActivateAct
+	135	[-]	MOVE     	11 1 0
+	136	[-]	MOVE     	12 2 0
+	137	[-]	LOADK    	13 2	; 0
+	138	[-]	LOADK    	14 11	; 1
+	139	[-]	CALL     	10 5 2
+	140	[-]	TEST     	10 10 0
+	141	[-]	JMP      	0 1	; to 143
+	142	[-]	JMP      	0 82	; to 225
+	143	[-]	SELF     	10 1 284	; "CheckDoesExistPath"
+	144	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	145	[-]	GETGLOBAL	13 28	; AI_DIR_TYPE_F
+	146	[-]	LOADK    	14 2	; 0
+	147	[-]	LOADK    	15 2	; 0
+	148	[-]	CALL     	10 6 2
+	149	[-]	LOADBOOL 	11 0 0
+	150	[-]	EQ       	0 10 11
+	151	[-]	JMP      	0 2	; to 154
+	152	[-]	SETTABLE 	3 285 282	; 27 100
+	153	[-]	JMP      	0 71	; to 225
+	154	[-]	SELF     	10 1 277	; "IsInsideTarget"
+	155	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	156	[-]	GETGLOBAL	13 36	; AI_DIR_TYPE_B
+	157	[-]	LOADK    	14 37	; 180
+	158	[-]	CALL     	10 5 2
+	159	[-]	TEST     	10 10 0
+	160	[-]	JMP      	0 2	; to 163
+	161	[-]	SETTABLE 	3 280 282	; 21 100
+	162	[-]	JMP      	0 62	; to 225
+	163	[-]	SELF     	10 1 258	; "HasSpecialEffectId"
+	164	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	165	[-]	LOADK    	13 38	; 110120
+	166	[-]	CALL     	10 4 2
+	167	[-]	TEST     	10 10 0
+	168	[-]	JMP      	0 4	; to 173
+	169	[-]	LE       	0 6 289	; - 6
+	170	[-]	JMP      	0 2	; to 173
+	171	[-]	SETTABLE 	3 290 291	; 7 1000
+	172	[-]	JMP      	0 52	; to 225
+	173	[-]	EQ       	0 8 261	; - 1
+	174	[-]	JMP      	0 11	; to 186
+	175	[-]	SELF     	10 1 292	; "GetTimer"
+	176	[-]	LOADK    	12 43	; 2
+	177	[-]	CALL     	10 3 2
+	178	[-]	LE       	0 10 252	; - 0
+	179	[-]	JMP      	0 6	; to 186
+	180	[-]	SELF     	10 1 294	; "SetTimer"
+	181	[-]	LOADK    	12 43	; 2
+	182	[-]	LOADK    	13 45	; 10
+	183	[-]	CALL     	10 4 1
+	184	[-]	SETTABLE 	3 296 282	; 42 100
+	185	[-]	JMP      	0 39	; to 225
+	186	[-]	LE       	0 290 6	; 7 
+	187	[-]	JMP      	0 7	; to 195
+	188	[-]	SETTABLE 	3 297 282	; 29 100
+	189	[-]	EQ       	0 9 261	; - 1
+	190	[-]	JMP      	0 34	; to 225
+	191	[-]	LT       	0 6 295	; - 10
+	192	[-]	JMP      	0 32	; to 225
+	193	[-]	SETTABLE 	3 296 298	; 42 500
+	194	[-]	JMP      	0 30	; to 225
+	195	[-]	LE       	0 299 6	; 5 
+	196	[-]	JMP      	0 6	; to 203
+	197	[-]	SETTABLE 	3 300 282	; 8 100
+	198	[-]	SETTABLE 	3 301 282	; 16 100
+	199	[-]	EQ       	0 9 261	; - 1
+	200	[-]	JMP      	0 24	; to 225
+	201	[-]	SETTABLE 	3 296 302	; 42 150
+	202	[-]	JMP      	0 22	; to 225
+	203	[-]	LT       	0 303 6	; 3 
+	204	[-]	JMP      	0 7	; to 212
+	205	[-]	SETTABLE 	3 261 304	; 1 200
+	206	[-]	SETTABLE 	3 305 282	; 4 100
+	207	[-]	SETTABLE 	3 300 252	; 8 0
+	208	[-]	SETTABLE 	3 295 252	; 10 0
+	209	[-]	SETTABLE 	3 306 252	; 15 0
+	210	[-]	SETTABLE 	3 301 282	; 16 100
+	211	[-]	JMP      	0 13	; to 225
+	212	[-]	LT       	0 261 6	; 1 
+	213	[-]	JMP      	0 6	; to 220
+	214	[-]	SETTABLE 	3 261 302	; 1 150
+	215	[-]	SETTABLE 	3 305 282	; 4 100
+	216	[-]	SETTABLE 	3 295 282	; 10 100
+	217	[-]	SETTABLE 	3 306 302	; 15 150
+	218	[-]	SETTABLE 	3 301 282	; 16 100
+	219	[-]	JMP      	0 5	; to 225
+	220	[-]	SETTABLE 	3 261 302	; 1 150
+	221	[-]	SETTABLE 	3 305 282	; 4 100
+	222	[-]	SETTABLE 	3 295 282	; 10 100
+	223	[-]	SETTABLE 	3 306 302	; 15 150
+	224	[-]	SETTABLE 	3 301 282	; 16 100
+	225	[-]	GETGLOBAL	10 57	; SpaceCheck
+	226	[-]	MOVE     	11 1 0
+	227	[-]	MOVE     	12 2 0
+	228	[-]	LOADK    	13 58	; 45
+	229	[-]	LOADK    	14 43	; 2
+	230	[-]	CALL     	10 5 2
+	231	[-]	LOADBOOL 	11 0 0
+	232	[-]	EQ       	0 10 11
+	233	[-]	JMP      	0 10	; to 244
+	234	[-]	GETGLOBAL	10 57	; SpaceCheck
+	235	[-]	MOVE     	11 1 0
+	236	[-]	MOVE     	12 2 0
+	237	[-]	LOADK    	13 59	; -45
+	238	[-]	LOADK    	14 43	; 2
+	239	[-]	CALL     	10 5 2
+	240	[-]	LOADBOOL 	11 0 0
+	241	[-]	EQ       	0 10 11
+	242	[-]	JMP      	0 1	; to 244
+	243	[-]	SETTABLE 	3 310 252	; 22 0
+	244	[-]	GETGLOBAL	10 57	; SpaceCheck
+	245	[-]	MOVE     	11 1 0
+	246	[-]	MOVE     	12 2 0
+	247	[-]	LOADK    	13 29	; 90
+	248	[-]	LOADK    	14 11	; 1
+	249	[-]	CALL     	10 5 2
+	250	[-]	LOADBOOL 	11 0 0
+	251	[-]	EQ       	0 10 11
+	252	[-]	JMP      	0 11	; to 264
+	253	[-]	GETGLOBAL	10 57	; SpaceCheck
+	254	[-]	MOVE     	11 1 0
+	255	[-]	MOVE     	12 2 0
+	256	[-]	LOADK    	13 61	; -90
+	257	[-]	LOADK    	14 11	; 1
+	258	[-]	CALL     	10 5 2
+	259	[-]	LOADBOOL 	11 0 0
+	260	[-]	EQ       	0 10 11
+	261	[-]	JMP      	0 2	; to 264
+	262	[-]	SETTABLE 	3 312 252	; 23 0
+	263	[-]	JMP      	0 8	; to 272
+	264	[-]	SELF     	10 1 313	; "GetNumber"
+	265	[-]	LOADK    	12 49	; 5
+	266	[-]	CALL     	10 3 2
+	267	[-]	EQ       	0 10 261	; - 1
+	268	[-]	JMP      	0 3	; to 272
+	269	[-]	LT       	0 303 6	; 3 
+	270	[-]	JMP      	0 1	; to 272
+	271	[-]	SETTABLE 	3 312 314	; 23 10000
+	272	[-]	GETGLOBAL	10 57	; SpaceCheck
+	273	[-]	MOVE     	11 1 0
+	274	[-]	MOVE     	12 2 0
+	275	[-]	LOADK    	13 37	; 180
+	276	[-]	LOADK    	14 43	; 2
+	277	[-]	CALL     	10 5 2
+	278	[-]	LOADBOOL 	11 0 0
+	279	[-]	EQ       	0 10 11
+	280	[-]	JMP      	0 1	; to 282
+	281	[-]	SETTABLE 	3 315 252	; 24 0
+	282	[-]	GETGLOBAL	10 57	; SpaceCheck
+	283	[-]	MOVE     	11 1 0
+	284	[-]	MOVE     	12 2 0
+	285	[-]	LOADK    	13 37	; 180
+	286	[-]	LOADK    	14 11	; 1
+	287	[-]	CALL     	10 5 2
+	288	[-]	LOADBOOL 	11 0 0
+	289	[-]	EQ       	0 10 11
+	290	[-]	JMP      	0 1	; to 292
+	291	[-]	SETTABLE 	3 316 252	; 25 0
+	292	[-]	GETGLOBAL	10 67	; SetCoolTime
+	293	[-]	MOVE     	11 1 0
+	294	[-]	MOVE     	12 2 0
+	295	[-]	LOADK    	13 68	; 3000
+	296	[-]	LOADK    	14 56	; 15
+	297	[-]	GETTABLE 	15 3 261	; 1
+	298	[-]	LOADK    	16 11	; 1
+	299	[-]	CALL     	10 7 2
+	300	[-]	SETTABLE 	3 261 10	; 1 
+	301	[-]	GETGLOBAL	10 67	; SetCoolTime
+	302	[-]	MOVE     	11 1 0
+	303	[-]	MOVE     	12 2 0
+	304	[-]	LOADK    	13 69	; 3003
+	305	[-]	LOADK    	14 39	; 6
+	306	[-]	GETTABLE 	15 3 293	; 2
+	307	[-]	LOADK    	16 11	; 1
+	308	[-]	CALL     	10 7 2
+	309	[-]	SETTABLE 	3 293 10	; 2 
+	310	[-]	GETGLOBAL	10 67	; SetCoolTime
+	311	[-]	MOVE     	11 1 0
+	312	[-]	MOVE     	12 2 0
+	313	[-]	LOADK    	13 70	; 3016
+	314	[-]	LOADK    	14 40	; 7
+	315	[-]	GETTABLE 	15 3 303	; 3
+	316	[-]	LOADK    	16 11	; 1
+	317	[-]	CALL     	10 7 2
+	318	[-]	SETTABLE 	3 303 10	; 3 
+	319	[-]	GETGLOBAL	10 67	; SetCoolTime
+	320	[-]	MOVE     	11 1 0
+	321	[-]	MOVE     	12 2 0
+	322	[-]	LOADK    	13 71	; 3006
+	323	[-]	LOADK    	14 56	; 15
+	324	[-]	GETTABLE 	15 3 305	; 4
+	325	[-]	LOADK    	16 11	; 1
+	326	[-]	CALL     	10 7 2
+	327	[-]	SETTABLE 	3 305 10	; 4 
+	328	[-]	GETGLOBAL	10 67	; SetCoolTime
+	329	[-]	MOVE     	11 1 0
+	330	[-]	MOVE     	12 2 0
+	331	[-]	LOADK    	13 72	; 3015
+	332	[-]	LOADK    	14 40	; 7
+	333	[-]	GETTABLE 	15 3 299	; 5
+	334	[-]	LOADK    	16 11	; 1
+	335	[-]	CALL     	10 7 2
+	336	[-]	SETTABLE 	3 299 10	; 5 
+	337	[-]	GETGLOBAL	10 67	; SetCoolTime
+	338	[-]	MOVE     	11 1 0
+	339	[-]	MOVE     	12 2 0
+	340	[-]	LOADK    	13 72	; 3015
+	341	[-]	LOADK    	14 40	; 7
+	342	[-]	GETTABLE 	15 3 289	; 6
+	343	[-]	LOADK    	16 11	; 1
+	344	[-]	CALL     	10 7 2
+	345	[-]	SETTABLE 	3 289 10	; 6 
+	346	[-]	GETGLOBAL	10 67	; SetCoolTime
+	347	[-]	MOVE     	11 1 0
+	348	[-]	MOVE     	12 2 0
+	349	[-]	LOADK    	13 73	; 3013
+	350	[-]	LOADK    	14 74	; 30
+	351	[-]	GETTABLE 	15 3 300	; 8
+	352	[-]	LOADK    	16 2	; 0
+	353	[-]	CALL     	10 7 2
+	354	[-]	SETTABLE 	3 300 10	; 8 
+	355	[-]	GETGLOBAL	10 67	; SetCoolTime
+	356	[-]	MOVE     	11 1 0
+	357	[-]	MOVE     	12 2 0
+	358	[-]	LOADK    	13 75	; 3005
+	359	[-]	LOADK    	14 56	; 15
+	360	[-]	GETTABLE 	15 3 295	; 10
+	361	[-]	LOADK    	16 11	; 1
+	362	[-]	CALL     	10 7 2
+	363	[-]	SETTABLE 	3 295 10	; 10 
+	364	[-]	GETGLOBAL	10 67	; SetCoolTime
+	365	[-]	MOVE     	11 1 0
+	366	[-]	MOVE     	12 2 0
+	367	[-]	LOADK    	13 77	; 3011
+	368	[-]	LOADK    	14 45	; 10
+	369	[-]	GETTABLE 	15 3 326	; 11
+	370	[-]	LOADK    	16 11	; 1
+	371	[-]	CALL     	10 7 2
+	372	[-]	SETTABLE 	3 326 10	; 11 
+	373	[-]	GETGLOBAL	10 67	; SetCoolTime
+	374	[-]	MOVE     	11 1 0
+	375	[-]	MOVE     	12 2 0
+	376	[-]	LOADK    	13 79	; 3010
+	377	[-]	LOADK    	14 40	; 7
+	378	[-]	GETTABLE 	15 3 328	; 12
+	379	[-]	LOADK    	16 11	; 1
+	380	[-]	CALL     	10 7 2
+	381	[-]	SETTABLE 	3 328 10	; 12 
+	382	[-]	GETGLOBAL	10 67	; SetCoolTime
+	383	[-]	MOVE     	11 1 0
+	384	[-]	MOVE     	12 2 0
+	385	[-]	LOADK    	13 72	; 3015
+	386	[-]	LOADK    	14 40	; 7
+	387	[-]	GETTABLE 	15 3 330	; 13
+	388	[-]	LOADK    	16 11	; 1
+	389	[-]	CALL     	10 7 2
+	390	[-]	SETTABLE 	3 330 10	; 13 
+	391	[-]	GETGLOBAL	10 67	; SetCoolTime
+	392	[-]	MOVE     	11 1 0
+	393	[-]	MOVE     	12 2 0
+	394	[-]	LOADK    	13 82	; 3012
+	395	[-]	LOADK    	14 40	; 7
+	396	[-]	GETTABLE 	15 3 331	; 14
+	397	[-]	LOADK    	16 11	; 1
+	398	[-]	CALL     	10 7 2
+	399	[-]	SETTABLE 	3 331 10	; 14 
+	400	[-]	GETGLOBAL	10 67	; SetCoolTime
+	401	[-]	MOVE     	11 1 0
+	402	[-]	MOVE     	12 2 0
+	403	[-]	LOADK    	13 83	; 3027
+	404	[-]	LOADK    	14 49	; 5
+	405	[-]	GETTABLE 	15 3 306	; 15
+	406	[-]	LOADK    	16 11	; 1
+	407	[-]	CALL     	10 7 2
+	408	[-]	SETTABLE 	3 306 10	; 15 
+	409	[-]	GETGLOBAL	10 67	; SetCoolTime
+	410	[-]	MOVE     	11 1 0
+	411	[-]	MOVE     	12 2 0
+	412	[-]	LOADK    	13 83	; 3027
+	413	[-]	LOADK    	14 49	; 5
+	414	[-]	GETTABLE 	15 3 301	; 16
+	415	[-]	LOADK    	16 11	; 1
+	416	[-]	CALL     	10 7 2
+	417	[-]	SETTABLE 	3 301 10	; 16 
+	418	[-]	GETGLOBAL	10 67	; SetCoolTime
+	419	[-]	MOVE     	11 1 0
+	420	[-]	MOVE     	12 2 0
+	421	[-]	LOADK    	13 85	; 3025
+	422	[-]	LOADK    	14 49	; 5
+	423	[-]	GETTABLE 	15 3 334	; 17
+	424	[-]	LOADK    	16 11	; 1
+	425	[-]	CALL     	10 7 2
+	426	[-]	SETTABLE 	3 334 10	; 17 
+	427	[-]	GETGLOBAL	10 67	; SetCoolTime
+	428	[-]	MOVE     	11 1 0
+	429	[-]	MOVE     	12 2 0
+	430	[-]	LOADK    	13 68	; 3000
+	431	[-]	LOADK    	14 45	; 10
+	432	[-]	GETTABLE 	15 3 336	; 18
+	433	[-]	LOADK    	16 11	; 1
+	434	[-]	CALL     	10 7 2
+	435	[-]	SETTABLE 	3 336 10	; 18 
+	436	[-]	GETGLOBAL	10 67	; SetCoolTime
+	437	[-]	MOVE     	11 1 0
+	438	[-]	MOVE     	12 2 0
+	439	[-]	LOADK    	13 79	; 3010
+	440	[-]	LOADK    	14 45	; 10
+	441	[-]	GETTABLE 	15 3 337	; 19
+	442	[-]	LOADK    	16 11	; 1
+	443	[-]	CALL     	10 7 2
+	444	[-]	SETTABLE 	3 337 10	; 19 
+	445	[-]	GETGLOBAL	10 67	; SetCoolTime
+	446	[-]	MOVE     	11 1 0
+	447	[-]	MOVE     	12 2 0
+	448	[-]	LOADK    	13 88	; 3004
+	449	[-]	LOADK    	14 56	; 15
+	450	[-]	GETTABLE 	15 3 296	; 42
+	451	[-]	LOADK    	16 11	; 1
+	452	[-]	CALL     	10 7 2
+	453	[-]	SETTABLE 	3 296 10	; 42 
+	454	[-]	GETGLOBAL	10 67	; SetCoolTime
+	455	[-]	MOVE     	11 1 0
+	456	[-]	MOVE     	12 2 0
+	457	[-]	LOADK    	13 89	; 3019
+	458	[-]	LOADK    	14 56	; 15
+	459	[-]	GETTABLE 	15 3 296	; 42
+	460	[-]	LOADK    	16 11	; 1
+	461	[-]	CALL     	10 7 2
+	462	[-]	SETTABLE 	3 296 10	; 42 
+	463	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	464	[-]	MOVE     	11 1 0
+	465	[-]	MOVE     	12 2 0
+	466	[-]	GETTABLE 	13 0 341	; "Act01"
+	467	[-]	CALL     	10 4 2
+	468	[-]	SETTABLE 	4 261 10	; 1 
+	469	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	470	[-]	MOVE     	11 1 0
+	471	[-]	MOVE     	12 2 0
+	472	[-]	GETTABLE 	13 0 342	; "Act02"
+	473	[-]	CALL     	10 4 2
+	474	[-]	SETTABLE 	4 293 10	; 2 
+	475	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	476	[-]	MOVE     	11 1 0
+	477	[-]	MOVE     	12 2 0
+	478	[-]	GETTABLE 	13 0 343	; "Act03"
+	479	[-]	CALL     	10 4 2
+	480	[-]	SETTABLE 	4 303 10	; 3 
+	481	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	482	[-]	MOVE     	11 1 0
+	483	[-]	MOVE     	12 2 0
+	484	[-]	GETTABLE 	13 0 344	; "Act04"
+	485	[-]	CALL     	10 4 2
+	486	[-]	SETTABLE 	4 305 10	; 4 
+	487	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	488	[-]	MOVE     	11 1 0
+	489	[-]	MOVE     	12 2 0
+	490	[-]	GETTABLE 	13 0 345	; "Act05"
+	491	[-]	CALL     	10 4 2
+	492	[-]	SETTABLE 	4 299 10	; 5 
+	493	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	494	[-]	MOVE     	11 1 0
+	495	[-]	MOVE     	12 2 0
+	496	[-]	GETTABLE 	13 0 346	; "Act06"
+	497	[-]	CALL     	10 4 2
+	498	[-]	SETTABLE 	4 289 10	; 6 
+	499	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	500	[-]	MOVE     	11 1 0
+	501	[-]	MOVE     	12 2 0
+	502	[-]	GETTABLE 	13 0 347	; "Act07"
+	503	[-]	CALL     	10 4 2
+	504	[-]	SETTABLE 	4 290 10	; 7 
+	505	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	506	[-]	MOVE     	11 1 0
+	507	[-]	MOVE     	12 2 0
+	508	[-]	GETTABLE 	13 0 348	; "Act08"
+	509	[-]	CALL     	10 4 2
+	510	[-]	SETTABLE 	4 300 10	; 8 
+	511	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	512	[-]	MOVE     	11 1 0
+	513	[-]	MOVE     	12 2 0
+	514	[-]	GETTABLE 	13 0 350	; "Act09"
+	515	[-]	CALL     	10 4 2
+	516	[-]	SETTABLE 	4 349 10	; 9 
+	517	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	518	[-]	MOVE     	11 1 0
+	519	[-]	MOVE     	12 2 0
+	520	[-]	GETTABLE 	13 0 351	; "Act10"
+	521	[-]	CALL     	10 4 2
+	522	[-]	SETTABLE 	4 295 10	; 10 
+	523	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	524	[-]	MOVE     	11 1 0
+	525	[-]	MOVE     	12 2 0
+	526	[-]	GETTABLE 	13 0 352	; "Act11"
+	527	[-]	CALL     	10 4 2
+	528	[-]	SETTABLE 	4 326 10	; 11 
+	529	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	530	[-]	MOVE     	11 1 0
+	531	[-]	MOVE     	12 2 0
+	532	[-]	GETTABLE 	13 0 353	; "Act12"
+	533	[-]	CALL     	10 4 2
+	534	[-]	SETTABLE 	4 328 10	; 12 
+	535	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	536	[-]	MOVE     	11 1 0
+	537	[-]	MOVE     	12 2 0
+	538	[-]	GETTABLE 	13 0 354	; "Act13"
+	539	[-]	CALL     	10 4 2
+	540	[-]	SETTABLE 	4 330 10	; 13 
+	541	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	542	[-]	MOVE     	11 1 0
+	543	[-]	MOVE     	12 2 0
+	544	[-]	GETTABLE 	13 0 355	; "Act14"
+	545	[-]	CALL     	10 4 2
+	546	[-]	SETTABLE 	4 331 10	; 14 
+	547	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	548	[-]	MOVE     	11 1 0
+	549	[-]	MOVE     	12 2 0
+	550	[-]	GETTABLE 	13 0 356	; "Act15"
+	551	[-]	CALL     	10 4 2
+	552	[-]	SETTABLE 	4 306 10	; 15 
+	553	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	554	[-]	MOVE     	11 1 0
+	555	[-]	MOVE     	12 2 0
+	556	[-]	GETTABLE 	13 0 357	; "Act16"
+	557	[-]	CALL     	10 4 2
+	558	[-]	SETTABLE 	4 301 10	; 16 
+	559	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	560	[-]	MOVE     	11 1 0
+	561	[-]	MOVE     	12 2 0
+	562	[-]	GETTABLE 	13 0 358	; "Act17"
+	563	[-]	CALL     	10 4 2
+	564	[-]	SETTABLE 	4 334 10	; 17 
+	565	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	566	[-]	MOVE     	11 1 0
+	567	[-]	MOVE     	12 2 0
+	568	[-]	GETTABLE 	13 0 359	; "Act18"
+	569	[-]	CALL     	10 4 2
+	570	[-]	SETTABLE 	4 336 10	; 18 
+	571	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	572	[-]	MOVE     	11 1 0
+	573	[-]	MOVE     	12 2 0
+	574	[-]	GETTABLE 	13 0 360	; "Act19"
+	575	[-]	CALL     	10 4 2
+	576	[-]	SETTABLE 	4 337 10	; 19 
+	577	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	578	[-]	MOVE     	11 1 0
+	579	[-]	MOVE     	12 2 0
+	580	[-]	GETTABLE 	13 0 362	; "Act20"
+	581	[-]	CALL     	10 4 2
+	582	[-]	SETTABLE 	4 361 10	; 20 
+	583	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	584	[-]	MOVE     	11 1 0
+	585	[-]	MOVE     	12 2 0
+	586	[-]	GETTABLE 	13 0 363	; "Act21"
+	587	[-]	CALL     	10 4 2
+	588	[-]	SETTABLE 	4 280 10	; 21 
+	589	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	590	[-]	MOVE     	11 1 0
+	591	[-]	MOVE     	12 2 0
+	592	[-]	GETTABLE 	13 0 364	; "Act22"
+	593	[-]	CALL     	10 4 2
+	594	[-]	SETTABLE 	4 310 10	; 22 
+	595	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	596	[-]	MOVE     	11 1 0
+	597	[-]	MOVE     	12 2 0
+	598	[-]	GETTABLE 	13 0 365	; "Act23"
+	599	[-]	CALL     	10 4 2
+	600	[-]	SETTABLE 	4 312 10	; 23 
+	601	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	602	[-]	MOVE     	11 1 0
+	603	[-]	MOVE     	12 2 0
+	604	[-]	GETTABLE 	13 0 366	; "Act24"
+	605	[-]	CALL     	10 4 2
+	606	[-]	SETTABLE 	4 315 10	; 24 
+	607	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	608	[-]	MOVE     	11 1 0
+	609	[-]	MOVE     	12 2 0
+	610	[-]	GETTABLE 	13 0 367	; "Act25"
+	611	[-]	CALL     	10 4 2
+	612	[-]	SETTABLE 	4 316 10	; 25 
+	613	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	614	[-]	MOVE     	11 1 0
+	615	[-]	MOVE     	12 2 0
+	616	[-]	GETTABLE 	13 0 369	; "Act26"
+	617	[-]	CALL     	10 4 2
+	618	[-]	SETTABLE 	4 368 10	; 26 
+	619	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	620	[-]	MOVE     	11 1 0
+	621	[-]	MOVE     	12 2 0
+	622	[-]	GETTABLE 	13 0 370	; "Act27"
+	623	[-]	CALL     	10 4 2
+	624	[-]	SETTABLE 	4 285 10	; 27 
+	625	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	626	[-]	MOVE     	11 1 0
+	627	[-]	MOVE     	12 2 0
+	628	[-]	GETTABLE 	13 0 371	; "Act28"
+	629	[-]	CALL     	10 4 2
+	630	[-]	SETTABLE 	4 281 10	; 28 
+	631	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	632	[-]	MOVE     	11 1 0
+	633	[-]	MOVE     	12 2 0
+	634	[-]	GETTABLE 	13 0 372	; "Act29"
+	635	[-]	CALL     	10 4 2
+	636	[-]	SETTABLE 	4 297 10	; 29 
+	637	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	638	[-]	MOVE     	11 1 0
+	639	[-]	MOVE     	12 2 0
+	640	[-]	GETTABLE 	13 0 373	; "Act30"
+	641	[-]	CALL     	10 4 2
+	642	[-]	SETTABLE 	4 324 10	; 30 
+	643	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	644	[-]	MOVE     	11 1 0
+	645	[-]	MOVE     	12 2 0
+	646	[-]	GETTABLE 	13 0 375	; "Act31"
+	647	[-]	CALL     	10 4 2
+	648	[-]	SETTABLE 	4 374 10	; 31 
+	649	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	650	[-]	MOVE     	11 1 0
+	651	[-]	MOVE     	12 2 0
+	652	[-]	GETTABLE 	13 0 377	; "Act35"
+	653	[-]	CALL     	10 4 2
+	654	[-]	SETTABLE 	4 376 10	; 35 
+	655	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	656	[-]	MOVE     	11 1 0
+	657	[-]	MOVE     	12 2 0
+	658	[-]	GETTABLE 	13 0 379	; "Act36"
+	659	[-]	CALL     	10 4 2
+	660	[-]	SETTABLE 	4 378 10	; 36 
+	661	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	662	[-]	MOVE     	11 1 0
+	663	[-]	MOVE     	12 2 0
+	664	[-]	GETTABLE 	13 0 381	; "Act40"
+	665	[-]	CALL     	10 4 2
+	666	[-]	SETTABLE 	4 380 10	; 40 
+	667	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	668	[-]	MOVE     	11 1 0
+	669	[-]	MOVE     	12 2 0
+	670	[-]	GETTABLE 	13 0 383	; "Act41"
+	671	[-]	CALL     	10 4 2
+	672	[-]	SETTABLE 	4 382 10	; 41 
+	673	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	674	[-]	MOVE     	11 1 0
+	675	[-]	MOVE     	12 2 0
+	676	[-]	GETTABLE 	13 0 384	; "Act42"
+	677	[-]	CALL     	10 4 2
+	678	[-]	SETTABLE 	4 296 10	; 42 
+	679	[-]	GETGLOBAL	10 90	; REGIST_FUNC
+	680	[-]	MOVE     	11 1 0
+	681	[-]	MOVE     	12 2 0
+	682	[-]	GETTABLE 	13 0 385	; "ActAfter_AdjustSpace"
+	683	[-]	CALL     	10 4 2
+	684	[-]	GETGLOBAL	11 136	; Common_Battle_Activate
+	685	[-]	MOVE     	12 1 0
+	686	[-]	MOVE     	13 2 0
+	687	[-]	MOVE     	14 3 0
+	688	[-]	MOVE     	15 4 0
+	689	[-]	MOVE     	16 10 0
+	690	[-]	MOVE     	17 5 0
+	691	[-]	CALL     	11 7 1
+	692	[-]	RETURN   	0 1 0
+
+function <(none):357> (58 instructions, 232 bytes at 00000243BAB46840)
+3 params, 25 stacks, 0 upvalues, 0 locals, 19 constants, 0 functions
+	1	[-]	SELF     	3 0 251	; "GetMapHitRadius"
+	2	[-]	GETGLOBAL	5 2	; TARGET_SELF
+	3	[-]	CALL     	3 3 2
+	4	[-]	SUB      	3 250 3	; 3 
+	5	[-]	LOADK    	4 3	; 5
+	6	[-]	LOADK    	5 3	; 5
+	7	[-]	LOADK    	6 4	; 0
+	8	[-]	LOADK    	7 4	; 0
+	9	[-]	LOADK    	8 5	; 1.5
+	10	[-]	LOADK    	9 0	; 3
+	11	[-]	GETGLOBAL	10 6	; Approach_Act_Flex
+	12	[-]	MOVE     	11 0 0
+	13	[-]	MOVE     	12 1 0
+	14	[-]	MOVE     	13 3 0
+	15	[-]	MOVE     	14 4 0
+	16	[-]	MOVE     	15 5 0
+	17	[-]	MOVE     	16 6 0
+	18	[-]	MOVE     	17 7 0
+	19	[-]	MOVE     	18 8 0
+	20	[-]	MOVE     	19 9 0
+	21	[-]	CALL     	10 10 1
+	22	[-]	LOADK    	10 7	; 10
+	23	[-]	LOADK    	11 7	; 10
+	24	[-]	LOADK    	12 4	; 0
+	25	[-]	LOADK    	13 4	; 0
+	26	[-]	SELF     	14 1 258	; "AddSubGoal"
+	27	[-]	GETGLOBAL	16 9	; GOAL_COMMON_ComboAttackTunableSpin
+	28	[-]	LOADK    	17 7	; 10
+	29	[-]	LOADK    	18 10	; 3000
+	30	[-]	GETGLOBAL	19 11	; TARGET_ENE_0
+	31	[-]	MOVE     	20 10 0
+	32	[-]	MOVE     	21 12 0
+	33	[-]	MOVE     	22 13 0
+	34	[-]	LOADK    	23 4	; 0
+	35	[-]	LOADK    	24 4	; 0
+	36	[-]	CALL     	14 11 1
+	37	[-]	SELF     	14 1 258	; "AddSubGoal"
+	38	[-]	GETGLOBAL	16 12	; GOAL_COMMON_ComboRepeat
+	39	[-]	LOADK    	17 7	; 10
+	40	[-]	LOADK    	18 13	; 3001
+	41	[-]	GETGLOBAL	19 11	; TARGET_ENE_0
+	42	[-]	MOVE     	20 11 0
+	43	[-]	LOADK    	21 4	; 0
+	44	[-]	CALL     	14 8 1
+	45	[-]	SELF     	14 1 258	; "AddSubGoal"
+	46	[-]	GETGLOBAL	16 14	; GOAL_COMMON_ComboFinal
+	47	[-]	LOADK    	17 7	; 10
+	48	[-]	LOADK    	18 15	; 3002
+	49	[-]	GETGLOBAL	19 11	; TARGET_ENE_0
+	50	[-]	LOADK    	20 16	; 9999
+	51	[-]	LOADK    	21 4	; 0
+	52	[-]	LOADK    	22 4	; 0
+	53	[-]	CALL     	14 9 1
+	54	[-]	LOADK    	14 18	; 100
+	55	[-]	SETGLOBAL	14 17	; GetWellSpace_Odds
+	56	[-]	GETGLOBAL	14 17	; GetWellSpace_Odds
+	57	[-]	RETURN   	14 2 0
+	58	[-]	RETURN   	0 1 0
+
+function <(none):388> (67 instructions, 268 bytes at 00000243BAB468C0)
+3 params, 25 stacks, 0 upvalues, 0 locals, 23 constants, 0 functions
+	1	[-]	SELF     	3 0 251	; "GetMapHitRadius"
+	2	[-]	GETGLOBAL	5 2	; TARGET_SELF
+	3	[-]	CALL     	3 3 2
+	4	[-]	SUB      	3 250 3	; 2 
+	5	[-]	LOADK    	4 3	; 5
+	6	[-]	LOADK    	5 3	; 5
+	7	[-]	LOADK    	6 4	; 0
+	8	[-]	LOADK    	7 4	; 0
+	9	[-]	LOADK    	8 5	; 1.5
+	10	[-]	LOADK    	9 6	; 3
+	11	[-]	GETGLOBAL	10 7	; Approach_Act_Flex
+	12	[-]	MOVE     	11 0 0
+	13	[-]	MOVE     	12 1 0
+	14	[-]	MOVE     	13 3 0
+	15	[-]	MOVE     	14 4 0
+	16	[-]	MOVE     	15 5 0
+	17	[-]	MOVE     	16 6 0
+	18	[-]	MOVE     	17 7 0
+	19	[-]	MOVE     	18 8 0
+	20	[-]	MOVE     	19 9 0
+	21	[-]	CALL     	10 10 1
+	22	[-]	LOADK    	10 4	; 0
+	23	[-]	LOADK    	11 4	; 0
+	24	[-]	SELF     	12 0 258	; "GetDist"
+	25	[-]	GETGLOBAL	14 9	; TARGET_ENE_0
+	26	[-]	CALL     	12 3 2
+	27	[-]	SELF     	13 0 260	; "GetRandam_Int"
+	28	[-]	LOADK    	15 11	; 1
+	29	[-]	LOADK    	16 12	; 100
+	30	[-]	CALL     	13 4 2
+	31	[-]	SELF     	14 1 263	; "AddSubGoal"
+	32	[-]	GETGLOBAL	16 14	; GOAL_COMMON_ComboAttackTunableSpin
+	33	[-]	LOADK    	17 15	; 10
+	34	[-]	LOADK    	18 16	; 3003
+	35	[-]	GETGLOBAL	19 9	; TARGET_ENE_0
+	36	[-]	LOADK    	20 17	; 999
+	37	[-]	MOVE     	21 10 0
+	38	[-]	MOVE     	22 11 0
+	39	[-]	LOADK    	23 4	; 0
+	40	[-]	LOADK    	24 4	; 0
+	41	[-]	CALL     	14 11 1
+	42	[-]	LT       	0 268 13	; 50 
+	43	[-]	JMP      	0 10	; to 54
+	44	[-]	SELF     	14 1 263	; "AddSubGoal"
+	45	[-]	GETGLOBAL	16 19	; GOAL_COMMON_ComboFinal
+	46	[-]	LOADK    	17 15	; 10
+	47	[-]	LOADK    	18 20	; 3005
+	48	[-]	GETGLOBAL	19 9	; TARGET_ENE_0
+	49	[-]	LOADK    	20 17	; 999
+	50	[-]	LOADK    	21 4	; 0
+	51	[-]	LOADK    	22 4	; 0
+	52	[-]	CALL     	14 9 1
+	53	[-]	JMP      	0 9	; to 63
+	54	[-]	SELF     	14 1 263	; "AddSubGoal"
+	55	[-]	GETGLOBAL	16 19	; GOAL_COMMON_ComboFinal
+	56	[-]	LOADK    	17 15	; 10
+	57	[-]	LOADK    	18 21	; 3006
+	58	[-]	GETGLOBAL	19 9	; TARGET_ENE_0
+	59	[-]	LOADK    	20 17	; 999
+	60	[-]	LOADK    	21 4	; 0
+	61	[-]	LOADK    	22 4	; 0
+	62	[-]	CALL     	14 9 1
+	63	[-]	LOADK    	14 12	; 100
+	64	[-]	SETGLOBAL	14 22	; GetWellSpace_Odds
+	65	[-]	GETGLOBAL	14 22	; GetWellSpace_Odds
+	66	[-]	RETURN   	14 2 0
+	67	[-]	RETURN   	0 1 0
+
+function <(none):424> (49 instructions, 196 bytes at 00000243BAB4C180)
+3 params, 24 stacks, 0 upvalues, 0 locals, 18 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 3
+	2	[-]	LOADK    	4 1	; 5
+	3	[-]	LOADK    	5 1	; 5
+	4	[-]	LOADK    	6 2	; 0
+	5	[-]	LOADK    	7 2	; 0
+	6	[-]	LOADK    	8 3	; 1.5
+	7	[-]	LOADK    	9 0	; 3
+	8	[-]	GETGLOBAL	10 4	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	LOADK    	10 2	; 0
+	20	[-]	LOADK    	11 2	; 0
+	21	[-]	SELF     	12 0 255	; "GetRandam_Int"
+	22	[-]	LOADK    	14 6	; 1
+	23	[-]	LOADK    	15 7	; 100
+	24	[-]	CALL     	12 4 2
+	25	[-]	SELF     	13 1 258	; "AddSubGoal"
+	26	[-]	GETGLOBAL	15 9	; GOAL_COMMON_ComboAttackTunableSpin
+	27	[-]	LOADK    	16 10	; 10
+	28	[-]	LOADK    	17 11	; 3016
+	29	[-]	GETGLOBAL	18 12	; TARGET_ENE_0
+	30	[-]	LOADK    	19 13	; 7
+	31	[-]	MOVE     	20 10 0
+	32	[-]	MOVE     	21 11 0
+	33	[-]	LOADK    	22 2	; 0
+	34	[-]	LOADK    	23 2	; 0
+	35	[-]	CALL     	13 11 1
+	36	[-]	SELF     	13 1 258	; "AddSubGoal"
+	37	[-]	GETGLOBAL	15 14	; GOAL_COMMON_ComboFinal
+	38	[-]	LOADK    	16 1	; 5
+	39	[-]	LOADK    	17 15	; 3004
+	40	[-]	GETGLOBAL	18 12	; TARGET_ENE_0
+	41	[-]	LOADK    	19 16	; 9999
+	42	[-]	LOADK    	20 2	; 0
+	43	[-]	LOADK    	21 2	; 0
+	44	[-]	CALL     	13 9 1
+	45	[-]	LOADK    	13 7	; 100
+	46	[-]	SETGLOBAL	13 17	; GetWellSpace_Odds
+	47	[-]	GETGLOBAL	13 17	; GetWellSpace_Odds
+	48	[-]	RETURN   	13 2 0
+	49	[-]	RETURN   	0 1 0
+
+function <(none):453> (49 instructions, 196 bytes at 00000243BAB4C400)
+3 params, 24 stacks, 0 upvalues, 0 locals, 18 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 2
+	2	[-]	LOADK    	4 1	; 5
+	3	[-]	LOADK    	5 1	; 5
+	4	[-]	LOADK    	6 2	; 0
+	5	[-]	LOADK    	7 2	; 0
+	6	[-]	LOADK    	8 3	; 1.5
+	7	[-]	LOADK    	9 4	; 3
+	8	[-]	GETGLOBAL	10 5	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	LOADK    	10 2	; 0
+	20	[-]	LOADK    	11 2	; 0
+	21	[-]	SELF     	12 0 256	; "GetRandam_Int"
+	22	[-]	LOADK    	14 7	; 1
+	23	[-]	LOADK    	15 8	; 100
+	24	[-]	CALL     	12 4 2
+	25	[-]	SELF     	13 1 259	; "AddSubGoal"
+	26	[-]	GETGLOBAL	15 10	; GOAL_COMMON_ComboAttackTunableSpin
+	27	[-]	LOADK    	16 11	; 10
+	28	[-]	LOADK    	17 12	; 3016
+	29	[-]	GETGLOBAL	18 13	; TARGET_ENE_0
+	30	[-]	LOADK    	19 1	; 5
+	31	[-]	MOVE     	20 10 0
+	32	[-]	MOVE     	21 11 0
+	33	[-]	LOADK    	22 2	; 0
+	34	[-]	LOADK    	23 2	; 0
+	35	[-]	CALL     	13 11 1
+	36	[-]	SELF     	13 1 259	; "AddSubGoal"
+	37	[-]	GETGLOBAL	15 14	; GOAL_COMMON_ComboFinal
+	38	[-]	LOADK    	16 11	; 10
+	39	[-]	LOADK    	17 15	; 3006
+	40	[-]	GETGLOBAL	18 13	; TARGET_ENE_0
+	41	[-]	LOADK    	19 16	; 9999
+	42	[-]	LOADK    	20 2	; 0
+	43	[-]	LOADK    	21 2	; 0
+	44	[-]	CALL     	13 9 1
+	45	[-]	LOADK    	13 8	; 100
+	46	[-]	SETGLOBAL	13 17	; GetWellSpace_Odds
+	47	[-]	GETGLOBAL	13 17	; GetWellSpace_Odds
+	48	[-]	RETURN   	13 2 0
+	49	[-]	RETURN   	0 1 0
+
+function <(none):482> (49 instructions, 196 bytes at 00000243BAB4C680)
+3 params, 24 stacks, 0 upvalues, 0 locals, 16 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 3
+	2	[-]	LOADK    	4 1	; 5
+	3	[-]	LOADK    	5 1	; 5
+	4	[-]	LOADK    	6 2	; 0
+	5	[-]	LOADK    	7 2	; 0
+	6	[-]	LOADK    	8 3	; 1.5
+	7	[-]	LOADK    	9 0	; 3
+	8	[-]	GETGLOBAL	10 4	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	LOADK    	10 2	; 0
+	20	[-]	LOADK    	11 2	; 0
+	21	[-]	SELF     	12 0 255	; "GetRandam_Int"
+	22	[-]	LOADK    	14 6	; 1
+	23	[-]	LOADK    	15 7	; 100
+	24	[-]	CALL     	12 4 2
+	25	[-]	SELF     	13 1 258	; "AddSubGoal"
+	26	[-]	GETGLOBAL	15 9	; GOAL_COMMON_ComboAttackTunableSpin
+	27	[-]	LOADK    	16 10	; 10
+	28	[-]	LOADK    	17 11	; 3015
+	29	[-]	GETGLOBAL	18 12	; TARGET_ENE_0
+	30	[-]	LOADK    	19 1	; 5
+	31	[-]	MOVE     	20 10 0
+	32	[-]	MOVE     	21 11 0
+	33	[-]	LOADK    	22 2	; 0
+	34	[-]	LOADK    	23 2	; 0
+	35	[-]	CALL     	13 11 1
+	36	[-]	SELF     	13 1 258	; "AddSubGoal"
+	37	[-]	GETGLOBAL	15 13	; GOAL_COMMON_ComboFinal
+	38	[-]	LOADK    	16 10	; 10
+	39	[-]	LOADK    	17 14	; 3016
+	40	[-]	GETGLOBAL	18 12	; TARGET_ENE_0
+	41	[-]	LOADK    	19 10	; 10
+	42	[-]	LOADK    	20 2	; 0
+	43	[-]	LOADK    	21 2	; 0
+	44	[-]	CALL     	13 9 1
+	45	[-]	LOADK    	13 7	; 100
+	46	[-]	SETGLOBAL	13 15	; GetWellSpace_Odds
+	47	[-]	GETGLOBAL	13 15	; GetWellSpace_Odds
+	48	[-]	RETURN   	13 2 0
+	49	[-]	RETURN   	0 1 0
+
+function <(none):511> (49 instructions, 196 bytes at 00000243BAB4C7D0)
+3 params, 24 stacks, 0 upvalues, 0 locals, 17 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 3
+	2	[-]	LOADK    	4 1	; 5
+	3	[-]	LOADK    	5 1	; 5
+	4	[-]	LOADK    	6 2	; 0
+	5	[-]	LOADK    	7 2	; 0
+	6	[-]	LOADK    	8 3	; 1.5
+	7	[-]	LOADK    	9 0	; 3
+	8	[-]	GETGLOBAL	10 4	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	LOADK    	10 2	; 0
+	20	[-]	LOADK    	11 2	; 0
+	21	[-]	SELF     	12 0 255	; "GetRandam_Int"
+	22	[-]	LOADK    	14 6	; 1
+	23	[-]	LOADK    	15 7	; 100
+	24	[-]	CALL     	12 4 2
+	25	[-]	SELF     	13 1 258	; "AddSubGoal"
+	26	[-]	GETGLOBAL	15 9	; GOAL_COMMON_ComboAttackTunableSpin
+	27	[-]	LOADK    	16 10	; 10
+	28	[-]	LOADK    	17 11	; 3015
+	29	[-]	GETGLOBAL	18 12	; TARGET_ENE_0
+	30	[-]	LOADK    	19 1	; 5
+	31	[-]	MOVE     	20 10 0
+	32	[-]	MOVE     	21 11 0
+	33	[-]	LOADK    	22 2	; 0
+	34	[-]	LOADK    	23 2	; 0
+	35	[-]	CALL     	13 11 1
+	36	[-]	SELF     	13 1 258	; "AddSubGoal"
+	37	[-]	GETGLOBAL	15 13	; GOAL_COMMON_ComboFinal
+	38	[-]	LOADK    	16 10	; 10
+	39	[-]	LOADK    	17 14	; 3017
+	40	[-]	GETGLOBAL	18 12	; TARGET_ENE_0
+	41	[-]	LOADK    	19 15	; 9999
+	42	[-]	LOADK    	20 2	; 0
+	43	[-]	LOADK    	21 2	; 0
+	44	[-]	CALL     	13 9 1
+	45	[-]	LOADK    	13 7	; 100
+	46	[-]	SETGLOBAL	13 16	; GetWellSpace_Odds
+	47	[-]	GETGLOBAL	13 16	; GetWellSpace_Odds
+	48	[-]	RETURN   	13 2 0
+	49	[-]	RETURN   	0 1 0
+
+function <(none):540> (16 instructions, 64 bytes at 00000243BAB4CA40)
+3 params, 14 stacks, 0 upvalues, 0 locals, 9 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_AttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 3008
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 5	; 7
+	7	[-]	LOADK    	10 6	; 0
+	8	[-]	LOADK    	11 6	; 0
+	9	[-]	LOADK    	12 6	; 0
+	10	[-]	LOADK    	13 6	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	LOADK    	3 8	; 100
+	13	[-]	SETGLOBAL	3 7	; GetWellSpace_Odds
+	14	[-]	GETGLOBAL	3 7	; GetWellSpace_Odds
+	15	[-]	RETURN   	3 2 0
+	16	[-]	RETURN   	0 1 0
+
+function <(none):553> (34 instructions, 136 bytes at 00000243BAB4CB60)
+3 params, 21 stacks, 0 upvalues, 0 locals, 13 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 6
+	2	[-]	LOADK    	4 0	; 6
+	3	[-]	LOADK    	5 0	; 6
+	4	[-]	LOADK    	6 1	; 0
+	5	[-]	LOADK    	7 1	; 0
+	6	[-]	LOADK    	8 2	; 1.5
+	7	[-]	LOADK    	9 3	; 3
+	8	[-]	GETGLOBAL	10 4	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	SELF     	10 1 255	; "AddSubGoal"
+	20	[-]	GETGLOBAL	12 6	; GOAL_COMMON_AttackTunableSpin
+	21	[-]	LOADK    	13 7	; 10
+	22	[-]	LOADK    	14 8	; 3013
+	23	[-]	GETGLOBAL	15 9	; TARGET_ENE_0
+	24	[-]	LOADK    	16 10	; 7
+	25	[-]	LOADK    	17 1	; 0
+	26	[-]	LOADK    	18 1	; 0
+	27	[-]	LOADK    	19 1	; 0
+	28	[-]	LOADK    	20 1	; 0
+	29	[-]	CALL     	10 11 1
+	30	[-]	LOADK    	10 12	; 100
+	31	[-]	SETGLOBAL	10 11	; GetWellSpace_Odds
+	32	[-]	GETGLOBAL	10 11	; GetWellSpace_Odds
+	33	[-]	RETURN   	10 2 0
+	34	[-]	RETURN   	0 1 0
+
+function <(none):577> (34 instructions, 136 bytes at 00000243BAB4CD50)
+3 params, 21 stacks, 0 upvalues, 0 locals, 13 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 3
+	2	[-]	LOADK    	4 1	; 5
+	3	[-]	LOADK    	5 1	; 5
+	4	[-]	LOADK    	6 2	; 0
+	5	[-]	LOADK    	7 2	; 0
+	6	[-]	LOADK    	8 3	; 1.5
+	7	[-]	LOADK    	9 0	; 3
+	8	[-]	GETGLOBAL	10 4	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	SELF     	10 1 255	; "AddSubGoal"
+	20	[-]	GETGLOBAL	12 6	; GOAL_COMMON_AttackTunableSpin
+	21	[-]	LOADK    	13 7	; 10
+	22	[-]	LOADK    	14 8	; 3010
+	23	[-]	GETGLOBAL	15 9	; TARGET_ENE_0
+	24	[-]	LOADK    	16 10	; 7
+	25	[-]	LOADK    	17 2	; 0
+	26	[-]	LOADK    	18 2	; 0
+	27	[-]	LOADK    	19 2	; 0
+	28	[-]	LOADK    	20 2	; 0
+	29	[-]	CALL     	10 11 1
+	30	[-]	LOADK    	10 12	; 100
+	31	[-]	SETGLOBAL	10 11	; GetWellSpace_Odds
+	32	[-]	GETGLOBAL	10 11	; GetWellSpace_Odds
+	33	[-]	RETURN   	10 2 0
+	34	[-]	RETURN   	0 1 0
+
+function <(none):601> (25 instructions, 100 bytes at 00000243BAB4CF40)
+3 params, 14 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_ComboAttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 3011
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 2	; 10
+	7	[-]	LOADK    	10 5	; 0
+	8	[-]	LOADK    	11 5	; 0
+	9	[-]	LOADK    	12 5	; 0
+	10	[-]	LOADK    	13 5	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	SELF     	3 1 250	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 6	; GOAL_COMMON_ComboFinal
+	14	[-]	LOADK    	6 2	; 10
+	15	[-]	LOADK    	7 7	; 3005
+	16	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	17	[-]	LOADK    	9 2	; 10
+	18	[-]	LOADK    	10 5	; 0
+	19	[-]	LOADK    	11 5	; 0
+	20	[-]	CALL     	3 9 1
+	21	[-]	LOADK    	3 9	; 100
+	22	[-]	SETGLOBAL	3 8	; GetWellSpace_Odds
+	23	[-]	GETGLOBAL	3 8	; GetWellSpace_Odds
+	24	[-]	RETURN   	3 2 0
+	25	[-]	RETURN   	0 1 0
+
+function <(none):615> (41 instructions, 164 bytes at 00000243BAB4D0F0)
+3 params, 14 stacks, 0 upvalues, 0 locals, 15 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_ComboAttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 3011
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 2	; 10
+	7	[-]	LOADK    	10 5	; 0
+	8	[-]	LOADK    	11 5	; 0
+	9	[-]	LOADK    	12 5	; 0
+	10	[-]	LOADK    	13 5	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	SELF     	3 1 250	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 6	; GOAL_COMMON_ComboRepeat
+	14	[-]	LOADK    	6 2	; 10
+	15	[-]	LOADK    	7 7	; 3010
+	16	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	17	[-]	LOADK    	9 8	; 999
+	18	[-]	LOADK    	10 5	; 0
+	19	[-]	CALL     	3 8 1
+	20	[-]	SELF     	3 1 250	; "AddSubGoal"
+	21	[-]	GETGLOBAL	5 6	; GOAL_COMMON_ComboRepeat
+	22	[-]	LOADK    	6 2	; 10
+	23	[-]	LOADK    	7 9	; 3023
+	24	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	25	[-]	LOADK    	9 8	; 999
+	26	[-]	LOADK    	10 5	; 0
+	27	[-]	CALL     	3 8 1
+	28	[-]	SELF     	3 1 250	; "AddSubGoal"
+	29	[-]	GETGLOBAL	5 10	; GOAL_COMMON_ComboFinal
+	30	[-]	LOADK    	6 11	; 5
+	31	[-]	LOADK    	7 12	; 3004
+	32	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	33	[-]	LOADK    	9 2	; 10
+	34	[-]	LOADK    	10 5	; 0
+	35	[-]	LOADK    	11 5	; 0
+	36	[-]	CALL     	3 9 1
+	37	[-]	LOADK    	3 14	; 100
+	38	[-]	SETGLOBAL	3 13	; GetWellSpace_Odds
+	39	[-]	GETGLOBAL	3 13	; GetWellSpace_Odds
+	40	[-]	RETURN   	3 2 0
+	41	[-]	RETURN   	0 1 0
+
+function <(none):631> (25 instructions, 100 bytes at 00000243BAB4D6F0)
+3 params, 14 stacks, 0 upvalues, 0 locals, 11 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_ComboAttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 3010
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 5	; 5
+	7	[-]	LOADK    	10 6	; 0
+	8	[-]	LOADK    	11 6	; 0
+	9	[-]	LOADK    	12 6	; 0
+	10	[-]	LOADK    	13 6	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	SELF     	3 1 250	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 7	; GOAL_COMMON_ComboFinal
+	14	[-]	LOADK    	6 2	; 10
+	15	[-]	LOADK    	7 8	; 3005
+	16	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	17	[-]	LOADK    	9 2	; 10
+	18	[-]	LOADK    	10 6	; 0
+	19	[-]	LOADK    	11 6	; 0
+	20	[-]	CALL     	3 9 1
+	21	[-]	LOADK    	3 10	; 100
+	22	[-]	SETGLOBAL	3 9	; GetWellSpace_Odds
+	23	[-]	GETGLOBAL	3 9	; GetWellSpace_Odds
+	24	[-]	RETURN   	3 2 0
+	25	[-]	RETURN   	0 1 0
+
+function <(none):645> (25 instructions, 100 bytes at 00000243BAB4DF70)
+3 params, 14 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_ComboAttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 3010
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 2	; 10
+	7	[-]	LOADK    	10 5	; 0
+	8	[-]	LOADK    	11 5	; 0
+	9	[-]	LOADK    	12 5	; 0
+	10	[-]	LOADK    	13 5	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	SELF     	3 1 250	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 6	; GOAL_COMMON_ComboFinal
+	14	[-]	LOADK    	6 2	; 10
+	15	[-]	LOADK    	7 7	; 3011
+	16	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	17	[-]	LOADK    	9 2	; 10
+	18	[-]	LOADK    	10 5	; 0
+	19	[-]	LOADK    	11 5	; 0
+	20	[-]	CALL     	3 9 1
+	21	[-]	LOADK    	3 9	; 100
+	22	[-]	SETGLOBAL	3 8	; GetWellSpace_Odds
+	23	[-]	GETGLOBAL	3 8	; GetWellSpace_Odds
+	24	[-]	RETURN   	3 2 0
+	25	[-]	RETURN   	0 1 0
+
+function <(none):659> (31 instructions, 124 bytes at 00000243BAB4E1F0)
+3 params, 17 stacks, 0 upvalues, 0 locals, 12 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 0
+	2	[-]	LOADK    	4 0	; 0
+	3	[-]	SELF     	5 0 251	; "GetRandam_Int"
+	4	[-]	LOADK    	7 2	; 1
+	5	[-]	LOADK    	8 3	; 100
+	6	[-]	CALL     	5 4 2
+	7	[-]	SELF     	6 1 254	; "AddSubGoal"
+	8	[-]	GETGLOBAL	8 5	; GOAL_COMMON_ComboAttackTunableSpin
+	9	[-]	LOADK    	9 6	; 10
+	10	[-]	LOADK    	10 7	; 3012
+	11	[-]	GETGLOBAL	11 8	; TARGET_ENE_0
+	12	[-]	LOADK    	12 6	; 10
+	13	[-]	LOADK    	13 0	; 0
+	14	[-]	LOADK    	14 0	; 0
+	15	[-]	LOADK    	15 0	; 0
+	16	[-]	LOADK    	16 0	; 0
+	17	[-]	CALL     	6 11 1
+	18	[-]	SELF     	6 1 254	; "AddSubGoal"
+	19	[-]	GETGLOBAL	8 9	; GOAL_COMMON_ComboFinal
+	20	[-]	LOADK    	9 6	; 10
+	21	[-]	LOADK    	10 10	; 3005
+	22	[-]	GETGLOBAL	11 8	; TARGET_ENE_0
+	23	[-]	LOADK    	12 6	; 10
+	24	[-]	LOADK    	13 0	; 0
+	25	[-]	LOADK    	14 0	; 0
+	26	[-]	CALL     	6 9 1
+	27	[-]	LOADK    	6 3	; 100
+	28	[-]	SETGLOBAL	6 11	; GetWellSpace_Odds
+	29	[-]	GETGLOBAL	6 11	; GetWellSpace_Odds
+	30	[-]	RETURN   	6 2 0
+	31	[-]	RETURN   	0 1 0
+
+function <(none):678> (25 instructions, 100 bytes at 00000243BAB4E270)
+3 params, 14 stacks, 0 upvalues, 0 locals, 13 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_ComboAttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 5201
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 5	; 999
+	7	[-]	LOADK    	10 6	; 0
+	8	[-]	LOADK    	11 6	; 0
+	9	[-]	LOADK    	12 6	; 0
+	10	[-]	LOADK    	13 6	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	SELF     	3 1 250	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 7	; GOAL_COMMON_ComboFinal
+	14	[-]	LOADK    	6 8	; 1
+	15	[-]	LOADK    	7 9	; 3027
+	16	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	17	[-]	LOADK    	9 10	; 9999
+	18	[-]	LOADK    	10 6	; 0
+	19	[-]	LOADK    	11 6	; 0
+	20	[-]	CALL     	3 9 1
+	21	[-]	LOADK    	3 12	; 100
+	22	[-]	SETGLOBAL	3 11	; GetWellSpace_Odds
+	23	[-]	GETGLOBAL	3 11	; GetWellSpace_Odds
+	24	[-]	RETURN   	3 2 0
+	25	[-]	RETURN   	0 1 0
+
+function <(none):692> (34 instructions, 136 bytes at 00000243BAB4DA70)
+3 params, 21 stacks, 0 upvalues, 0 locals, 12 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 6
+	2	[-]	LOADK    	4 0	; 6
+	3	[-]	LOADK    	5 0	; 6
+	4	[-]	LOADK    	6 1	; 0
+	5	[-]	LOADK    	7 1	; 0
+	6	[-]	LOADK    	8 2	; 1.5
+	7	[-]	LOADK    	9 3	; 3
+	8	[-]	GETGLOBAL	10 4	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	SELF     	10 1 255	; "AddSubGoal"
+	20	[-]	GETGLOBAL	12 6	; GOAL_COMMON_AttackTunableSpin
+	21	[-]	LOADK    	13 3	; 3
+	22	[-]	LOADK    	14 7	; 3027
+	23	[-]	GETGLOBAL	15 8	; TARGET_ENE_0
+	24	[-]	LOADK    	16 9	; 7
+	25	[-]	LOADK    	17 1	; 0
+	26	[-]	LOADK    	18 1	; 0
+	27	[-]	LOADK    	19 1	; 0
+	28	[-]	LOADK    	20 1	; 0
+	29	[-]	CALL     	10 11 1
+	30	[-]	LOADK    	10 11	; 100
+	31	[-]	SETGLOBAL	10 10	; GetWellSpace_Odds
+	32	[-]	GETGLOBAL	10 10	; GetWellSpace_Odds
+	33	[-]	RETURN   	10 2 0
+	34	[-]	RETURN   	0 1 0
+
+function <(none):716> (24 instructions, 96 bytes at 00000243BAB4DFF0)
+3 params, 14 stacks, 0 upvalues, 0 locals, 12 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_AttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 5202
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 5	; 7
+	7	[-]	LOADK    	10 6	; 0
+	8	[-]	LOADK    	11 6	; 0
+	9	[-]	LOADK    	12 6	; 0
+	10	[-]	LOADK    	13 6	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	SELF     	3 1 250	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 7	; GOAL_COMMON_ComboRepeat
+	14	[-]	LOADK    	6 2	; 10
+	15	[-]	LOADK    	7 8	; 3025
+	16	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	17	[-]	LOADK    	9 9	; 999
+	18	[-]	LOADK    	10 6	; 0
+	19	[-]	CALL     	3 8 1
+	20	[-]	LOADK    	3 11	; 100
+	21	[-]	SETGLOBAL	3 10	; GetWellSpace_Odds
+	22	[-]	GETGLOBAL	3 10	; GetWellSpace_Odds
+	23	[-]	RETURN   	3 2 0
+	24	[-]	RETURN   	0 1 0
+
+function <(none):730> (33 instructions, 132 bytes at 00000243BAB4D5F0)
+3 params, 14 stacks, 0 upvalues, 0 locals, 14 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_ComboAttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 3000
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 2	; 10
+	7	[-]	LOADK    	10 5	; 0
+	8	[-]	LOADK    	11 5	; 0
+	9	[-]	LOADK    	12 5	; 0
+	10	[-]	LOADK    	13 5	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	SELF     	3 1 250	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 6	; GOAL_COMMON_ComboRepeat
+	14	[-]	LOADK    	6 2	; 10
+	15	[-]	LOADK    	7 7	; 3003
+	16	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	17	[-]	LOADK    	9 8	; 999
+	18	[-]	LOADK    	10 5	; 0
+	19	[-]	CALL     	3 8 1
+	20	[-]	SELF     	3 1 250	; "AddSubGoal"
+	21	[-]	GETGLOBAL	5 9	; GOAL_COMMON_ComboFinal
+	22	[-]	LOADK    	6 10	; 5
+	23	[-]	LOADK    	7 11	; 3004
+	24	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	25	[-]	LOADK    	9 2	; 10
+	26	[-]	LOADK    	10 5	; 0
+	27	[-]	LOADK    	11 5	; 0
+	28	[-]	CALL     	3 9 1
+	29	[-]	LOADK    	3 13	; 100
+	30	[-]	SETGLOBAL	3 12	; GetWellSpace_Odds
+	31	[-]	GETGLOBAL	3 12	; GetWellSpace_Odds
+	32	[-]	RETURN   	3 2 0
+	33	[-]	RETURN   	0 1 0
+
+function <(none):745> (33 instructions, 132 bytes at 00000243BAB4D470)
+3 params, 14 stacks, 0 upvalues, 0 locals, 13 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_ComboAttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 3010
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 2	; 10
+	7	[-]	LOADK    	10 5	; 0
+	8	[-]	LOADK    	11 5	; 0
+	9	[-]	LOADK    	12 5	; 0
+	10	[-]	LOADK    	13 5	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	SELF     	3 1 250	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 6	; GOAL_COMMON_ComboRepeat
+	14	[-]	LOADK    	6 2	; 10
+	15	[-]	LOADK    	7 7	; 5201
+	16	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	17	[-]	LOADK    	9 8	; 999
+	18	[-]	LOADK    	10 5	; 0
+	19	[-]	CALL     	3 8 1
+	20	[-]	SELF     	3 1 250	; "AddSubGoal"
+	21	[-]	GETGLOBAL	5 9	; GOAL_COMMON_ComboFinal
+	22	[-]	LOADK    	6 2	; 10
+	23	[-]	LOADK    	7 10	; 3024
+	24	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	25	[-]	LOADK    	9 2	; 10
+	26	[-]	LOADK    	10 5	; 0
+	27	[-]	LOADK    	11 5	; 0
+	28	[-]	CALL     	3 9 1
+	29	[-]	LOADK    	3 12	; 100
+	30	[-]	SETGLOBAL	3 11	; GetWellSpace_Odds
+	31	[-]	GETGLOBAL	3 11	; GetWellSpace_Odds
+	32	[-]	RETURN   	3 2 0
+	33	[-]	RETURN   	0 1 0
+
+function <(none):764> (16 instructions, 64 bytes at 00000243BAB4D770)
+3 params, 14 stacks, 0 upvalues, 0 locals, 9 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_AttackTunableSpin
+	3	[-]	LOADK    	6 2	; 10
+	4	[-]	LOADK    	7 3	; 3002
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 5	; 7
+	7	[-]	LOADK    	10 6	; 0
+	8	[-]	LOADK    	11 6	; 0
+	9	[-]	LOADK    	12 6	; 0
+	10	[-]	LOADK    	13 6	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	LOADK    	3 8	; 100
+	13	[-]	SETGLOBAL	3 7	; GetWellSpace_Odds
+	14	[-]	GETGLOBAL	3 7	; GetWellSpace_Odds
+	15	[-]	RETURN   	3 2 0
+	16	[-]	RETURN   	0 1 0
+
+function <(none):777> (16 instructions, 64 bytes at 00000243BAB4D370)
+3 params, 14 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 3
+	2	[-]	LOADK    	4 1	; 45
+	3	[-]	SELF     	5 1 252	; "AddSubGoal"
+	4	[-]	GETGLOBAL	7 3	; GOAL_COMMON_Turn
+	5	[-]	MOVE     	8 3 0
+	6	[-]	GETGLOBAL	9 4	; TARGET_ENE_0
+	7	[-]	MOVE     	10 4 0
+	8	[-]	LOADK    	11 6	; -1
+	9	[-]	GETGLOBAL	12 7	; GOAL_RESULT_Success
+	10	[-]	LOADBOOL 	13 1 0
+	11	[-]	CALL     	5 9 1
+	12	[-]	LOADK    	5 9	; 0
+	13	[-]	SETGLOBAL	5 8	; GetWellSpace_Odds
+	14	[-]	GETGLOBAL	5 8	; GetWellSpace_Odds
+	15	[-]	RETURN   	5 2 0
+	16	[-]	RETURN   	0 1 0
+
+function <(none):793> (59 instructions, 236 bytes at 00000243BAB4D9F0)
+3 params, 15 stacks, 0 upvalues, 0 locals, 15 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 3
+	2	[-]	LOADK    	4 1	; 0
+	3	[-]	LOADK    	5 2	; 5202
+	4	[-]	GETGLOBAL	6 3	; SpaceCheck
+	5	[-]	MOVE     	7 0 0
+	6	[-]	MOVE     	8 1 0
+	7	[-]	LOADK    	9 5	; -45
+	8	[-]	LOADK    	10 6	; 2
+	9	[-]	CALL     	6 5 2
+	10	[-]	LOADBOOL 	7 1 0
+	11	[-]	EQ       	0 6 7
+	12	[-]	JMP      	0 22	; to 35
+	13	[-]	GETGLOBAL	6 3	; SpaceCheck
+	14	[-]	MOVE     	7 0 0
+	15	[-]	MOVE     	8 1 0
+	16	[-]	LOADK    	9 4	; 45
+	17	[-]	LOADK    	10 6	; 2
+	18	[-]	CALL     	6 5 2
+	19	[-]	LOADBOOL 	7 1 0
+	20	[-]	EQ       	0 6 7
+	21	[-]	JMP      	0 11	; to 33
+	22	[-]	SELF     	6 0 257	; "IsInsideTarget"
+	23	[-]	GETGLOBAL	8 8	; TARGET_ENE_0
+	24	[-]	GETGLOBAL	9 9	; AI_DIR_TYPE_R
+	25	[-]	LOADK    	10 10	; 180
+	26	[-]	CALL     	6 5 2
+	27	[-]	TEST     	6 6 0
+	28	[-]	JMP      	0 2	; to 31
+	29	[-]	LOADK    	5 2	; 5202
+	30	[-]	JMP      	0 15	; to 46
+	31	[-]	LOADK    	5 11	; 5203
+	32	[-]	JMP      	0 13	; to 46
+	33	[-]	LOADK    	5 2	; 5202
+	34	[-]	JMP      	0 11	; to 46
+	35	[-]	GETGLOBAL	6 3	; SpaceCheck
+	36	[-]	MOVE     	7 0 0
+	37	[-]	MOVE     	8 1 0
+	38	[-]	LOADK    	9 4	; 45
+	39	[-]	LOADK    	10 6	; 2
+	40	[-]	CALL     	6 5 2
+	41	[-]	LOADBOOL 	7 1 0
+	42	[-]	EQ       	0 6 7
+	43	[-]	JMP      	0 2	; to 46
+	44	[-]	LOADK    	5 11	; 5203
+	45	[-]	JMP      	0 0	; to 46
+	46	[-]	SELF     	6 1 262	; "AddSubGoal"
+	47	[-]	GETGLOBAL	8 13	; GOAL_COMMON_SpinStep
+	48	[-]	MOVE     	9 3 0
+	49	[-]	MOVE     	10 5 0
+	50	[-]	GETGLOBAL	11 8	; TARGET_ENE_0
+	51	[-]	MOVE     	12 4 0
+	52	[-]	GETGLOBAL	13 9	; AI_DIR_TYPE_R
+	53	[-]	LOADK    	14 1	; 0
+	54	[-]	CALL     	6 9 1
+	55	[-]	LOADK    	6 1	; 0
+	56	[-]	SETGLOBAL	6 14	; GetWellSpace_Odds
+	57	[-]	GETGLOBAL	6 14	; GetWellSpace_Odds
+	58	[-]	RETURN   	6 2 0
+	59	[-]	RETURN   	0 1 0
+
+function <(none):847> (81 instructions, 324 bytes at 00000243BAB4D3F0)
+3 params, 19 stacks, 0 upvalues, 0 locals, 23 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "SetNumber"
+	2	[-]	LOADK    	5 1	; 5
+	3	[-]	LOADK    	6 2	; 0
+	4	[-]	CALL     	3 4 1
+	5	[-]	SELF     	3 0 253	; "GetDist"
+	6	[-]	GETGLOBAL	5 4	; TARGET_ENE_0
+	7	[-]	CALL     	3 3 2
+	8	[-]	SELF     	4 0 255	; "GetRandam_Int"
+	9	[-]	LOADK    	6 6	; 1
+	10	[-]	LOADK    	7 7	; 100
+	11	[-]	CALL     	4 4 2
+	12	[-]	LOADK    	5 8	; -1
+	13	[-]	LOADK    	6 2	; 0
+	14	[-]	GETGLOBAL	7 9	; SpaceCheck
+	15	[-]	MOVE     	8 0 0
+	16	[-]	MOVE     	9 1 0
+	17	[-]	LOADK    	10 11	; -90
+	18	[-]	LOADK    	11 6	; 1
+	19	[-]	CALL     	7 5 2
+	20	[-]	LOADBOOL 	8 1 0
+	21	[-]	EQ       	0 7 8
+	22	[-]	JMP      	0 24	; to 47
+	23	[-]	GETGLOBAL	7 9	; SpaceCheck
+	24	[-]	MOVE     	8 0 0
+	25	[-]	MOVE     	9 1 0
+	26	[-]	LOADK    	10 10	; 90
+	27	[-]	LOADK    	11 6	; 1
+	28	[-]	CALL     	7 5 2
+	29	[-]	LOADBOOL 	8 1 0
+	30	[-]	EQ       	0 7 8
+	31	[-]	JMP      	0 13	; to 45
+	32	[-]	SELF     	7 0 262	; "IsInsideTargetEx"
+	33	[-]	GETGLOBAL	9 4	; TARGET_ENE_0
+	34	[-]	GETGLOBAL	10 13	; TARGET_SELF
+	35	[-]	GETGLOBAL	11 14	; AI_DIR_TYPE_R
+	36	[-]	LOADK    	12 15	; 180
+	37	[-]	LOADK    	13 16	; 999
+	38	[-]	CALL     	7 7 2
+	39	[-]	TEST     	7 7 0
+	40	[-]	JMP      	0 2	; to 43
+	41	[-]	LOADK    	6 6	; 1
+	42	[-]	JMP      	0 15	; to 58
+	43	[-]	LOADK    	6 2	; 0
+	44	[-]	JMP      	0 13	; to 58
+	45	[-]	LOADK    	6 2	; 0
+	46	[-]	JMP      	0 11	; to 58
+	47	[-]	GETGLOBAL	7 9	; SpaceCheck
+	48	[-]	MOVE     	8 0 0
+	49	[-]	MOVE     	9 1 0
+	50	[-]	LOADK    	10 10	; 90
+	51	[-]	LOADK    	11 6	; 1
+	52	[-]	CALL     	7 5 2
+	53	[-]	LOADBOOL 	8 1 0
+	54	[-]	EQ       	0 7 8
+	55	[-]	JMP      	0 2	; to 58
+	56	[-]	LOADK    	6 6	; 1
+	57	[-]	JMP      	0 0	; to 58
+	58	[-]	LOADK    	7 17	; 4
+	59	[-]	SELF     	8 0 255	; "GetRandam_Int"
+	60	[-]	LOADK    	10 10	; 90
+	61	[-]	LOADK    	11 18	; 120
+	62	[-]	CALL     	8 4 2
+	63	[-]	SELF     	9 0 250	; "SetNumber"
+	64	[-]	LOADK    	11 19	; 10
+	65	[-]	MOVE     	12 6 0
+	66	[-]	CALL     	9 4 1
+	67	[-]	SELF     	9 1 270	; "AddSubGoal"
+	68	[-]	GETGLOBAL	11 21	; GOAL_COMMON_SidewayMove
+	69	[-]	MOVE     	12 7 0
+	70	[-]	GETGLOBAL	13 4	; TARGET_ENE_0
+	71	[-]	MOVE     	14 6 0
+	72	[-]	MOVE     	15 8 0
+	73	[-]	LOADBOOL 	16 1 0
+	74	[-]	LOADBOOL 	17 1 0
+	75	[-]	MOVE     	18 5 0
+	76	[-]	CALL     	9 10 1
+	77	[-]	LOADK    	9 7	; 100
+	78	[-]	SETGLOBAL	9 22	; GetWellSpace_Odds
+	79	[-]	GETGLOBAL	9 22	; GetWellSpace_Odds
+	80	[-]	RETURN   	9 2 0
+	81	[-]	RETURN   	0 1 0
+
+function <(none):908> (44 instructions, 176 bytes at 00000243BAB4D4F0)
+3 params, 16 stacks, 0 upvalues, 0 locals, 15 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "GetDist"
+	2	[-]	GETGLOBAL	5 1	; TARGET_ENE_0
+	3	[-]	CALL     	3 3 2
+	4	[-]	LOADK    	4 2	; 3
+	5	[-]	LOADK    	5 3	; 0
+	6	[-]	LOADK    	6 4	; 5201
+	7	[-]	GETGLOBAL	7 5	; SpaceCheck
+	8	[-]	MOVE     	8 0 0
+	9	[-]	MOVE     	9 1 0
+	10	[-]	LOADK    	10 6	; 180
+	11	[-]	LOADK    	11 7	; 2
+	12	[-]	CALL     	7 5 2
+	13	[-]	LOADBOOL 	8 1 0
+	14	[-]	EQ       	0 7 8
+	15	[-]	JMP      	0 15	; to 31
+	16	[-]	GETGLOBAL	7 5	; SpaceCheck
+	17	[-]	MOVE     	8 0 0
+	18	[-]	MOVE     	9 1 0
+	19	[-]	LOADK    	10 6	; 180
+	20	[-]	LOADK    	11 8	; 4
+	21	[-]	CALL     	7 5 2
+	22	[-]	LOADBOOL 	8 1 0
+	23	[-]	EQ       	0 7 8
+	24	[-]	JMP      	0 6	; to 31
+	25	[-]	LT       	0 258 3	; 4 
+	26	[-]	JMP      	0 1	; to 28
+	27	[-]	JMP      	0 3	; to 31
+	28	[-]	LOADK    	6 9	; 5211
+	29	[-]	JMP      	0 1	; to 31
+	30	[-]	JMP      	0 0	; to 31
+	31	[-]	SELF     	7 1 260	; "AddSubGoal"
+	32	[-]	GETGLOBAL	9 11	; GOAL_COMMON_SpinStep
+	33	[-]	MOVE     	10 4 0
+	34	[-]	MOVE     	11 6 0
+	35	[-]	GETGLOBAL	12 1	; TARGET_ENE_0
+	36	[-]	MOVE     	13 5 0
+	37	[-]	GETGLOBAL	14 12	; AI_DIR_TYPE_B
+	38	[-]	LOADK    	15 3	; 0
+	39	[-]	CALL     	7 9 1
+	40	[-]	LOADK    	7 14	; 100
+	41	[-]	SETGLOBAL	7 13	; GetWellSpace_Odds
+	42	[-]	GETGLOBAL	7 13	; GetWellSpace_Odds
+	43	[-]	RETURN   	7 2 0
+	44	[-]	RETURN   	0 1 0
+
+function <(none):957> (26 instructions, 104 bytes at 00000243BAB4DE70)
+3 params, 16 stacks, 0 upvalues, 0 locals, 13 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "GetRandam_Float"
+	2	[-]	LOADK    	5 1	; 2
+	3	[-]	LOADK    	6 2	; 4
+	4	[-]	CALL     	3 4 2
+	5	[-]	SELF     	4 0 250	; "GetRandam_Float"
+	6	[-]	LOADK    	6 3	; 5
+	7	[-]	LOADK    	7 4	; 7
+	8	[-]	CALL     	4 4 2
+	9	[-]	SELF     	5 0 255	; "GetDist"
+	10	[-]	GETGLOBAL	7 6	; TARGET_ENE_0
+	11	[-]	CALL     	5 3 2
+	12	[-]	LOADK    	6 8	; -1
+	13	[-]	SELF     	7 1 259	; "AddSubGoal"
+	14	[-]	GETGLOBAL	9 10	; GOAL_COMMON_LeaveTarget
+	15	[-]	MOVE     	10 3 0
+	16	[-]	GETGLOBAL	11 6	; TARGET_ENE_0
+	17	[-]	MOVE     	12 4 0
+	18	[-]	GETGLOBAL	13 6	; TARGET_ENE_0
+	19	[-]	LOADBOOL 	14 1 0
+	20	[-]	MOVE     	15 6 0
+	21	[-]	CALL     	7 9 1
+	22	[-]	LOADK    	7 12	; 0
+	23	[-]	SETGLOBAL	7 11	; GetWellSpace_Odds
+	24	[-]	GETGLOBAL	7 11	; GetWellSpace_Odds
+	25	[-]	RETURN   	7 2 0
+	26	[-]	RETURN   	0 1 0
+
+function <(none):975> (13 instructions, 52 bytes at 00000243BAB4DCF0)
+3 params, 11 stacks, 0 upvalues, 0 locals, 6 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_Wait
+	3	[-]	LOADK    	6 2	; 0.5
+	4	[-]	GETGLOBAL	7 3	; TARGET_SELF
+	5	[-]	LOADK    	8 4	; 0
+	6	[-]	LOADK    	9 4	; 0
+	7	[-]	LOADK    	10 4	; 0
+	8	[-]	CALL     	3 8 1
+	9	[-]	LOADK    	3 4	; 0
+	10	[-]	SETGLOBAL	3 5	; GetWellSpace_Odds
+	11	[-]	GETGLOBAL	3 5	; GetWellSpace_Odds
+	12	[-]	RETURN   	3 2 0
+	13	[-]	RETURN   	0 1 0
+
+function <(none):988> (171 instructions, 684 bytes at 00000243BAB4DBF0)
+3 params, 17 stacks, 0 upvalues, 0 locals, 26 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "GetDist"
+	2	[-]	GETGLOBAL	5 1	; TARGET_ENE_0
+	3	[-]	CALL     	3 3 2
+	4	[-]	SELF     	4 0 252	; "GetDistYSigned"
+	5	[-]	GETGLOBAL	6 1	; TARGET_ENE_0
+	6	[-]	CALL     	4 3 2
+	7	[-]	GETGLOBAL	5 3	; math
+	8	[-]	GETTABLE 	5 5 254	; "tan"
+	9	[-]	GETGLOBAL	6 3	; math
+	10	[-]	GETTABLE 	6 6 255	; "deg"
+	11	[-]	LOADK    	7 6	; 30
+	12	[-]	CALL     	6 2 0
+	13	[-]	CALL     	5 0 2
+	14	[-]	DIV      	5 4 5
+	15	[-]	SELF     	6 0 257	; "GetRandam_Int"
+	16	[-]	LOADK    	8 8	; 0
+	17	[-]	LOADK    	9 9	; 1
+	18	[-]	CALL     	6 4 2
+	19	[-]	LE       	0 260 4	; 3 
+	20	[-]	JMP      	0 72	; to 93
+	21	[-]	ADD      	7 5 259	; - 1
+	22	[-]	LE       	0 7 3
+	23	[-]	JMP      	0 38	; to 62
+	24	[-]	GETGLOBAL	7 11	; SpaceCheck
+	25	[-]	MOVE     	8 0 0
+	26	[-]	MOVE     	9 1 0
+	27	[-]	LOADK    	10 8	; 0
+	28	[-]	LOADK    	11 12	; 4
+	29	[-]	CALL     	7 5 2
+	30	[-]	LOADBOOL 	8 1 0
+	31	[-]	EQ       	0 7 8
+	32	[-]	JMP      	0 10	; to 43
+	33	[-]	SELF     	7 1 263	; "AddSubGoal"
+	34	[-]	GETGLOBAL	9 14	; GOAL_COMMON_ApproachTarget
+	35	[-]	LOADK    	10 15	; 0.1
+	36	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	37	[-]	MOVE     	12 5 0
+	38	[-]	GETGLOBAL	13 16	; TARGET_SELF
+	39	[-]	LOADBOOL 	14 0 0
+	40	[-]	LOADK    	15 17	; -1
+	41	[-]	CALL     	7 9 1
+	42	[-]	JMP      	0 124	; to 167
+	43	[-]	GETGLOBAL	7 11	; SpaceCheck
+	44	[-]	MOVE     	8 0 0
+	45	[-]	MOVE     	9 1 0
+	46	[-]	LOADK    	10 8	; 0
+	47	[-]	LOADK    	11 10	; 3
+	48	[-]	CALL     	7 5 2
+	49	[-]	LOADBOOL 	8 1 0
+	50	[-]	EQ       	0 7 8
+	51	[-]	JMP      	0 115	; to 167
+	52	[-]	SELF     	7 1 263	; "AddSubGoal"
+	53	[-]	GETGLOBAL	9 14	; GOAL_COMMON_ApproachTarget
+	54	[-]	LOADK    	10 18	; 0.5
+	55	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	56	[-]	MOVE     	12 5 0
+	57	[-]	GETGLOBAL	13 16	; TARGET_SELF
+	58	[-]	LOADBOOL 	14 1 0
+	59	[-]	LOADK    	15 17	; -1
+	60	[-]	CALL     	7 9 1
+	61	[-]	JMP      	0 105	; to 167
+	62	[-]	SUB      	7 5 259	; - 1
+	63	[-]	LE       	0 3 7
+	64	[-]	JMP      	0 10	; to 75
+	65	[-]	SELF     	7 1 263	; "AddSubGoal"
+	66	[-]	GETGLOBAL	9 19	; GOAL_COMMON_LeaveTarget
+	67	[-]	LOADK    	10 20	; 10
+	68	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	69	[-]	MOVE     	12 5 0
+	70	[-]	GETGLOBAL	13 1	; TARGET_ENE_0
+	71	[-]	LOADBOOL 	14 1 0
+	72	[-]	LOADK    	15 17	; -1
+	73	[-]	CALL     	7 9 1
+	74	[-]	JMP      	0 92	; to 167
+	75	[-]	SELF     	7 1 263	; "AddSubGoal"
+	76	[-]	GETGLOBAL	9 21	; GOAL_COMMON_SidewayMove
+	77	[-]	LOADK    	10 10	; 3
+	78	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	79	[-]	MOVE     	12 6 0
+	80	[-]	SELF     	13 0 257	; "GetRandam_Int"
+	81	[-]	LOADK    	15 6	; 30
+	82	[-]	LOADK    	16 22	; 45
+	83	[-]	CALL     	13 4 2
+	84	[-]	LOADBOOL 	14 1 0
+	85	[-]	LOADBOOL 	15 1 0
+	86	[-]	LOADK    	16 17	; -1
+	87	[-]	CALL     	7 10 1
+	88	[-]	SELF     	7 0 273	; "SetNumber"
+	89	[-]	LOADK    	9 20	; 10
+	90	[-]	MOVE     	10 6 0
+	91	[-]	CALL     	7 4 1
+	92	[-]	JMP      	0 74	; to 167
+	93	[-]	GETGLOBAL	7 11	; SpaceCheck
+	94	[-]	MOVE     	8 0 0
+	95	[-]	MOVE     	9 1 0
+	96	[-]	LOADK    	10 8	; 0
+	97	[-]	LOADK    	11 12	; 4
+	98	[-]	CALL     	7 5 2
+	99	[-]	LOADBOOL 	8 1 0
+	100	[-]	EQ       	0 7 8
+	101	[-]	JMP      	0 10	; to 112
+	102	[-]	SELF     	7 1 263	; "AddSubGoal"
+	103	[-]	GETGLOBAL	9 14	; GOAL_COMMON_ApproachTarget
+	104	[-]	LOADK    	10 15	; 0.1
+	105	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	106	[-]	LOADK    	12 8	; 0
+	107	[-]	GETGLOBAL	13 16	; TARGET_SELF
+	108	[-]	LOADBOOL 	14 0 0
+	109	[-]	LOADK    	15 17	; -1
+	110	[-]	CALL     	7 9 1
+	111	[-]	JMP      	0 55	; to 167
+	112	[-]	GETGLOBAL	7 11	; SpaceCheck
+	113	[-]	MOVE     	8 0 0
+	114	[-]	MOVE     	9 1 0
+	115	[-]	LOADK    	10 8	; 0
+	116	[-]	LOADK    	11 10	; 3
+	117	[-]	CALL     	7 5 2
+	118	[-]	LOADBOOL 	8 1 0
+	119	[-]	EQ       	0 7 8
+	120	[-]	JMP      	0 10	; to 131
+	121	[-]	SELF     	7 1 263	; "AddSubGoal"
+	122	[-]	GETGLOBAL	9 14	; GOAL_COMMON_ApproachTarget
+	123	[-]	LOADK    	10 18	; 0.5
+	124	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	125	[-]	LOADK    	12 8	; 0
+	126	[-]	GETGLOBAL	13 16	; TARGET_SELF
+	127	[-]	LOADBOOL 	14 1 0
+	128	[-]	LOADK    	15 17	; -1
+	129	[-]	CALL     	7 9 1
+	130	[-]	JMP      	0 36	; to 167
+	131	[-]	GETGLOBAL	7 11	; SpaceCheck
+	132	[-]	MOVE     	8 0 0
+	133	[-]	MOVE     	9 1 0
+	134	[-]	LOADK    	10 8	; 0
+	135	[-]	LOADK    	11 9	; 1
+	136	[-]	CALL     	7 5 2
+	137	[-]	LOADBOOL 	8 0 0
+	138	[-]	EQ       	0 7 8
+	139	[-]	JMP      	0 10	; to 150
+	140	[-]	SELF     	7 1 263	; "AddSubGoal"
+	141	[-]	GETGLOBAL	9 19	; GOAL_COMMON_LeaveTarget
+	142	[-]	LOADK    	10 18	; 0.5
+	143	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	144	[-]	LOADK    	12 24	; 999
+	145	[-]	GETGLOBAL	13 1	; TARGET_ENE_0
+	146	[-]	LOADBOOL 	14 1 0
+	147	[-]	LOADK    	15 17	; -1
+	148	[-]	CALL     	7 9 1
+	149	[-]	JMP      	0 17	; to 167
+	150	[-]	SELF     	7 1 263	; "AddSubGoal"
+	151	[-]	GETGLOBAL	9 21	; GOAL_COMMON_SidewayMove
+	152	[-]	LOADK    	10 10	; 3
+	153	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	154	[-]	MOVE     	12 6 0
+	155	[-]	SELF     	13 0 257	; "GetRandam_Int"
+	156	[-]	LOADK    	15 6	; 30
+	157	[-]	LOADK    	16 22	; 45
+	158	[-]	CALL     	13 4 2
+	159	[-]	LOADBOOL 	14 1 0
+	160	[-]	LOADBOOL 	15 1 0
+	161	[-]	LOADK    	16 17	; -1
+	162	[-]	CALL     	7 10 1
+	163	[-]	SELF     	7 0 273	; "SetNumber"
+	164	[-]	LOADK    	9 20	; 10
+	165	[-]	MOVE     	10 6 0
+	166	[-]	CALL     	7 4 1
+	167	[-]	LOADK    	7 8	; 0
+	168	[-]	SETGLOBAL	7 25	; GetWellSpace_Odds
+	169	[-]	GETGLOBAL	7 25	; GetWellSpace_Odds
+	170	[-]	RETURN   	7 2 0
+	171	[-]	RETURN   	0 1 0
+
+function <(none):1057> (53 instructions, 212 bytes at 00000243BAB4DC70)
+3 params, 19 stacks, 0 upvalues, 0 locals, 16 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "GetDist"
+	2	[-]	GETGLOBAL	5 1	; TARGET_ENE_0
+	3	[-]	CALL     	3 3 2
+	4	[-]	LOADK    	4 2	; 1.5
+	5	[-]	LOADK    	5 2	; 1.5
+	6	[-]	SELF     	6 0 253	; "GetRandam_Int"
+	7	[-]	LOADK    	8 4	; 30
+	8	[-]	LOADK    	9 5	; 45
+	9	[-]	CALL     	6 4 2
+	10	[-]	LOADK    	7 7	; -1
+	11	[-]	SELF     	8 0 253	; "GetRandam_Int"
+	12	[-]	LOADK    	10 8	; 0
+	13	[-]	LOADK    	11 6	; 1
+	14	[-]	CALL     	8 4 2
+	15	[-]	LE       	0 3 259	; - 3
+	16	[-]	JMP      	0 11	; to 28
+	17	[-]	SELF     	9 1 260	; "AddSubGoal"
+	18	[-]	GETGLOBAL	11 11	; GOAL_COMMON_SidewayMove
+	19	[-]	MOVE     	12 4 0
+	20	[-]	GETGLOBAL	13 1	; TARGET_ENE_0
+	21	[-]	MOVE     	14 8 0
+	22	[-]	MOVE     	15 6 0
+	23	[-]	LOADBOOL 	16 1 0
+	24	[-]	LOADBOOL 	17 1 0
+	25	[-]	MOVE     	18 7 0
+	26	[-]	CALL     	9 10 1
+	27	[-]	JMP      	0 21	; to 49
+	28	[-]	LE       	0 3 262	; - 8
+	29	[-]	JMP      	0 10	; to 40
+	30	[-]	SELF     	9 1 260	; "AddSubGoal"
+	31	[-]	GETGLOBAL	11 13	; GOAL_COMMON_ApproachTarget
+	32	[-]	MOVE     	12 5 0
+	33	[-]	GETGLOBAL	13 1	; TARGET_ENE_0
+	34	[-]	LOADK    	14 9	; 3
+	35	[-]	GETGLOBAL	15 14	; TARGET_SELF
+	36	[-]	LOADBOOL 	16 1 0
+	37	[-]	LOADK    	17 7	; -1
+	38	[-]	CALL     	9 9 1
+	39	[-]	JMP      	0 9	; to 49
+	40	[-]	SELF     	9 1 260	; "AddSubGoal"
+	41	[-]	GETGLOBAL	11 13	; GOAL_COMMON_ApproachTarget
+	42	[-]	MOVE     	12 5 0
+	43	[-]	GETGLOBAL	13 1	; TARGET_ENE_0
+	44	[-]	LOADK    	14 12	; 8
+	45	[-]	GETGLOBAL	15 14	; TARGET_SELF
+	46	[-]	LOADBOOL 	16 1 0
+	47	[-]	LOADK    	17 7	; -1
+	48	[-]	CALL     	9 9 1
+	49	[-]	LOADK    	9 8	; 0
+	50	[-]	SETGLOBAL	9 15	; GetWellSpace_Odds
+	51	[-]	GETGLOBAL	9 15	; GetWellSpace_Odds
+	52	[-]	RETURN   	9 2 0
+	53	[-]	RETURN   	0 1 0
+
+function <(none):1089> (15 instructions, 60 bytes at 00000243BAB4D570)
+3 params, 13 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 2
+	2	[-]	SELF     	4 1 251	; "AddSubGoal"
+	3	[-]	GETGLOBAL	6 2	; GOAL_COMMON_ApproachTarget
+	4	[-]	MOVE     	7 3 0
+	5	[-]	GETGLOBAL	8 3	; TARGET_ENE_0
+	6	[-]	LOADK    	9 4	; 3.9
+	7	[-]	GETGLOBAL	10 5	; TARGET_SELF
+	8	[-]	LOADBOOL 	11 0 0
+	9	[-]	LOADK    	12 7	; -1
+	10	[-]	CALL     	4 9 1
+	11	[-]	LOADK    	4 9	; 0
+	12	[-]	SETGLOBAL	4 8	; GetWellSpace_Odds
+	13	[-]	GETGLOBAL	4 8	; GetWellSpace_Odds
+	14	[-]	RETURN   	4 2 0
+	15	[-]	RETURN   	0 1 0
+
+function <(none):1104> (77 instructions, 308 bytes at 00000243BAB4D7F0)
+3 params, 19 stacks, 0 upvalues, 0 locals, 23 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "GetDist"
+	2	[-]	GETGLOBAL	5 1	; TARGET_ENE_0
+	3	[-]	CALL     	3 3 2
+	4	[-]	SELF     	4 0 252	; "GetRandam_Int"
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 100
+	7	[-]	CALL     	4 4 2
+	8	[-]	LOADK    	5 5	; 9910
+	9	[-]	LOADK    	6 6	; 0
+	10	[-]	GETGLOBAL	7 7	; SpaceCheck
+	11	[-]	MOVE     	8 0 0
+	12	[-]	MOVE     	9 1 0
+	13	[-]	LOADK    	10 9	; -90
+	14	[-]	LOADK    	11 3	; 1
+	15	[-]	CALL     	7 5 2
+	16	[-]	LOADBOOL 	8 1 0
+	17	[-]	EQ       	0 7 8
+	18	[-]	JMP      	0 24	; to 43
+	19	[-]	GETGLOBAL	7 7	; SpaceCheck
+	20	[-]	MOVE     	8 0 0
+	21	[-]	MOVE     	9 1 0
+	22	[-]	LOADK    	10 8	; 90
+	23	[-]	LOADK    	11 3	; 1
+	24	[-]	CALL     	7 5 2
+	25	[-]	LOADBOOL 	8 1 0
+	26	[-]	EQ       	0 7 8
+	27	[-]	JMP      	0 13	; to 41
+	28	[-]	SELF     	7 0 260	; "IsInsideTargetEx"
+	29	[-]	GETGLOBAL	9 1	; TARGET_ENE_0
+	30	[-]	GETGLOBAL	10 11	; TARGET_SELF
+	31	[-]	GETGLOBAL	11 12	; AI_DIR_TYPE_R
+	32	[-]	LOADK    	12 13	; 180
+	33	[-]	LOADK    	13 14	; 999
+	34	[-]	CALL     	7 7 2
+	35	[-]	TEST     	7 7 0
+	36	[-]	JMP      	0 2	; to 39
+	37	[-]	LOADK    	6 3	; 1
+	38	[-]	JMP      	0 15	; to 54
+	39	[-]	LOADK    	6 6	; 0
+	40	[-]	JMP      	0 13	; to 54
+	41	[-]	LOADK    	6 6	; 0
+	42	[-]	JMP      	0 11	; to 54
+	43	[-]	GETGLOBAL	7 7	; SpaceCheck
+	44	[-]	MOVE     	8 0 0
+	45	[-]	MOVE     	9 1 0
+	46	[-]	LOADK    	10 8	; 90
+	47	[-]	LOADK    	11 3	; 1
+	48	[-]	CALL     	7 5 2
+	49	[-]	LOADBOOL 	8 1 0
+	50	[-]	EQ       	0 7 8
+	51	[-]	JMP      	0 2	; to 54
+	52	[-]	LOADK    	6 3	; 1
+	53	[-]	JMP      	0 0	; to 54
+	54	[-]	LOADK    	7 15	; 3
+	55	[-]	SELF     	8 0 252	; "GetRandam_Int"
+	56	[-]	LOADK    	10 16	; 30
+	57	[-]	LOADK    	11 17	; 45
+	58	[-]	CALL     	8 4 2
+	59	[-]	SELF     	9 0 268	; "SetNumber"
+	60	[-]	LOADK    	11 19	; 10
+	61	[-]	MOVE     	12 6 0
+	62	[-]	CALL     	9 4 1
+	63	[-]	SELF     	9 1 270	; "AddSubGoal"
+	64	[-]	GETGLOBAL	11 21	; GOAL_COMMON_SidewayMove
+	65	[-]	MOVE     	12 7 0
+	66	[-]	GETGLOBAL	13 1	; TARGET_ENE_0
+	67	[-]	MOVE     	14 6 0
+	68	[-]	MOVE     	15 8 0
+	69	[-]	LOADBOOL 	16 1 0
+	70	[-]	LOADBOOL 	17 1 0
+	71	[-]	MOVE     	18 5 0
+	72	[-]	CALL     	9 10 1
+	73	[-]	LOADK    	9 4	; 100
+	74	[-]	SETGLOBAL	9 22	; GetWellSpace_Odds
+	75	[-]	GETGLOBAL	9 22	; GetWellSpace_Odds
+	76	[-]	RETURN   	9 2 0
+	77	[-]	RETURN   	0 1 0
+
+function <(none):1154> (79 instructions, 316 bytes at 00000243BAB4DAF0)
+3 params, 18 stacks, 0 upvalues, 0 locals, 23 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 3.5
+	2	[-]	SELF     	4 0 251	; "GetRandam_Int"
+	3	[-]	LOADK    	6 2	; 30
+	4	[-]	LOADK    	7 3	; 45
+	5	[-]	CALL     	4 4 2
+	6	[-]	SELF     	5 0 254	; "GetDist"
+	7	[-]	GETGLOBAL	7 5	; TARGET_ENE_0
+	8	[-]	CALL     	5 3 2
+	9	[-]	LOADK    	6 6	; 0
+	10	[-]	GETGLOBAL	7 7	; SpaceCheck
+	11	[-]	MOVE     	8 0 0
+	12	[-]	MOVE     	9 1 0
+	13	[-]	LOADK    	10 9	; -90
+	14	[-]	LOADK    	11 10	; 1
+	15	[-]	CALL     	7 5 2
+	16	[-]	LOADBOOL 	8 1 0
+	17	[-]	EQ       	0 7 8
+	18	[-]	JMP      	0 22	; to 41
+	19	[-]	GETGLOBAL	7 7	; SpaceCheck
+	20	[-]	MOVE     	8 0 0
+	21	[-]	MOVE     	9 1 0
+	22	[-]	LOADK    	10 8	; 90
+	23	[-]	LOADK    	11 10	; 1
+	24	[-]	CALL     	7 5 2
+	25	[-]	LOADBOOL 	8 1 0
+	26	[-]	EQ       	0 7 8
+	27	[-]	JMP      	0 11	; to 39
+	28	[-]	SELF     	7 0 261	; "IsInsideTarget"
+	29	[-]	GETGLOBAL	9 5	; TARGET_ENE_0
+	30	[-]	GETGLOBAL	10 12	; AI_DIR_TYPE_R
+	31	[-]	LOADK    	11 13	; 180
+	32	[-]	CALL     	7 5 2
+	33	[-]	TEST     	7 7 0
+	34	[-]	JMP      	0 2	; to 37
+	35	[-]	LOADK    	6 6	; 0
+	36	[-]	JMP      	0 15	; to 52
+	37	[-]	LOADK    	6 10	; 1
+	38	[-]	JMP      	0 13	; to 52
+	39	[-]	LOADK    	6 6	; 0
+	40	[-]	JMP      	0 11	; to 52
+	41	[-]	GETGLOBAL	7 7	; SpaceCheck
+	42	[-]	MOVE     	8 0 0
+	43	[-]	MOVE     	9 1 0
+	44	[-]	LOADK    	10 8	; 90
+	45	[-]	LOADK    	11 10	; 1
+	46	[-]	CALL     	7 5 2
+	47	[-]	LOADBOOL 	8 1 0
+	48	[-]	EQ       	0 7 8
+	49	[-]	JMP      	0 2	; to 52
+	50	[-]	LOADK    	6 10	; 1
+	51	[-]	JMP      	0 0	; to 52
+	52	[-]	LE       	0 5 264	; - 2
+	53	[-]	JMP      	0 11	; to 65
+	54	[-]	SELF     	7 1 265	; "AddSubGoal"
+	55	[-]	GETGLOBAL	9 16	; GOAL_COMMON_AttackTunableSpin
+	56	[-]	LOADK    	10 17	; 10
+	57	[-]	LOADK    	11 18	; 5201
+	58	[-]	GETGLOBAL	12 5	; TARGET_ENE_0
+	59	[-]	LOADK    	13 19	; 9999
+	60	[-]	LOADK    	14 6	; 0
+	61	[-]	LOADK    	15 6	; 0
+	62	[-]	LOADK    	16 6	; 0
+	63	[-]	LOADK    	17 6	; 0
+	64	[-]	CALL     	7 11 1
+	65	[-]	SELF     	7 1 265	; "AddSubGoal"
+	66	[-]	GETGLOBAL	9 20	; GOAL_COMMON_SidewayMove
+	67	[-]	MOVE     	10 3 0
+	68	[-]	GETGLOBAL	11 5	; TARGET_ENE_0
+	69	[-]	MOVE     	12 6 0
+	70	[-]	MOVE     	13 4 0
+	71	[-]	LOADBOOL 	14 1 0
+	72	[-]	LOADBOOL 	15 1 0
+	73	[-]	LOADK    	16 21	; -1
+	74	[-]	CALL     	7 10 1
+	75	[-]	LOADK    	7 6	; 0
+	76	[-]	SETGLOBAL	7 22	; GetWellSpace_Odds
+	77	[-]	GETGLOBAL	7 22	; GetWellSpace_Odds
+	78	[-]	RETURN   	7 2 0
+	79	[-]	RETURN   	0 1 0
+
+function <(none):1202> (47 instructions, 188 bytes at 00000243BAB4DDF0)
+3 params, 25 stacks, 0 upvalues, 0 locals, 16 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 7
+	2	[-]	LOADK    	4 1	; 5
+	3	[-]	LOADK    	5 1	; 5
+	4	[-]	LOADK    	6 2	; 0
+	5	[-]	LOADK    	7 2	; 0
+	6	[-]	LOADK    	8 3	; 1.5
+	7	[-]	LOADK    	9 4	; 3
+	8	[-]	GETGLOBAL	10 5	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	LOADK    	10 6	; 10
+	20	[-]	LOADK    	11 6	; 10
+	21	[-]	LOADK    	12 2	; 0
+	22	[-]	LOADK    	13 2	; 0
+	23	[-]	SELF     	14 1 257	; "AddSubGoal"
+	24	[-]	GETGLOBAL	16 8	; GOAL_COMMON_ComboAttackTunableSpin
+	25	[-]	LOADK    	17 6	; 10
+	26	[-]	LOADK    	18 9	; 5202
+	27	[-]	GETGLOBAL	19 10	; TARGET_ENE_0
+	28	[-]	MOVE     	20 10 0
+	29	[-]	MOVE     	21 12 0
+	30	[-]	MOVE     	22 13 0
+	31	[-]	LOADK    	23 2	; 0
+	32	[-]	LOADK    	24 2	; 0
+	33	[-]	CALL     	14 11 1
+	34	[-]	SELF     	14 1 257	; "AddSubGoal"
+	35	[-]	GETGLOBAL	16 11	; GOAL_COMMON_ComboFinal
+	36	[-]	LOADK    	17 6	; 10
+	37	[-]	LOADK    	18 12	; 3027
+	38	[-]	GETGLOBAL	19 10	; TARGET_ENE_0
+	39	[-]	LOADK    	20 13	; 9999
+	40	[-]	LOADK    	21 2	; 0
+	41	[-]	LOADK    	22 2	; 0
+	42	[-]	CALL     	14 9 1
+	43	[-]	LOADK    	14 15	; 100
+	44	[-]	SETGLOBAL	14 14	; GetWellSpace_Odds
+	45	[-]	GETGLOBAL	14 14	; GetWellSpace_Odds
+	46	[-]	RETURN   	14 2 0
+	47	[-]	RETURN   	0 1 0
+
+function <(none):1232> (47 instructions, 188 bytes at 00000243BAB4D870)
+3 params, 25 stacks, 0 upvalues, 0 locals, 16 constants, 0 functions
+	1	[-]	LOADK    	3 0	; 7
+	2	[-]	LOADK    	4 1	; 5
+	3	[-]	LOADK    	5 1	; 5
+	4	[-]	LOADK    	6 2	; 0
+	5	[-]	LOADK    	7 2	; 0
+	6	[-]	LOADK    	8 3	; 1.5
+	7	[-]	LOADK    	9 4	; 3
+	8	[-]	GETGLOBAL	10 5	; Approach_Act_Flex
+	9	[-]	MOVE     	11 0 0
+	10	[-]	MOVE     	12 1 0
+	11	[-]	MOVE     	13 3 0
+	12	[-]	MOVE     	14 4 0
+	13	[-]	MOVE     	15 5 0
+	14	[-]	MOVE     	16 6 0
+	15	[-]	MOVE     	17 7 0
+	16	[-]	MOVE     	18 8 0
+	17	[-]	MOVE     	19 9 0
+	18	[-]	CALL     	10 10 1
+	19	[-]	LOADK    	10 6	; 10
+	20	[-]	LOADK    	11 6	; 10
+	21	[-]	LOADK    	12 2	; 0
+	22	[-]	LOADK    	13 2	; 0
+	23	[-]	SELF     	14 1 257	; "AddSubGoal"
+	24	[-]	GETGLOBAL	16 8	; GOAL_COMMON_ComboAttackTunableSpin
+	25	[-]	LOADK    	17 6	; 10
+	26	[-]	LOADK    	18 9	; 5203
+	27	[-]	GETGLOBAL	19 10	; TARGET_ENE_0
+	28	[-]	MOVE     	20 10 0
+	29	[-]	MOVE     	21 12 0
+	30	[-]	MOVE     	22 13 0
+	31	[-]	LOADK    	23 2	; 0
+	32	[-]	LOADK    	24 2	; 0
+	33	[-]	CALL     	14 11 1
+	34	[-]	SELF     	14 1 257	; "AddSubGoal"
+	35	[-]	GETGLOBAL	16 11	; GOAL_COMMON_ComboFinal
+	36	[-]	LOADK    	17 6	; 10
+	37	[-]	LOADK    	18 12	; 3027
+	38	[-]	GETGLOBAL	19 10	; TARGET_ENE_0
+	39	[-]	LOADK    	20 13	; 9999
+	40	[-]	LOADK    	21 2	; 0
+	41	[-]	LOADK    	22 2	; 0
+	42	[-]	CALL     	14 9 1
+	43	[-]	LOADK    	14 15	; 100
+	44	[-]	SETGLOBAL	14 14	; GetWellSpace_Odds
+	45	[-]	GETGLOBAL	14 14	; GetWellSpace_Odds
+	46	[-]	RETURN   	14 2 0
+	47	[-]	RETURN   	0 1 0
+
+function <(none):1262> (16 instructions, 64 bytes at 00000243BAB4D8F0)
+3 params, 14 stacks, 0 upvalues, 0 locals, 9 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "AddSubGoal"
+	2	[-]	GETGLOBAL	5 1	; GOAL_COMMON_AttackTunableSpin
+	3	[-]	LOADK    	6 2	; 5
+	4	[-]	LOADK    	7 3	; 3004
+	5	[-]	GETGLOBAL	8 4	; TARGET_ENE_0
+	6	[-]	LOADK    	9 5	; 7
+	7	[-]	LOADK    	10 6	; 0
+	8	[-]	LOADK    	11 6	; 0
+	9	[-]	LOADK    	12 6	; 0
+	10	[-]	LOADK    	13 6	; 0
+	11	[-]	CALL     	3 11 1
+	12	[-]	LOADK    	3 8	; 100
+	13	[-]	SETGLOBAL	3 7	; GetWellSpace_Odds
+	14	[-]	GETGLOBAL	3 7	; GetWellSpace_Odds
+	15	[-]	RETURN   	3 2 0
+	16	[-]	RETURN   	0 1 0
+
+function <(none):1272> (303 instructions, 1212 bytes at 00000243BAB4E070)
+3 params, 16 stacks, 0 upvalues, 0 locals, 61 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "GetSpecialEffectActivateInterruptType"
+	2	[-]	LOADK    	5 1	; 0
+	3	[-]	CALL     	3 3 2
+	4	[-]	SELF     	4 1 252	; "GetDist"
+	5	[-]	GETGLOBAL	6 3	; TARGET_ENE_0
+	6	[-]	CALL     	4 3 2
+	7	[-]	SELF     	5 1 254	; "IsLadderAct"
+	8	[-]	GETGLOBAL	7 5	; TARGET_SELF
+	9	[-]	CALL     	5 3 2
+	10	[-]	TEST     	5 5 0
+	11	[-]	JMP      	0 2	; to 14
+	12	[-]	LOADBOOL 	5 0 0
+	13	[-]	RETURN   	5 2 0
+	14	[-]	SELF     	5 1 256	; "HasSpecialEffectId"
+	15	[-]	GETGLOBAL	7 5	; TARGET_SELF
+	16	[-]	LOADK    	8 7	; 200004
+	17	[-]	CALL     	5 4 2
+	18	[-]	TEST     	5 5 1
+	19	[-]	JMP      	0 2	; to 22
+	20	[-]	LOADBOOL 	5 0 0
+	21	[-]	RETURN   	5 2 0
+	22	[-]	SELF     	5 1 258	; "IsInterupt"
+	23	[-]	GETGLOBAL	7 9	; INTERUPT_ActivateSpecialEffect
+	24	[-]	CALL     	5 3 2
+	25	[-]	TEST     	5 5 0
+	26	[-]	JMP      	0 17	; to 44
+	27	[-]	EQ       	0 3 260	; - 5028
+	28	[-]	JMP      	0 15	; to 44
+	29	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	30	[-]	CALL     	5 2 1
+	31	[-]	SELF     	5 2 262	; "AddSubGoal"
+	32	[-]	GETGLOBAL	7 13	; GOAL_COMMON_ComboFinal
+	33	[-]	LOADK    	8 14	; 5
+	34	[-]	LOADK    	9 15	; 3026
+	35	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	36	[-]	LOADK    	11 16	; 999
+	37	[-]	LOADK    	12 1	; 0
+	38	[-]	LOADK    	13 1	; 0
+	39	[-]	LOADK    	14 1	; 0
+	40	[-]	LOADK    	15 1	; 0
+	41	[-]	CALL     	5 11 1
+	42	[-]	LOADBOOL 	5 1 0
+	43	[-]	RETURN   	5 2 0
+	44	[-]	SELF     	5 1 258	; "IsInterupt"
+	45	[-]	GETGLOBAL	7 17	; INTERUPT_ParryTiming
+	46	[-]	CALL     	5 3 2
+	47	[-]	TEST     	5 5 0
+	48	[-]	JMP      	0 7	; to 56
+	49	[-]	GETTABLE 	5 0 268	; "Parry"
+	50	[-]	MOVE     	6 1 0
+	51	[-]	MOVE     	7 2 0
+	52	[-]	LOADK    	8 19	; 50
+	53	[-]	LOADK    	9 1	; 0
+	54	[-]	TAILCALL 	5 5 0
+	55	[-]	RETURN   	5 0 0
+	56	[-]	SELF     	5 1 258	; "IsInterupt"
+	57	[-]	GETGLOBAL	7 20	; INTERUPT_ShootImpact
+	58	[-]	CALL     	5 3 2
+	59	[-]	TEST     	5 5 0
+	60	[-]	JMP      	0 5	; to 66
+	61	[-]	GETTABLE 	5 0 271	; "ShootReaction"
+	62	[-]	MOVE     	6 1 0
+	63	[-]	MOVE     	7 2 0
+	64	[-]	TAILCALL 	5 3 0
+	65	[-]	RETURN   	5 0 0
+	66	[-]	SELF     	5 1 258	; "IsInterupt"
+	67	[-]	GETGLOBAL	7 22	; INTERUPT_Damaged
+	68	[-]	CALL     	5 3 2
+	69	[-]	TEST     	5 5 0
+	70	[-]	JMP      	0 5	; to 76
+	71	[-]	GETTABLE 	5 0 273	; "Damaged"
+	72	[-]	MOVE     	6 1 0
+	73	[-]	MOVE     	7 2 0
+	74	[-]	TAILCALL 	5 3 0
+	75	[-]	RETURN   	5 0 0
+	76	[-]	GETGLOBAL	5 24	; Interupt_PC_Break
+	77	[-]	MOVE     	6 1 0
+	78	[-]	CALL     	5 2 2
+	79	[-]	TEST     	5 5 0
+	80	[-]	JMP      	0 4	; to 85
+	81	[-]	SELF     	5 1 275	; "Replanning"
+	82	[-]	CALL     	5 2 1
+	83	[-]	LOADBOOL 	5 1 0
+	84	[-]	RETURN   	5 2 0
+	85	[-]	GETGLOBAL	5 26	; Interupt_Use_Item
+	86	[-]	MOVE     	6 1 0
+	87	[-]	LOADK    	7 27	; 4
+	88	[-]	LOADK    	8 28	; 10
+	89	[-]	CALL     	5 4 2
+	90	[-]	TEST     	5 5 0
+	91	[-]	JMP      	0 41	; to 133
+	92	[-]	SELF     	5 1 279	; "IsInsideTarget"
+	93	[-]	GETGLOBAL	7 3	; TARGET_ENE_0
+	94	[-]	GETGLOBAL	8 30	; AI_DIR_TYPE_F
+	95	[-]	LOADK    	9 31	; 180
+	96	[-]	CALL     	5 5 2
+	97	[-]	TEST     	5 5 0
+	98	[-]	JMP      	0 34	; to 133
+	99	[-]	LT       	0 4 282	; - 8
+	100	[-]	JMP      	0 13	; to 114
+	101	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	102	[-]	CALL     	5 2 1
+	103	[-]	SELF     	5 2 262	; "AddSubGoal"
+	104	[-]	GETGLOBAL	7 33	; GOAL_COMMON_AttackTunableSpin
+	105	[-]	LOADK    	8 34	; 1
+	106	[-]	LOADK    	9 35	; 3027
+	107	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	108	[-]	LOADK    	11 36	; 9999
+	109	[-]	LOADK    	12 1	; 0
+	110	[-]	CALL     	5 8 1
+	111	[-]	LOADBOOL 	5 1 0
+	112	[-]	RETURN   	5 2 0
+	113	[-]	JMP      	0 19	; to 133
+	114	[-]	LT       	0 4 287	; - 11
+	115	[-]	JMP      	0 13	; to 129
+	116	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	117	[-]	CALL     	5 2 1
+	118	[-]	SELF     	5 2 262	; "AddSubGoal"
+	119	[-]	GETGLOBAL	7 33	; GOAL_COMMON_AttackTunableSpin
+	120	[-]	LOADK    	8 34	; 1
+	121	[-]	LOADK    	9 38	; 3013
+	122	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	123	[-]	LOADK    	11 36	; 9999
+	124	[-]	LOADK    	12 1	; 0
+	125	[-]	CALL     	5 8 1
+	126	[-]	LOADBOOL 	5 1 0
+	127	[-]	RETURN   	5 2 0
+	128	[-]	JMP      	0 4	; to 133
+	129	[-]	SELF     	5 1 275	; "Replanning"
+	130	[-]	CALL     	5 2 1
+	131	[-]	LOADBOOL 	5 1 0
+	132	[-]	RETURN   	5 2 0
+	133	[-]	SELF     	5 1 258	; "IsInterupt"
+	134	[-]	GETGLOBAL	7 9	; INTERUPT_ActivateSpecialEffect
+	135	[-]	CALL     	5 3 2
+	136	[-]	TEST     	5 5 0
+	137	[-]	JMP      	0 95	; to 233
+	138	[-]	EQ       	0 3 289	; - 5029
+	139	[-]	JMP      	0 36	; to 176
+	140	[-]	LT       	0 4 290	; - 6.5
+	141	[-]	JMP      	0 11	; to 153
+	142	[-]	SELF     	5 1 291	; "AddObserveArea"
+	143	[-]	LOADK    	7 34	; 1
+	144	[-]	GETGLOBAL	8 5	; TARGET_SELF
+	145	[-]	GETGLOBAL	9 3	; TARGET_ENE_0
+	146	[-]	GETGLOBAL	10 30	; AI_DIR_TYPE_F
+	147	[-]	LOADK    	11 42	; 360
+	148	[-]	LOADK    	12 43	; 7
+	149	[-]	CALL     	5 8 1
+	150	[-]	LOADBOOL 	5 1 0
+	151	[-]	RETURN   	5 2 0
+	152	[-]	JMP      	0 23	; to 176
+	153	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	154	[-]	CALL     	5 2 1
+	155	[-]	SELF     	5 2 262	; "AddSubGoal"
+	156	[-]	GETGLOBAL	7 44	; GOAL_COMMON_EndureAttack
+	157	[-]	LOADK    	8 14	; 5
+	158	[-]	LOADK    	9 45	; 3018
+	159	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	160	[-]	LOADK    	11 36	; 9999
+	161	[-]	LOADK    	12 1	; 0
+	162	[-]	CALL     	5 8 1
+	163	[-]	SELF     	5 2 262	; "AddSubGoal"
+	164	[-]	GETGLOBAL	7 33	; GOAL_COMMON_AttackTunableSpin
+	165	[-]	LOADK    	8 14	; 5
+	166	[-]	LOADK    	9 46	; 3019
+	167	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	168	[-]	LOADK    	11 43	; 7
+	169	[-]	LOADK    	12 1	; 0
+	170	[-]	LOADK    	13 1	; 0
+	171	[-]	LOADK    	14 1	; 0
+	172	[-]	LOADK    	15 1	; 0
+	173	[-]	CALL     	5 11 1
+	174	[-]	LOADBOOL 	5 1 0
+	175	[-]	RETURN   	5 2 0
+	176	[-]	EQ       	0 3 297	; - 5025
+	177	[-]	JMP      	0 14	; to 192
+	178	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	179	[-]	CALL     	5 2 1
+	180	[-]	SELF     	5 2 262	; "AddSubGoal"
+	181	[-]	GETGLOBAL	7 13	; GOAL_COMMON_ComboFinal
+	182	[-]	LOADK    	8 14	; 5
+	183	[-]	LOADK    	9 48	; 3020
+	184	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	185	[-]	LOADK    	11 36	; 9999
+	186	[-]	LOADK    	12 1	; 0
+	187	[-]	LOADK    	13 1	; 0
+	188	[-]	CALL     	5 9 1
+	189	[-]	LOADBOOL 	5 1 0
+	190	[-]	RETURN   	5 2 0
+	191	[-]	JMP      	0 41	; to 233
+	192	[-]	EQ       	0 3 299	; - 5027
+	193	[-]	JMP      	0 16	; to 210
+	194	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	195	[-]	CALL     	5 2 1
+	196	[-]	SELF     	5 2 262	; "AddSubGoal"
+	197	[-]	GETGLOBAL	7 13	; GOAL_COMMON_ComboFinal
+	198	[-]	LOADK    	8 50	; 2
+	199	[-]	LOADK    	9 51	; 3010
+	200	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	201	[-]	LOADK    	11 16	; 999
+	202	[-]	LOADK    	12 1	; 0
+	203	[-]	LOADK    	13 1	; 0
+	204	[-]	LOADK    	14 1	; 0
+	205	[-]	LOADK    	15 1	; 0
+	206	[-]	CALL     	5 11 1
+	207	[-]	LOADBOOL 	5 1 0
+	208	[-]	RETURN   	5 2 0
+	209	[-]	JMP      	0 23	; to 233
+	210	[-]	EQ       	0 3 302	; - 110111
+	211	[-]	JMP      	0 11	; to 223
+	212	[-]	SELF     	5 1 291	; "AddObserveArea"
+	213	[-]	LOADK    	7 1	; 0
+	214	[-]	GETGLOBAL	8 5	; TARGET_SELF
+	215	[-]	GETGLOBAL	9 3	; TARGET_ENE_0
+	216	[-]	GETGLOBAL	10 30	; AI_DIR_TYPE_F
+	217	[-]	LOADK    	11 53	; 120
+	218	[-]	LOADK    	12 27	; 4
+	219	[-]	CALL     	5 8 1
+	220	[-]	LOADBOOL 	5 1 0
+	221	[-]	RETURN   	5 2 0
+	222	[-]	JMP      	0 10	; to 233
+	223	[-]	EQ       	1 3 304	; - 109031
+	224	[-]	JMP      	0 2	; to 227
+	225	[-]	EQ       	0 3 305	; - 110125
+	226	[-]	JMP      	0 6	; to 233
+	227	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	228	[-]	CALL     	5 2 1
+	229	[-]	SELF     	5 1 275	; "Replanning"
+	230	[-]	CALL     	5 2 1
+	231	[-]	LOADBOOL 	5 1 0
+	232	[-]	RETURN   	5 2 0
+	233	[-]	SELF     	5 1 258	; "IsInterupt"
+	234	[-]	GETGLOBAL	7 56	; INTERUPT_Outside_ObserveArea
+	235	[-]	CALL     	5 3 2
+	236	[-]	TEST     	5 5 0
+	237	[-]	JMP      	0 38	; to 276
+	238	[-]	SELF     	5 1 256	; "HasSpecialEffectId"
+	239	[-]	GETGLOBAL	7 5	; TARGET_SELF
+	240	[-]	LOADK    	8 39	; 5029
+	241	[-]	CALL     	5 4 2
+	242	[-]	TEST     	5 5 0
+	243	[-]	JMP      	0 27	; to 271
+	244	[-]	SELF     	5 1 307	; "DeleteObserve"
+	245	[-]	LOADK    	7 34	; 1
+	246	[-]	CALL     	5 3 1
+	247	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	248	[-]	CALL     	5 2 1
+	249	[-]	SELF     	5 2 262	; "AddSubGoal"
+	250	[-]	GETGLOBAL	7 44	; GOAL_COMMON_EndureAttack
+	251	[-]	LOADK    	8 14	; 5
+	252	[-]	LOADK    	9 45	; 3018
+	253	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	254	[-]	LOADK    	11 36	; 9999
+	255	[-]	LOADK    	12 1	; 0
+	256	[-]	CALL     	5 8 1
+	257	[-]	SELF     	5 2 262	; "AddSubGoal"
+	258	[-]	GETGLOBAL	7 33	; GOAL_COMMON_AttackTunableSpin
+	259	[-]	LOADK    	8 14	; 5
+	260	[-]	LOADK    	9 46	; 3019
+	261	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	262	[-]	LOADK    	11 43	; 7
+	263	[-]	LOADK    	12 1	; 0
+	264	[-]	LOADK    	13 1	; 0
+	265	[-]	LOADK    	14 1	; 0
+	266	[-]	LOADK    	15 1	; 0
+	267	[-]	CALL     	5 11 1
+	268	[-]	LOADBOOL 	5 1 0
+	269	[-]	RETURN   	5 2 0
+	270	[-]	JMP      	0 5	; to 276
+	271	[-]	SELF     	5 1 307	; "DeleteObserve"
+	272	[-]	LOADK    	7 34	; 1
+	273	[-]	CALL     	5 3 1
+	274	[-]	LOADBOOL 	5 0 0
+	275	[-]	RETURN   	5 2 0
+	276	[-]	SELF     	5 1 258	; "IsInterupt"
+	277	[-]	GETGLOBAL	7 58	; INTERUPT_Inside_ObserveArea
+	278	[-]	CALL     	5 3 2
+	279	[-]	TEST     	5 5 0
+	280	[-]	JMP      	0 20	; to 301
+	281	[-]	SELF     	5 1 309	; "IsInsideObserve"
+	282	[-]	LOADK    	7 1	; 0
+	283	[-]	CALL     	5 3 2
+	284	[-]	TEST     	5 5 0
+	285	[-]	JMP      	0 15	; to 301
+	286	[-]	SELF     	5 1 307	; "DeleteObserve"
+	287	[-]	LOADK    	7 1	; 0
+	288	[-]	CALL     	5 3 1
+	289	[-]	SELF     	5 2 261	; "ClearSubGoal"
+	290	[-]	CALL     	5 2 1
+	291	[-]	SELF     	5 2 262	; "AddSubGoal"
+	292	[-]	GETGLOBAL	7 44	; GOAL_COMMON_EndureAttack
+	293	[-]	LOADK    	8 34	; 1
+	294	[-]	LOADK    	9 60	; 3008
+	295	[-]	GETGLOBAL	10 3	; TARGET_ENE_0
+	296	[-]	LOADK    	11 36	; 9999
+	297	[-]	LOADK    	12 1	; 0
+	298	[-]	CALL     	5 8 1
+	299	[-]	LOADBOOL 	5 1 0
+	300	[-]	RETURN   	5 2 0
+	301	[-]	LOADBOOL 	5 0 0
+	302	[-]	RETURN   	5 2 0
+	303	[-]	RETURN   	0 1 0
+
+function <(none):1442> (288 instructions, 1152 bytes at 00000243BAB4D970)
+4 params, 21 stacks, 0 upvalues, 0 locals, 45 constants, 0 functions
+	1	[-]	SELF     	4 0 250	; "GetDist"
+	2	[-]	GETGLOBAL	6 1	; TARGET_ENE_0
+	3	[-]	CALL     	4 3 2
+	4	[-]	GETGLOBAL	5 2	; GetDist_Parry
+	5	[-]	MOVE     	6 0 0
+	6	[-]	CALL     	5 2 2
+	7	[-]	SELF     	6 0 253	; "GetRandam_Int"
+	8	[-]	LOADK    	8 4	; 1
+	9	[-]	LOADK    	9 5	; 100
+	10	[-]	CALL     	6 4 2
+	11	[-]	SELF     	7 0 253	; "GetRandam_Int"
+	12	[-]	LOADK    	9 4	; 1
+	13	[-]	LOADK    	10 5	; 100
+	14	[-]	CALL     	7 4 2
+	15	[-]	SELF     	8 0 253	; "GetRandam_Int"
+	16	[-]	LOADK    	10 4	; 1
+	17	[-]	LOADK    	11 5	; 100
+	18	[-]	CALL     	8 4 2
+	19	[-]	SELF     	9 0 256	; "HasSpecialEffectId"
+	20	[-]	GETGLOBAL	11 1	; TARGET_ENE_0
+	21	[-]	LOADK    	12 7	; 109970
+	22	[-]	CALL     	9 4 2
+	23	[-]	SELF     	10 0 256	; "HasSpecialEffectId"
+	24	[-]	GETGLOBAL	12 1	; TARGET_ENE_0
+	25	[-]	GETGLOBAL	13 8	; COMMON_SP_EFFECT_PC_ATTACK_RUSH
+	26	[-]	CALL     	10 4 2
+	27	[-]	LOADK    	11 9	; 2
+	28	[-]	SELF     	12 0 256	; "HasSpecialEffectId"
+	29	[-]	GETGLOBAL	14 10	; TARGET_SELF
+	30	[-]	LOADK    	15 11	; 221000
+	31	[-]	CALL     	12 4 2
+	32	[-]	TEST     	12 12 0
+	33	[-]	JMP      	0 2	; to 36
+	34	[-]	LOADK    	11 12	; 0
+	35	[-]	JMP      	0 7	; to 43
+	36	[-]	SELF     	12 0 256	; "HasSpecialEffectId"
+	37	[-]	GETGLOBAL	14 10	; TARGET_SELF
+	38	[-]	LOADK    	15 13	; 221001
+	39	[-]	CALL     	12 4 2
+	40	[-]	TEST     	12 12 0
+	41	[-]	JMP      	0 1	; to 43
+	42	[-]	LOADK    	11 4	; 1
+	43	[-]	SELF     	12 0 264	; "IsFinishTimer"
+	44	[-]	GETGLOBAL	14 15	; AI_TIMER_PARRY_INTERVAL
+	45	[-]	CALL     	12 3 2
+	46	[-]	LOADBOOL 	13 0 0
+	47	[-]	EQ       	0 12 13
+	48	[-]	JMP      	0 2	; to 51
+	49	[-]	LOADBOOL 	12 0 0
+	50	[-]	RETURN   	12 2 0
+	51	[-]	SELF     	12 0 256	; "HasSpecialEffectId"
+	52	[-]	GETGLOBAL	14 1	; TARGET_ENE_0
+	53	[-]	LOADK    	15 16	; 110450
+	54	[-]	CALL     	12 4 2
+	55	[-]	TEST     	12 12 1
+	56	[-]	JMP      	0 12	; to 69
+	57	[-]	SELF     	12 0 256	; "HasSpecialEffectId"
+	58	[-]	GETGLOBAL	14 1	; TARGET_ENE_0
+	59	[-]	LOADK    	15 17	; 110501
+	60	[-]	CALL     	12 4 2
+	61	[-]	TEST     	12 12 1
+	62	[-]	JMP      	0 6	; to 69
+	63	[-]	SELF     	12 0 256	; "HasSpecialEffectId"
+	64	[-]	GETGLOBAL	14 1	; TARGET_ENE_0
+	65	[-]	LOADK    	15 18	; 110500
+	66	[-]	CALL     	12 4 2
+	67	[-]	TEST     	12 12 0
+	68	[-]	JMP      	0 2	; to 71
+	69	[-]	LOADBOOL 	12 0 0
+	70	[-]	RETURN   	12 2 0
+	71	[-]	SELF     	12 0 269	; "SetTimer"
+	72	[-]	GETGLOBAL	14 15	; AI_TIMER_PARRY_INTERVAL
+	73	[-]	LOADK    	15 20	; 0.1
+	74	[-]	CALL     	12 4 1
+	75	[-]	EQ       	0 2 271	; - nil
+	76	[-]	JMP      	0 1	; to 78
+	77	[-]	LOADK    	2 22	; 50
+	78	[-]	EQ       	0 3 271	; - nil
+	79	[-]	JMP      	0 1	; to 81
+	80	[-]	LOADK    	3 12	; 0
+	81	[-]	SELF     	12 0 273	; "IsInsideTarget"
+	82	[-]	GETGLOBAL	14 1	; TARGET_ENE_0
+	83	[-]	GETGLOBAL	15 24	; AI_DIR_TYPE_F
+	84	[-]	LOADK    	16 25	; 90
+	85	[-]	CALL     	12 5 2
+	86	[-]	TEST     	12 12 0
+	87	[-]	JMP      	0 170	; to 258
+	88	[-]	SELF     	12 0 276	; "IsInsideTargetEx"
+	89	[-]	GETGLOBAL	14 1	; TARGET_ENE_0
+	90	[-]	GETGLOBAL	15 10	; TARGET_SELF
+	91	[-]	GETGLOBAL	16 24	; AI_DIR_TYPE_F
+	92	[-]	LOADK    	17 27	; 180
+	93	[-]	MOVE     	18 5 0
+	94	[-]	CALL     	12 7 2
+	95	[-]	TEST     	12 12 0
+	96	[-]	JMP      	0 161	; to 258
+	97	[-]	TEST     	10 10 0
+	98	[-]	JMP      	0 13	; to 112
+	99	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	100	[-]	CALL     	12 2 1
+	101	[-]	SELF     	12 1 279	; "AddSubGoal"
+	102	[-]	GETGLOBAL	14 30	; GOAL_COMMON_EndureAttack
+	103	[-]	LOADK    	15 31	; 0.3
+	104	[-]	LOADK    	16 32	; 3100
+	105	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	106	[-]	LOADK    	18 33	; 9999
+	107	[-]	LOADK    	19 12	; 0
+	108	[-]	CALL     	12 8 1
+	109	[-]	LOADBOOL 	12 1 0
+	110	[-]	RETURN   	12 2 0
+	111	[-]	JMP      	0 176	; to 288
+	112	[-]	TEST     	9 9 0
+	113	[-]	JMP      	0 73	; to 187
+	114	[-]	SELF     	12 0 284	; "IsTargetGuard"
+	115	[-]	GETGLOBAL	14 10	; TARGET_SELF
+	116	[-]	CALL     	12 3 2
+	117	[-]	TEST     	12 12 0
+	118	[-]	JMP      	0 9	; to 128
+	119	[-]	GETGLOBAL	12 35	; ReturnKengekiSpecialEffect
+	120	[-]	MOVE     	13 0 0
+	121	[-]	CALL     	12 2 2
+	122	[-]	LOADBOOL 	13 0 0
+	123	[-]	EQ       	0 12 13
+	124	[-]	JMP      	0 3	; to 128
+	125	[-]	LOADBOOL 	12 0 0
+	126	[-]	RETURN   	12 2 0
+	127	[-]	JMP      	0 160	; to 288
+	128	[-]	SELF     	12 0 256	; "HasSpecialEffectId"
+	129	[-]	GETGLOBAL	14 10	; TARGET_SELF
+	130	[-]	LOADK    	15 36	; 5026
+	131	[-]	CALL     	12 4 2
+	132	[-]	TEST     	12 12 0
+	133	[-]	JMP      	0 13	; to 147
+	134	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	135	[-]	CALL     	12 2 1
+	136	[-]	SELF     	12 1 279	; "AddSubGoal"
+	137	[-]	GETGLOBAL	14 30	; GOAL_COMMON_EndureAttack
+	138	[-]	LOADK    	15 31	; 0.3
+	139	[-]	LOADK    	16 37	; 3101
+	140	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	141	[-]	LOADK    	18 33	; 9999
+	142	[-]	LOADK    	19 12	; 0
+	143	[-]	CALL     	12 8 1
+	144	[-]	LOADBOOL 	12 1 0
+	145	[-]	RETURN   	12 2 0
+	146	[-]	JMP      	0 141	; to 288
+	147	[-]	EQ       	0 11 259	; - 2
+	148	[-]	JMP      	0 3	; to 152
+	149	[-]	LOADBOOL 	12 0 0
+	150	[-]	RETURN   	12 2 0
+	151	[-]	JMP      	0 136	; to 288
+	152	[-]	EQ       	0 11 254	; - 1
+	153	[-]	JMP      	0 16	; to 170
+	154	[-]	LE       	0 6 272	; - 50
+	155	[-]	JMP      	0 132	; to 288
+	156	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	157	[-]	CALL     	12 2 1
+	158	[-]	SELF     	12 1 279	; "AddSubGoal"
+	159	[-]	GETGLOBAL	14 38	; GOAL_COMMON_SpinStep
+	160	[-]	LOADK    	15 4	; 1
+	161	[-]	LOADK    	16 39	; 5211
+	162	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	163	[-]	LOADK    	18 12	; 0
+	164	[-]	GETGLOBAL	19 40	; AI_DIR_TYPE_B
+	165	[-]	LOADK    	20 12	; 0
+	166	[-]	CALL     	12 9 1
+	167	[-]	LOADBOOL 	12 1 0
+	168	[-]	RETURN   	12 2 0
+	169	[-]	JMP      	0 118	; to 288
+	170	[-]	EQ       	0 11 262	; - 0
+	171	[-]	JMP      	0 116	; to 288
+	172	[-]	LE       	0 6 255	; - 100
+	173	[-]	JMP      	0 114	; to 288
+	174	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	175	[-]	CALL     	12 2 1
+	176	[-]	SELF     	12 1 279	; "AddSubGoal"
+	177	[-]	GETGLOBAL	14 30	; GOAL_COMMON_EndureAttack
+	178	[-]	LOADK    	15 31	; 0.3
+	179	[-]	LOADK    	16 41	; 3102
+	180	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	181	[-]	LOADK    	18 33	; 9999
+	182	[-]	LOADK    	19 12	; 0
+	183	[-]	CALL     	12 8 1
+	184	[-]	LOADBOOL 	12 1 0
+	185	[-]	RETURN   	12 2 0
+	186	[-]	JMP      	0 101	; to 288
+	187	[-]	SELF     	12 0 256	; "HasSpecialEffectId"
+	188	[-]	GETGLOBAL	14 10	; TARGET_SELF
+	189	[-]	LOADK    	15 36	; 5026
+	190	[-]	CALL     	12 4 2
+	191	[-]	TEST     	12 12 0
+	192	[-]	JMP      	0 13	; to 206
+	193	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	194	[-]	CALL     	12 2 1
+	195	[-]	SELF     	12 1 279	; "AddSubGoal"
+	196	[-]	GETGLOBAL	14 30	; GOAL_COMMON_EndureAttack
+	197	[-]	LOADK    	15 31	; 0.3
+	198	[-]	LOADK    	16 37	; 3101
+	199	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	200	[-]	LOADK    	18 33	; 9999
+	201	[-]	LOADK    	19 12	; 0
+	202	[-]	CALL     	12 8 1
+	203	[-]	LOADBOOL 	12 1 0
+	204	[-]	RETURN   	12 2 0
+	205	[-]	JMP      	0 82	; to 288
+	206	[-]	SELF     	12 0 256	; "HasSpecialEffectId"
+	207	[-]	GETGLOBAL	14 1	; TARGET_ENE_0
+	208	[-]	LOADK    	15 42	; 109980
+	209	[-]	CALL     	12 4 2
+	210	[-]	TEST     	12 12 0
+	211	[-]	JMP      	0 14	; to 226
+	212	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	213	[-]	CALL     	12 2 1
+	214	[-]	SELF     	12 1 279	; "AddSubGoal"
+	215	[-]	GETGLOBAL	14 38	; GOAL_COMMON_SpinStep
+	216	[-]	LOADK    	15 4	; 1
+	217	[-]	LOADK    	16 43	; 5201
+	218	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	219	[-]	LOADK    	18 12	; 0
+	220	[-]	GETGLOBAL	19 40	; AI_DIR_TYPE_B
+	221	[-]	LOADK    	20 12	; 0
+	222	[-]	CALL     	12 9 1
+	223	[-]	LOADBOOL 	12 1 0
+	224	[-]	RETURN   	12 2 0
+	225	[-]	JMP      	0 62	; to 288
+	226	[-]	GETGLOBAL	12 44	; Get_ConsecutiveGuardCount
+	227	[-]	MOVE     	13 0 0
+	228	[-]	CALL     	12 2 2
+	229	[-]	MUL      	12 12 2
+	230	[-]	LE       	0 7 12
+	231	[-]	JMP      	0 13	; to 245
+	232	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	233	[-]	CALL     	12 2 1
+	234	[-]	SELF     	12 1 279	; "AddSubGoal"
+	235	[-]	GETGLOBAL	14 30	; GOAL_COMMON_EndureAttack
+	236	[-]	LOADK    	15 31	; 0.3
+	237	[-]	LOADK    	16 41	; 3102
+	238	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	239	[-]	LOADK    	18 33	; 9999
+	240	[-]	LOADK    	19 12	; 0
+	241	[-]	CALL     	12 8 1
+	242	[-]	LOADBOOL 	12 1 0
+	243	[-]	RETURN   	12 2 0
+	244	[-]	JMP      	0 43	; to 288
+	245	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	246	[-]	CALL     	12 2 1
+	247	[-]	SELF     	12 1 279	; "AddSubGoal"
+	248	[-]	GETGLOBAL	14 30	; GOAL_COMMON_EndureAttack
+	249	[-]	LOADK    	15 31	; 0.3
+	250	[-]	LOADK    	16 32	; 3100
+	251	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	252	[-]	LOADK    	18 33	; 9999
+	253	[-]	LOADK    	19 12	; 0
+	254	[-]	CALL     	12 8 1
+	255	[-]	LOADBOOL 	12 1 0
+	256	[-]	RETURN   	12 2 0
+	257	[-]	JMP      	0 30	; to 288
+	258	[-]	SELF     	12 0 276	; "IsInsideTargetEx"
+	259	[-]	GETGLOBAL	14 1	; TARGET_ENE_0
+	260	[-]	GETGLOBAL	15 10	; TARGET_SELF
+	261	[-]	GETGLOBAL	16 24	; AI_DIR_TYPE_F
+	262	[-]	LOADK    	17 25	; 90
+	263	[-]	ADD      	18 5 254	; - 1
+	264	[-]	CALL     	12 7 2
+	265	[-]	TEST     	12 12 0
+	266	[-]	JMP      	0 19	; to 286
+	267	[-]	LE       	0 8 3
+	268	[-]	JMP      	0 14	; to 283
+	269	[-]	SELF     	12 1 278	; "ClearSubGoal"
+	270	[-]	CALL     	12 2 1
+	271	[-]	SELF     	12 1 279	; "AddSubGoal"
+	272	[-]	GETGLOBAL	14 38	; GOAL_COMMON_SpinStep
+	273	[-]	LOADK    	15 4	; 1
+	274	[-]	LOADK    	16 43	; 5201
+	275	[-]	GETGLOBAL	17 1	; TARGET_ENE_0
+	276	[-]	LOADK    	18 12	; 0
+	277	[-]	GETGLOBAL	19 40	; AI_DIR_TYPE_B
+	278	[-]	LOADK    	20 12	; 0
+	279	[-]	CALL     	12 9 1
+	280	[-]	LOADBOOL 	12 1 0
+	281	[-]	RETURN   	12 2 0
+	282	[-]	JMP      	0 5	; to 288
+	283	[-]	LOADBOOL 	12 0 0
+	284	[-]	RETURN   	12 2 0
+	285	[-]	JMP      	0 2	; to 288
+	286	[-]	LOADBOOL 	12 0 0
+	287	[-]	RETURN   	12 2 0
+	288	[-]	RETURN   	0 1 0
+
+function <(none):1588> (56 instructions, 224 bytes at 00000243BAB4DB70)
+3 params, 14 stacks, 0 upvalues, 0 locals, 18 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "GetRandam_Int"
+	2	[-]	LOADK    	5 1	; 1
+	3	[-]	LOADK    	6 2	; 100
+	4	[-]	CALL     	3 4 2
+	5	[-]	LOADK    	4 3	; 3
+	6	[-]	LE       	0 3 254	; - 70
+	7	[-]	JMP      	0 44	; to 52
+	8	[-]	GETGLOBAL	5 5	; SpaceCheck
+	9	[-]	MOVE     	6 0 0
+	10	[-]	MOVE     	7 1 0
+	11	[-]	LOADK    	8 6	; 90
+	12	[-]	LOADK    	9 7	; 2
+	13	[-]	CALL     	5 5 2
+	14	[-]	TEST     	5 5 0
+	15	[-]	JMP      	0 14	; to 30
+	16	[-]	SELF     	5 1 258	; "ClearSubGoal"
+	17	[-]	CALL     	5 2 1
+	18	[-]	SELF     	5 1 259	; "AddSubGoal"
+	19	[-]	GETGLOBAL	7 10	; GOAL_COMMON_SpinStep
+	20	[-]	MOVE     	8 4 0
+	21	[-]	LOADK    	9 11	; 5203
+	22	[-]	GETGLOBAL	10 12	; TARGET_ENE_0
+	23	[-]	LOADK    	11 13	; 0
+	24	[-]	GETGLOBAL	12 14	; AI_DIR_TYPE_R
+	25	[-]	LOADK    	13 13	; 0
+	26	[-]	CALL     	5 9 1
+	27	[-]	LOADBOOL 	5 1 0
+	28	[-]	RETURN   	5 2 0
+	29	[-]	JMP      	0 24	; to 54
+	30	[-]	GETGLOBAL	5 5	; SpaceCheck
+	31	[-]	MOVE     	6 0 0
+	32	[-]	MOVE     	7 1 0
+	33	[-]	LOADK    	8 15	; -90
+	34	[-]	LOADK    	9 7	; 2
+	35	[-]	CALL     	5 5 2
+	36	[-]	TEST     	5 5 0
+	37	[-]	JMP      	0 16	; to 54
+	38	[-]	SELF     	5 1 258	; "ClearSubGoal"
+	39	[-]	CALL     	5 2 1
+	40	[-]	SELF     	5 1 259	; "AddSubGoal"
+	41	[-]	GETGLOBAL	7 10	; GOAL_COMMON_SpinStep
+	42	[-]	MOVE     	8 4 0
+	43	[-]	LOADK    	9 16	; 5202
+	44	[-]	GETGLOBAL	10 12	; TARGET_ENE_0
+	45	[-]	LOADK    	11 13	; 0
+	46	[-]	GETGLOBAL	12 17	; AI_DIR_TYPE_L
+	47	[-]	LOADK    	13 13	; 0
+	48	[-]	CALL     	5 9 1
+	49	[-]	LOADBOOL 	5 1 0
+	50	[-]	RETURN   	5 2 0
+	51	[-]	JMP      	0 2	; to 54
+	52	[-]	LOADBOOL 	5 0 0
+	53	[-]	RETURN   	5 2 0
+	54	[-]	LOADBOOL 	5 0 0
+	55	[-]	RETURN   	5 2 0
+	56	[-]	RETURN   	0 1 0
+
+function <(none):1635> (50 instructions, 200 bytes at 00000243BAB4D670)
+2 params, 11 stacks, 0 upvalues, 0 locals, 17 constants, 0 functions
+	1	[-]	SELF     	2 0 250	; "GetDist"
+	2	[-]	GETGLOBAL	4 1	; TARGET_ENE_0
+	3	[-]	CALL     	2 3 2
+	4	[-]	SELF     	3 0 252	; "IsInsideTargetEx"
+	5	[-]	GETGLOBAL	5 1	; TARGET_ENE_0
+	6	[-]	GETGLOBAL	6 3	; TARGET_SELF
+	7	[-]	GETGLOBAL	7 4	; AI_DIR_TYPE_F
+	8	[-]	LOADK    	8 5	; 20
+	9	[-]	LOADK    	9 6	; 999
+	10	[-]	CALL     	3 7 2
+	11	[-]	TEST     	3 3 0
+	12	[-]	JMP      	0 35	; to 48
+	13	[-]	LE       	0 2 257	; - 30
+	14	[-]	JMP      	0 13	; to 28
+	15	[-]	SELF     	3 1 258	; "ClearSubGoal"
+	16	[-]	CALL     	3 2 1
+	17	[-]	SELF     	3 1 259	; "AddSubGoal"
+	18	[-]	GETGLOBAL	5 10	; GOAL_COMMON_EndureAttack
+	19	[-]	LOADK    	6 11	; 0.1
+	20	[-]	LOADK    	7 12	; 3100
+	21	[-]	GETGLOBAL	8 1	; TARGET_ENE_0
+	22	[-]	LOADK    	9 13	; 9999
+	23	[-]	LOADK    	10 14	; 0
+	24	[-]	CALL     	3 8 1
+	25	[-]	LOADBOOL 	3 1 0
+	26	[-]	RETURN   	3 2 0
+	27	[-]	JMP      	0 20	; to 48
+	28	[-]	SELF     	3 1 258	; "ClearSubGoal"
+	29	[-]	CALL     	3 2 1
+	30	[-]	SELF     	3 1 259	; "AddSubGoal"
+	31	[-]	GETGLOBAL	5 15	; GOAL_COMMON_Wait
+	32	[-]	LOADK    	6 16	; 0.3
+	33	[-]	GETGLOBAL	7 3	; TARGET_SELF
+	34	[-]	LOADK    	8 14	; 0
+	35	[-]	LOADK    	9 14	; 0
+	36	[-]	LOADK    	10 14	; 0
+	37	[-]	CALL     	3 8 1
+	38	[-]	SELF     	3 1 259	; "AddSubGoal"
+	39	[-]	GETGLOBAL	5 10	; GOAL_COMMON_EndureAttack
+	40	[-]	LOADK    	6 11	; 0.1
+	41	[-]	LOADK    	7 12	; 3100
+	42	[-]	GETGLOBAL	8 1	; TARGET_ENE_0
+	43	[-]	LOADK    	9 13	; 9999
+	44	[-]	LOADK    	10 14	; 0
+	45	[-]	CALL     	3 8 1
+	46	[-]	LOADBOOL 	3 1 0
+	47	[-]	RETURN   	3 2 0
+	48	[-]	LOADBOOL 	3 0 0
+	49	[-]	RETURN   	3 2 0
+	50	[-]	RETURN   	0 1 0
+
+function <(none):1665> (427 instructions, 1708 bytes at 00000243BAB4E0F0)
+4 params, 18 stacks, 0 upvalues, 0 locals, 86 constants, 0 functions
+	1	[-]	GETGLOBAL	4 0	; ReturnKengekiSpecialEffect
+	2	[-]	MOVE     	5 1 0
+	3	[-]	CALL     	4 2 2
+	4	[-]	EQ       	0 4 251	; - 0
+	5	[-]	JMP      	0 2	; to 8
+	6	[-]	LOADBOOL 	5 0 0
+	7	[-]	RETURN   	5 2 0
+	8	[-]	NEWTABLE 	5 0 0
+	9	[-]	NEWTABLE 	6 0 0
+	10	[-]	NEWTABLE 	7 0 0
+	11	[-]	GETGLOBAL	8 2	; Common_Clear_Param
+	12	[-]	MOVE     	9 5 0
+	13	[-]	MOVE     	10 6 0
+	14	[-]	MOVE     	11 7 0
+	15	[-]	CALL     	8 4 1
+	16	[-]	SELF     	8 1 253	; "GetDist"
+	17	[-]	GETGLOBAL	10 4	; TARGET_ENE_0
+	18	[-]	CALL     	8 3 2
+	19	[-]	SELF     	9 1 255	; "GetSp"
+	20	[-]	GETGLOBAL	11 6	; TARGET_SELF
+	21	[-]	CALL     	9 3 2
+	22	[-]	EQ       	1 4 257	; - 200200
+	23	[-]	JMP      	0 2	; to 26
+	24	[-]	EQ       	0 4 258	; - 200205
+	25	[-]	JMP      	0 28	; to 54
+	26	[-]	SELF     	10 1 259	; "SetNumber"
+	27	[-]	LOADK    	12 1	; 0
+	28	[-]	SELF     	13 1 260	; "GetNumber"
+	29	[-]	LOADK    	15 1	; 0
+	30	[-]	CALL     	13 3 2
+	31	[-]	ADD      	13 13 261	; - 1
+	32	[-]	CALL     	10 4 1
+	33	[-]	SELF     	10 1 260	; "GetNumber"
+	34	[-]	LOADK    	12 1	; 0
+	35	[-]	CALL     	10 3 2
+	36	[-]	LE       	0 262 10	; 5 
+	37	[-]	JMP      	0 6	; to 44
+	38	[-]	SETTABLE 	5 263 264	; 3 100
+	39	[-]	SELF     	10 1 259	; "SetNumber"
+	40	[-]	LOADK    	12 1	; 0
+	41	[-]	LOADK    	13 1	; 0
+	42	[-]	CALL     	10 4 1
+	43	[-]	JMP      	0 132	; to 176
+	44	[-]	LE       	0 265 8	; 4 
+	45	[-]	JMP      	0 2	; to 48
+	46	[-]	SETTABLE 	5 266 264	; 50 100
+	47	[-]	JMP      	0 128	; to 176
+	48	[-]	SETTABLE 	5 267 268	; 12 200
+	49	[-]	SETTABLE 	5 269 264	; 40 100
+	50	[-]	SETTABLE 	5 270 264	; 9 100
+	51	[-]	SETTABLE 	5 271 264	; 21 100
+	52	[-]	SETTABLE 	5 272 268	; 42 200
+	53	[-]	JMP      	0 122	; to 176
+	54	[-]	EQ       	1 4 273	; - 200201
+	55	[-]	JMP      	0 2	; to 58
+	56	[-]	EQ       	0 4 274	; - 200206
+	57	[-]	JMP      	0 28	; to 86
+	58	[-]	SELF     	10 1 259	; "SetNumber"
+	59	[-]	LOADK    	12 1	; 0
+	60	[-]	SELF     	13 1 260	; "GetNumber"
+	61	[-]	LOADK    	15 1	; 0
+	62	[-]	CALL     	13 3 2
+	63	[-]	ADD      	13 13 261	; - 1
+	64	[-]	CALL     	10 4 1
+	65	[-]	SELF     	10 1 260	; "GetNumber"
+	66	[-]	LOADK    	12 1	; 0
+	67	[-]	CALL     	10 3 2
+	68	[-]	LE       	0 262 10	; 5 
+	69	[-]	JMP      	0 6	; to 76
+	70	[-]	SETTABLE 	5 263 264	; 3 100
+	71	[-]	SELF     	10 1 259	; "SetNumber"
+	72	[-]	LOADK    	12 1	; 0
+	73	[-]	LOADK    	13 1	; 0
+	74	[-]	CALL     	10 4 1
+	75	[-]	JMP      	0 100	; to 176
+	76	[-]	LE       	0 265 8	; 4 
+	77	[-]	JMP      	0 2	; to 80
+	78	[-]	SETTABLE 	5 266 264	; 50 100
+	79	[-]	JMP      	0 96	; to 176
+	80	[-]	SETTABLE 	5 265 264	; 4 100
+	81	[-]	SETTABLE 	5 267 268	; 12 200
+	82	[-]	SETTABLE 	5 271 275	; 21 150
+	83	[-]	SETTABLE 	5 276 264	; 41 100
+	84	[-]	SETTABLE 	5 270 264	; 9 100
+	85	[-]	JMP      	0 90	; to 176
+	86	[-]	EQ       	0 4 277	; - 200210
+	87	[-]	JMP      	0 34	; to 122
+	88	[-]	SELF     	10 1 259	; "SetNumber"
+	89	[-]	LOADK    	12 1	; 0
+	90	[-]	SELF     	13 1 260	; "GetNumber"
+	91	[-]	LOADK    	15 1	; 0
+	92	[-]	CALL     	13 3 2
+	93	[-]	ADD      	13 13 261	; - 1
+	94	[-]	CALL     	10 4 1
+	95	[-]	SELF     	10 1 260	; "GetNumber"
+	96	[-]	LOADK    	12 1	; 0
+	97	[-]	CALL     	10 3 2
+	98	[-]	LE       	0 262 10	; 5 
+	99	[-]	JMP      	0 6	; to 106
+	100	[-]	SETTABLE 	5 263 264	; 3 100
+	101	[-]	SELF     	10 1 259	; "SetNumber"
+	102	[-]	LOADK    	12 1	; 0
+	103	[-]	LOADK    	13 1	; 0
+	104	[-]	CALL     	10 4 1
+	105	[-]	JMP      	0 70	; to 176
+	106	[-]	LE       	0 265 8	; 4 
+	107	[-]	JMP      	0 1	; to 109
+	108	[-]	JMP      	0 67	; to 176
+	109	[-]	SELF     	10 1 259	; "SetNumber"
+	110	[-]	LOADK    	12 1	; 0
+	111	[-]	SELF     	13 1 260	; "GetNumber"
+	112	[-]	LOADK    	15 1	; 0
+	113	[-]	CALL     	13 3 2
+	114	[-]	ADD      	13 13 261	; - 1
+	115	[-]	CALL     	10 4 1
+	116	[-]	SETTABLE 	5 278 275	; 7 150
+	117	[-]	SETTABLE 	5 267 268	; 12 200
+	118	[-]	SETTABLE 	5 269 275	; 40 150
+	119	[-]	SETTABLE 	5 270 275	; 9 150
+	120	[-]	SETTABLE 	5 271 275	; 21 150
+	121	[-]	JMP      	0 54	; to 176
+	122	[-]	EQ       	0 4 279	; - 200211
+	123	[-]	JMP      	0 34	; to 158
+	124	[-]	SELF     	10 1 259	; "SetNumber"
+	125	[-]	LOADK    	12 1	; 0
+	126	[-]	SELF     	13 1 260	; "GetNumber"
+	127	[-]	LOADK    	15 1	; 0
+	128	[-]	CALL     	13 3 2
+	129	[-]	ADD      	13 13 261	; - 1
+	130	[-]	CALL     	10 4 1
+	131	[-]	SELF     	10 1 260	; "GetNumber"
+	132	[-]	LOADK    	12 1	; 0
+	133	[-]	CALL     	10 3 2
+	134	[-]	LE       	0 262 10	; 5 
+	135	[-]	JMP      	0 6	; to 142
+	136	[-]	SETTABLE 	5 263 264	; 3 100
+	137	[-]	SELF     	10 1 259	; "SetNumber"
+	138	[-]	LOADK    	12 1	; 0
+	139	[-]	LOADK    	13 1	; 0
+	140	[-]	CALL     	10 4 1
+	141	[-]	JMP      	0 34	; to 176
+	142	[-]	LE       	0 265 8	; 4 
+	143	[-]	JMP      	0 1	; to 145
+	144	[-]	JMP      	0 31	; to 176
+	145	[-]	SELF     	10 1 259	; "SetNumber"
+	146	[-]	LOADK    	12 1	; 0
+	147	[-]	SELF     	13 1 260	; "GetNumber"
+	148	[-]	LOADK    	15 1	; 0
+	149	[-]	CALL     	13 3 2
+	150	[-]	ADD      	13 13 261	; - 1
+	151	[-]	CALL     	10 4 1
+	152	[-]	SETTABLE 	5 280 275	; 2 150
+	153	[-]	SETTABLE 	5 265 264	; 4 100
+	154	[-]	SETTABLE 	5 267 268	; 12 200
+	155	[-]	SETTABLE 	5 272 268	; 42 200
+	156	[-]	SETTABLE 	5 270 275	; 9 150
+	157	[-]	JMP      	0 18	; to 176
+	158	[-]	EQ       	0 4 281	; - 200215
+	159	[-]	JMP      	0 8	; to 168
+	160	[-]	LE       	0 265 8	; 4 
+	161	[-]	JMP      	0 2	; to 164
+	162	[-]	SETTABLE 	5 266 264	; 50 100
+	163	[-]	JMP      	0 12	; to 176
+	164	[-]	SETTABLE 	5 282 264	; 6 100
+	165	[-]	SETTABLE 	5 267 264	; 12 100
+	166	[-]	SETTABLE 	5 272 268	; 42 200
+	167	[-]	JMP      	0 8	; to 176
+	168	[-]	EQ       	0 4 283	; - 200216
+	169	[-]	JMP      	0 6	; to 176
+	170	[-]	LE       	0 265 8	; 4 
+	171	[-]	JMP      	0 2	; to 174
+	172	[-]	SETTABLE 	5 266 264	; 50 100
+	173	[-]	JMP      	0 2	; to 176
+	174	[-]	SETTABLE 	5 262 264	; 5 100
+	175	[-]	SETTABLE 	5 278 264	; 7 100
+	176	[-]	GETGLOBAL	10 34	; SetCoolTime
+	177	[-]	MOVE     	11 1 0
+	178	[-]	MOVE     	12 2 0
+	179	[-]	LOADK    	13 35	; 3067
+	180	[-]	LOADK    	14 36	; 8
+	181	[-]	GETTABLE 	15 5 280	; 2
+	182	[-]	LOADK    	16 11	; 1
+	183	[-]	CALL     	10 7 2
+	184	[-]	SETTABLE 	5 280 10	; 2 
+	185	[-]	GETGLOBAL	10 34	; SetCoolTime
+	186	[-]	MOVE     	11 1 0
+	187	[-]	MOVE     	12 2 0
+	188	[-]	LOADK    	13 37	; 3066
+	189	[-]	LOADK    	14 38	; 15
+	190	[-]	GETTABLE 	15 5 265	; 4
+	191	[-]	LOADK    	16 11	; 1
+	192	[-]	CALL     	10 7 2
+	193	[-]	SETTABLE 	5 265 10	; 4 
+	194	[-]	GETGLOBAL	10 34	; SetCoolTime
+	195	[-]	MOVE     	11 1 0
+	196	[-]	MOVE     	12 2 0
+	197	[-]	LOADK    	13 39	; 3070
+	198	[-]	LOADK    	14 36	; 8
+	199	[-]	GETTABLE 	15 5 278	; 7
+	200	[-]	LOADK    	16 11	; 1
+	201	[-]	CALL     	10 7 2
+	202	[-]	SETTABLE 	5 278 10	; 7 
+	203	[-]	GETGLOBAL	10 34	; SetCoolTime
+	204	[-]	MOVE     	11 1 0
+	205	[-]	MOVE     	12 2 0
+	206	[-]	LOADK    	13 40	; 5201
+	207	[-]	LOADK    	14 38	; 15
+	208	[-]	GETTABLE 	15 5 270	; 9
+	209	[-]	LOADK    	16 11	; 1
+	210	[-]	CALL     	10 7 2
+	211	[-]	SETTABLE 	5 270 10	; 9 
+	212	[-]	GETGLOBAL	10 34	; SetCoolTime
+	213	[-]	MOVE     	11 1 0
+	214	[-]	MOVE     	12 2 0
+	215	[-]	LOADK    	13 41	; 3027
+	216	[-]	LOADK    	14 38	; 15
+	217	[-]	GETTABLE 	15 5 267	; 12
+	218	[-]	LOADK    	16 11	; 1
+	219	[-]	CALL     	10 7 2
+	220	[-]	SETTABLE 	5 267 10	; 12 
+	221	[-]	GETGLOBAL	10 34	; SetCoolTime
+	222	[-]	MOVE     	11 1 0
+	223	[-]	MOVE     	12 2 0
+	224	[-]	LOADK    	13 42	; 3025
+	225	[-]	LOADK    	14 43	; 20
+	226	[-]	GETTABLE 	15 5 271	; 21
+	227	[-]	LOADK    	16 11	; 1
+	228	[-]	CALL     	10 7 2
+	229	[-]	SETTABLE 	5 271 10	; 21 
+	230	[-]	GETGLOBAL	10 34	; SetCoolTime
+	231	[-]	MOVE     	11 1 0
+	232	[-]	MOVE     	12 2 0
+	233	[-]	LOADK    	13 44	; 3005
+	234	[-]	LOADK    	14 38	; 15
+	235	[-]	GETTABLE 	15 5 269	; 40
+	236	[-]	LOADK    	16 11	; 1
+	237	[-]	CALL     	10 7 2
+	238	[-]	SETTABLE 	5 269 10	; 40 
+	239	[-]	GETGLOBAL	10 34	; SetCoolTime
+	240	[-]	MOVE     	11 1 0
+	241	[-]	MOVE     	12 2 0
+	242	[-]	LOADK    	13 45	; 3024
+	243	[-]	LOADK    	14 38	; 15
+	244	[-]	GETTABLE 	15 5 276	; 41
+	245	[-]	LOADK    	16 11	; 1
+	246	[-]	CALL     	10 7 2
+	247	[-]	SETTABLE 	5 276 10	; 41 
+	248	[-]	GETGLOBAL	10 34	; SetCoolTime
+	249	[-]	MOVE     	11 1 0
+	250	[-]	MOVE     	12 2 0
+	251	[-]	LOADK    	13 46	; 3003
+	252	[-]	LOADK    	14 38	; 15
+	253	[-]	GETTABLE 	15 5 272	; 42
+	254	[-]	LOADK    	16 11	; 1
+	255	[-]	CALL     	10 7 2
+	256	[-]	SETTABLE 	5 272 10	; 42 
+	257	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	258	[-]	MOVE     	11 1 0
+	259	[-]	MOVE     	12 2 0
+	260	[-]	GETTABLE 	13 0 298	; "Kengeki01"
+	261	[-]	CALL     	10 4 2
+	262	[-]	SETTABLE 	6 261 10	; 1 
+	263	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	264	[-]	MOVE     	11 1 0
+	265	[-]	MOVE     	12 2 0
+	266	[-]	GETTABLE 	13 0 299	; "Kengeki02"
+	267	[-]	CALL     	10 4 2
+	268	[-]	SETTABLE 	6 280 10	; 2 
+	269	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	270	[-]	MOVE     	11 1 0
+	271	[-]	MOVE     	12 2 0
+	272	[-]	GETTABLE 	13 0 300	; "Kengeki03"
+	273	[-]	CALL     	10 4 2
+	274	[-]	SETTABLE 	6 263 10	; 3 
+	275	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	276	[-]	MOVE     	11 1 0
+	277	[-]	MOVE     	12 2 0
+	278	[-]	GETTABLE 	13 0 301	; "Kengeki04"
+	279	[-]	CALL     	10 4 2
+	280	[-]	SETTABLE 	6 265 10	; 4 
+	281	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	282	[-]	MOVE     	11 1 0
+	283	[-]	MOVE     	12 2 0
+	284	[-]	GETTABLE 	13 0 302	; "Kengeki05"
+	285	[-]	CALL     	10 4 2
+	286	[-]	SETTABLE 	6 262 10	; 5 
+	287	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	288	[-]	MOVE     	11 1 0
+	289	[-]	MOVE     	12 2 0
+	290	[-]	GETTABLE 	13 0 303	; "Kengeki06"
+	291	[-]	CALL     	10 4 2
+	292	[-]	SETTABLE 	6 282 10	; 6 
+	293	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	294	[-]	MOVE     	11 1 0
+	295	[-]	MOVE     	12 2 0
+	296	[-]	GETTABLE 	13 0 304	; "Kengeki07"
+	297	[-]	CALL     	10 4 2
+	298	[-]	SETTABLE 	6 278 10	; 7 
+	299	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	300	[-]	MOVE     	11 1 0
+	301	[-]	MOVE     	12 2 0
+	302	[-]	GETTABLE 	13 0 305	; "Kengeki08"
+	303	[-]	CALL     	10 4 2
+	304	[-]	SETTABLE 	6 286 10	; 8 
+	305	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	306	[-]	MOVE     	11 1 0
+	307	[-]	MOVE     	12 2 0
+	308	[-]	GETTABLE 	13 0 306	; "Kengeki09"
+	309	[-]	CALL     	10 4 2
+	310	[-]	SETTABLE 	6 270 10	; 9 
+	311	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	312	[-]	MOVE     	11 1 0
+	313	[-]	MOVE     	12 2 0
+	314	[-]	GETTABLE 	13 0 308	; "Kengeki10"
+	315	[-]	CALL     	10 4 2
+	316	[-]	SETTABLE 	6 307 10	; 10 
+	317	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	318	[-]	MOVE     	11 1 0
+	319	[-]	MOVE     	12 2 0
+	320	[-]	GETTABLE 	13 0 310	; "Kengeki11"
+	321	[-]	CALL     	10 4 2
+	322	[-]	SETTABLE 	6 309 10	; 11 
+	323	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	324	[-]	MOVE     	11 1 0
+	325	[-]	MOVE     	12 2 0
+	326	[-]	GETTABLE 	13 0 311	; "Kengeki12"
+	327	[-]	CALL     	10 4 2
+	328	[-]	SETTABLE 	6 267 10	; 12 
+	329	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	330	[-]	MOVE     	11 1 0
+	331	[-]	MOVE     	12 2 0
+	332	[-]	GETTABLE 	13 0 313	; "Kengeki13"
+	333	[-]	CALL     	10 4 2
+	334	[-]	SETTABLE 	6 312 10	; 13 
+	335	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	336	[-]	MOVE     	11 1 0
+	337	[-]	MOVE     	12 2 0
+	338	[-]	GETTABLE 	13 0 315	; "Kengeki14"
+	339	[-]	CALL     	10 4 2
+	340	[-]	SETTABLE 	6 314 10	; 14 
+	341	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	342	[-]	MOVE     	11 1 0
+	343	[-]	MOVE     	12 2 0
+	344	[-]	GETTABLE 	13 0 316	; "Kengeki20"
+	345	[-]	CALL     	10 4 2
+	346	[-]	SETTABLE 	6 293 10	; 20 
+	347	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	348	[-]	MOVE     	11 1 0
+	349	[-]	MOVE     	12 2 0
+	350	[-]	GETTABLE 	13 0 317	; "Kengeki21"
+	351	[-]	CALL     	10 4 2
+	352	[-]	SETTABLE 	6 271 10	; 21 
+	353	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	354	[-]	MOVE     	11 1 0
+	355	[-]	MOVE     	12 2 0
+	356	[-]	GETTABLE 	13 0 319	; "Kengeki22"
+	357	[-]	CALL     	10 4 2
+	358	[-]	SETTABLE 	6 318 10	; 22 
+	359	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	360	[-]	MOVE     	11 1 0
+	361	[-]	MOVE     	12 2 0
+	362	[-]	GETTABLE 	13 0 321	; "Kengeki23"
+	363	[-]	CALL     	10 4 2
+	364	[-]	SETTABLE 	6 320 10	; 23 
+	365	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	366	[-]	MOVE     	11 1 0
+	367	[-]	MOVE     	12 2 0
+	368	[-]	GETTABLE 	13 0 323	; "Kengeki30"
+	369	[-]	CALL     	10 4 2
+	370	[-]	SETTABLE 	6 322 10	; 30 
+	371	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	372	[-]	MOVE     	11 1 0
+	373	[-]	MOVE     	12 2 0
+	374	[-]	GETTABLE 	13 0 325	; "Kengeki31"
+	375	[-]	CALL     	10 4 2
+	376	[-]	SETTABLE 	6 324 10	; 31 
+	377	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	378	[-]	MOVE     	11 1 0
+	379	[-]	MOVE     	12 2 0
+	380	[-]	GETTABLE 	13 0 327	; "Kengeki32"
+	381	[-]	CALL     	10 4 2
+	382	[-]	SETTABLE 	6 326 10	; 32 
+	383	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	384	[-]	MOVE     	11 1 0
+	385	[-]	MOVE     	12 2 0
+	386	[-]	GETTABLE 	13 0 329	; "Kengeki33"
+	387	[-]	CALL     	10 4 2
+	388	[-]	SETTABLE 	6 328 10	; 33 
+	389	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	390	[-]	MOVE     	11 1 0
+	391	[-]	MOVE     	12 2 0
+	392	[-]	GETTABLE 	13 0 330	; "Kengeki40"
+	393	[-]	CALL     	10 4 2
+	394	[-]	SETTABLE 	6 269 10	; 40 
+	395	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	396	[-]	MOVE     	11 1 0
+	397	[-]	MOVE     	12 2 0
+	398	[-]	GETTABLE 	13 0 331	; "Kengeki41"
+	399	[-]	CALL     	10 4 2
+	400	[-]	SETTABLE 	6 276 10	; 41 
+	401	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	402	[-]	MOVE     	11 1 0
+	403	[-]	MOVE     	12 2 0
+	404	[-]	GETTABLE 	13 0 332	; "Kengeki42"
+	405	[-]	CALL     	10 4 2
+	406	[-]	SETTABLE 	6 272 10	; 42 
+	407	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	408	[-]	MOVE     	11 1 0
+	409	[-]	MOVE     	12 2 0
+	410	[-]	GETTABLE 	13 0 333	; "NoAction"
+	411	[-]	CALL     	10 4 2
+	412	[-]	SETTABLE 	6 266 10	; 50 
+	413	[-]	GETGLOBAL	10 47	; REGIST_FUNC
+	414	[-]	MOVE     	11 1 0
+	415	[-]	MOVE     	12 2 0
+	416	[-]	GETTABLE 	13 0 334	; "ActAfter_AdjustSpace"
+	417	[-]	CALL     	10 4 2
+	418	[-]	GETGLOBAL	11 85	; Common_Kengeki_Activate
+	419	[-]	MOVE     	12 1 0
+	420	[-]	MOVE     	13 2 0
+	421	[-]	MOVE     	14 5 0
+	422	[-]	MOVE     	15 6 0
+	423	[-]	MOVE     	16 10 0
+	424	[-]	MOVE     	17 7 0
+	425	[-]	TAILCALL 	11 7 0
+	426	[-]	RETURN   	11 0 0
+	427	[-]	RETURN   	0 1 0
+
+function <(none):1878> (20 instructions, 80 bytes at 00000243BAB4DD70)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 10
+	6	[-]	LOADK    	7 4	; 3062
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 10
+	14	[-]	LOADK    	7 9	; 3002
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):1889> (28 instructions, 112 bytes at 00000243BAB4E170)
+3 params, 12 stacks, 0 upvalues, 0 locals, 11 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 10
+	6	[-]	LOADK    	7 4	; 3067
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	13	[-]	LOADK    	6 3	; 10
+	14	[-]	LOADK    	7 8	; 3001
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	CALL     	3 8 1
+	19	[-]	SELF     	3 1 251	; "AddSubGoal"
+	20	[-]	GETGLOBAL	5 9	; GOAL_COMMON_ComboFinal
+	21	[-]	LOADK    	6 3	; 10
+	22	[-]	LOADK    	7 10	; 3002
+	23	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	24	[-]	LOADK    	9 6	; 9999
+	25	[-]	LOADK    	10 7	; 0
+	26	[-]	LOADK    	11 7	; 0
+	27	[-]	CALL     	3 9 1
+	28	[-]	RETURN   	0 1 0
+
+function <(none):1901> (12 instructions, 48 bytes at 00000243BAB54D70)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 3061
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):1911> (12 instructions, 48 bytes at 00000243BAB54970)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 3066
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):1921> (12 instructions, 48 bytes at 00000243BAB543F0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 10
+	6	[-]	LOADK    	7 4	; 3001
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):1931> (12 instructions, 48 bytes at 00000243BAB54270)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 10
+	6	[-]	LOADK    	7 4	; 3002
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):1941> (30 instructions, 120 bytes at 00000243BAB54CF0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 11 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 10
+	6	[-]	LOADK    	7 4	; 3070
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	SELF     	3 1 251	; "AddSubGoal"
+	13	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	14	[-]	LOADK    	6 3	; 10
+	15	[-]	LOADK    	7 8	; 3023
+	16	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	17	[-]	LOADK    	9 6	; 9999
+	18	[-]	LOADK    	10 7	; 0
+	19	[-]	LOADK    	11 7	; 0
+	20	[-]	CALL     	3 9 1
+	21	[-]	SELF     	3 1 251	; "AddSubGoal"
+	22	[-]	GETGLOBAL	5 9	; GOAL_COMMON_ComboFinal
+	23	[-]	LOADK    	6 3	; 10
+	24	[-]	LOADK    	7 10	; 3020
+	25	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	26	[-]	LOADK    	9 6	; 9999
+	27	[-]	LOADK    	10 7	; 0
+	28	[-]	LOADK    	11 7	; 0
+	29	[-]	CALL     	3 9 1
+	30	[-]	RETURN   	0 1 0
+
+function <(none):1954> (12 instructions, 48 bytes at 00000243BAB55DF0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 3075
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):1964> (45 instructions, 180 bytes at 00000243BAB55B70)
+3 params, 12 stacks, 0 upvalues, 0 locals, 19 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 5201
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	SELF     	3 0 258	; "GetSpRate"
+	13	[-]	GETGLOBAL	5 9	; TARGET_SELF
+	14	[-]	CALL     	3 3 2
+	15	[-]	LT       	0 3 260	; - 0.5
+	16	[-]	JMP      	0 24	; to 41
+	17	[-]	SELF     	3 0 261	; "GetDist"
+	18	[-]	GETGLOBAL	5 5	; TARGET_ENE_0
+	19	[-]	CALL     	3 3 2
+	20	[-]	LT       	0 262 3	; 4 
+	21	[-]	JMP      	0 19	; to 41
+	22	[-]	SELF     	3 0 263	; "GetTimer"
+	23	[-]	LOADK    	5 3	; 1
+	24	[-]	CALL     	3 3 2
+	25	[-]	LE       	0 3 257	; - 0
+	26	[-]	JMP      	0 14	; to 41
+	27	[-]	SELF     	3 0 264	; "SetTimer"
+	28	[-]	LOADK    	5 3	; 1
+	29	[-]	LOADK    	6 15	; 30
+	30	[-]	CALL     	3 4 1
+	31	[-]	SELF     	3 1 251	; "AddSubGoal"
+	32	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	33	[-]	LOADK    	6 3	; 1
+	34	[-]	LOADK    	7 16	; 3040
+	35	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	36	[-]	LOADK    	9 6	; 9999
+	37	[-]	LOADK    	10 7	; 0
+	38	[-]	LOADK    	11 7	; 0
+	39	[-]	CALL     	3 9 1
+	40	[-]	JMP      	0 4	; to 45
+	41	[-]	SELF     	3 0 267	; "SetNumber"
+	42	[-]	LOADK    	5 18	; 5
+	43	[-]	LOADK    	6 3	; 1
+	44	[-]	CALL     	3 4 1
+	45	[-]	RETURN   	0 1 0
+
+function <(none):1985> (12 instructions, 48 bytes at 00000243BAB54DF0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 3068
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):1995> (12 instructions, 48 bytes at 00000243BAB54E70)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 3060
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):2005> (20 instructions, 80 bytes at 00000243BAB55570)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 5201
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 1
+	14	[-]	LOADK    	7 9	; 3027
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):2016> (12 instructions, 48 bytes at 00000243BAB54670)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 3013
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):2026> (12 instructions, 48 bytes at 00000243BAB557F0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 1
+	6	[-]	LOADK    	7 4	; 3080
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):2036> (20 instructions, 80 bytes at 00000243BAB550F0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 5
+	6	[-]	LOADK    	7 4	; 5202
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 5
+	14	[-]	LOADK    	7 9	; 3010
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):2047> (12 instructions, 48 bytes at 00000243BAB55970)
+3 params, 12 stacks, 0 upvalues, 0 locals, 8 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboFinal
+	5	[-]	LOADK    	6 3	; 5
+	6	[-]	LOADK    	7 4	; 3025
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	LOADK    	11 7	; 0
+	11	[-]	CALL     	3 9 1
+	12	[-]	RETURN   	0 1 0
+
+function <(none):2058> (20 instructions, 80 bytes at 00000243BAB55AF0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 5
+	6	[-]	LOADK    	7 4	; 5202
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 5
+	14	[-]	LOADK    	7 9	; 3012
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):2069> (20 instructions, 80 bytes at 00000243BAB55370)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 5
+	6	[-]	LOADK    	7 4	; 5202
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 5
+	14	[-]	LOADK    	7 9	; 3027
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):2080> (20 instructions, 80 bytes at 00000243BAB54EF0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 5
+	6	[-]	LOADK    	7 4	; 5203
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 5
+	14	[-]	LOADK    	7 9	; 3010
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):2091> (20 instructions, 80 bytes at 00000243BAB55BF0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 5
+	6	[-]	LOADK    	7 4	; 5203
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 5
+	14	[-]	LOADK    	7 9	; 3011
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):2102> (20 instructions, 80 bytes at 00000243BAB55A70)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 5
+	6	[-]	LOADK    	7 4	; 5203
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 5
+	14	[-]	LOADK    	7 9	; 3012
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 6	; 9999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):2113> (24 instructions, 96 bytes at 00000243BAB54BF0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 13 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "DeleteObserveSpecialEffectAttribute"
+	2	[-]	GETGLOBAL	5 1	; TARGET_SELF
+	3	[-]	LOADK    	6 2	; 5027
+	4	[-]	CALL     	3 4 1
+	5	[-]	SELF     	3 1 253	; "ClearSubGoal"
+	6	[-]	CALL     	3 2 1
+	7	[-]	SELF     	3 1 254	; "AddSubGoal"
+	8	[-]	GETGLOBAL	5 5	; GOAL_COMMON_ComboRepeat
+	9	[-]	LOADK    	6 6	; 5
+	10	[-]	LOADK    	7 7	; 5203
+	11	[-]	GETGLOBAL	8 8	; TARGET_ENE_0
+	12	[-]	LOADK    	9 9	; 9999
+	13	[-]	LOADK    	10 10	; 0
+	14	[-]	CALL     	3 8 1
+	15	[-]	SELF     	3 1 254	; "AddSubGoal"
+	16	[-]	GETGLOBAL	5 11	; GOAL_COMMON_ComboFinal
+	17	[-]	LOADK    	6 6	; 5
+	18	[-]	LOADK    	7 12	; 3027
+	19	[-]	GETGLOBAL	8 8	; TARGET_ENE_0
+	20	[-]	LOADK    	9 9	; 9999
+	21	[-]	LOADK    	10 10	; 0
+	22	[-]	LOADK    	11 10	; 0
+	23	[-]	CALL     	3 9 1
+	24	[-]	RETURN   	0 1 0
+
+function <(none):2126> (24 instructions, 96 bytes at 00000243BAB54A70)
+3 params, 12 stacks, 0 upvalues, 0 locals, 13 constants, 0 functions
+	1	[-]	SELF     	3 0 250	; "DeleteObserveSpecialEffectAttribute"
+	2	[-]	GETGLOBAL	5 1	; TARGET_SELF
+	3	[-]	LOADK    	6 2	; 5027
+	4	[-]	CALL     	3 4 1
+	5	[-]	SELF     	3 1 253	; "ClearSubGoal"
+	6	[-]	CALL     	3 2 1
+	7	[-]	SELF     	3 1 254	; "AddSubGoal"
+	8	[-]	GETGLOBAL	5 5	; GOAL_COMMON_ComboRepeat
+	9	[-]	LOADK    	6 6	; 10
+	10	[-]	LOADK    	7 7	; 3021
+	11	[-]	GETGLOBAL	8 8	; TARGET_ENE_0
+	12	[-]	LOADK    	9 9	; 9999
+	13	[-]	LOADK    	10 10	; 0
+	14	[-]	CALL     	3 8 1
+	15	[-]	SELF     	3 1 254	; "AddSubGoal"
+	16	[-]	GETGLOBAL	5 11	; GOAL_COMMON_ComboFinal
+	17	[-]	LOADK    	6 6	; 10
+	18	[-]	LOADK    	7 12	; 3005
+	19	[-]	GETGLOBAL	8 8	; TARGET_ENE_0
+	20	[-]	LOADK    	9 9	; 9999
+	21	[-]	LOADK    	10 10	; 0
+	22	[-]	LOADK    	11 10	; 0
+	23	[-]	CALL     	3 9 1
+	24	[-]	RETURN   	0 1 0
+
+function <(none):2139> (28 instructions, 112 bytes at 00000243BAB541F0)
+3 params, 12 stacks, 0 upvalues, 0 locals, 12 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 10
+	6	[-]	LOADK    	7 4	; 3022
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 9999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	13	[-]	LOADK    	6 3	; 10
+	14	[-]	LOADK    	7 8	; 3003
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 9	; 999
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	CALL     	3 8 1
+	19	[-]	SELF     	3 1 251	; "AddSubGoal"
+	20	[-]	GETGLOBAL	5 10	; GOAL_COMMON_ComboFinal
+	21	[-]	LOADK    	6 3	; 10
+	22	[-]	LOADK    	7 11	; 3024
+	23	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	24	[-]	LOADK    	9 3	; 10
+	25	[-]	LOADK    	10 7	; 0
+	26	[-]	LOADK    	11 7	; 0
+	27	[-]	CALL     	3 9 1
+	28	[-]	RETURN   	0 1 0
+
+function <(none):2152> (20 instructions, 80 bytes at 00000243BAB54F70)
+3 params, 12 stacks, 0 upvalues, 0 locals, 10 constants, 0 functions
+	1	[-]	SELF     	3 1 250	; "ClearSubGoal"
+	2	[-]	CALL     	3 2 1
+	3	[-]	SELF     	3 1 251	; "AddSubGoal"
+	4	[-]	GETGLOBAL	5 2	; GOAL_COMMON_ComboRepeat
+	5	[-]	LOADK    	6 3	; 10
+	6	[-]	LOADK    	7 4	; 3003
+	7	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	8	[-]	LOADK    	9 6	; 999
+	9	[-]	LOADK    	10 7	; 0
+	10	[-]	CALL     	3 8 1
+	11	[-]	SELF     	3 1 251	; "AddSubGoal"
+	12	[-]	GETGLOBAL	5 8	; GOAL_COMMON_ComboFinal
+	13	[-]	LOADK    	6 3	; 10
+	14	[-]	LOADK    	7 9	; 3024
+	15	[-]	GETGLOBAL	8 5	; TARGET_ENE_0
+	16	[-]	LOADK    	9 3	; 10
+	17	[-]	LOADK    	10 7	; 0
+	18	[-]	LOADK    	11 7	; 0
+	19	[-]	CALL     	3 9 1
+	20	[-]	RETURN   	0 1 0
+
+function <(none):2165> (3 instructions, 12 bytes at 00000243BAB55170)
+3 params, 4 stacks, 0 upvalues, 0 locals, 2 constants, 0 functions
+	1	[-]	LOADK    	3 1	; -1
+	2	[-]	RETURN   	3 2 0
+	3	[-]	RETURN   	0 1 0
+
+function <(none):2175> (1 instruction, 4 bytes at 00000243BAB55E70)
+3 params, 3 stacks, 0 upvalues, 0 locals, 0 constants, 0 functions
+	1	[-]	RETURN   	0 1 0
+
+function <(none):2182> (7 instructions, 28 bytes at 00000243BAB55070)
+3 params, 7 stacks, 0 upvalues, 0 locals, 1 constant, 0 functions
+	1	[-]	GETGLOBAL	3 0	; Update_Default_NoSubGoal
+	2	[-]	MOVE     	4 0 0
+	3	[-]	MOVE     	5 1 0
+	4	[-]	MOVE     	6 2 0
+	5	[-]	TAILCALL 	3 4 0
+	6	[-]	RETURN   	3 0 0
+	7	[-]	RETURN   	0 1 0
+
+function <(none):2191> (1 instruction, 4 bytes at 00000243BAB559F0)
+3 params, 3 stacks, 0 upvalues, 0 locals, 0 constants, 0 functions
+	1	[-]	RETURN   	0 1 0

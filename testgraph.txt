@@ -1,0 +1,2168 @@
+kind=Behavior objects=900
+== VARIABLES ==
+0	IndexAiState	type=VARIABLE_TYPE_INT32 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+1	MoveSpeedLevel	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+2	MoveAngle	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+3	TurnAngle	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+4	IdleType	type=VARIABLE_TYPE_INT32 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+5	WeaponRightType	type=VARIABLE_TYPE_INT32 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+6	WeaponLeftType	type=VARIABLE_TYPE_INT32 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+7	IsLockon	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+8	SYS_IgnoreAllScript	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+9	SYS_IgnoreAutoAnimeEndEvent	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+10	MoveDirection	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+11	IsEnableFootIk	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+12	IsEnableRightHandIK	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+13	IsEnableLeftHandIK	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+14	RightHandIKTargetPos	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+15	LeftHandIKTargetPos	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+16	RightHandIKTargetAngle	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+17	LeftHandIKTargetAngle	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+18	CaughtHeadPos	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+19	AddBlend00	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+20	AddBlend01	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+21	AddBlend02	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+22	AddBlend03	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+23	AddBlend04	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+24	AddBlend05	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+25	AddBlend06	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+26	AddBlend07	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+27	AddBlend08	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+28	OriginalityAddBlend00	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+29	OriginalityAddBlend01	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+30	OriginalityAddBlend02	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+31	OriginalityAddBlend03	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+32	OriginalityAddBlend04	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+33	TwistLowerRootAngle	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+34	TwistUpperRootAngle	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+35	TwistMasterAngle	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+36	IndexTurnType	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+37	IndexTurnDirection	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+38	IndexDamageDirection	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+39	IndexDamageRandom	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+40	IndexDeathVariation	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+41	IndexDeathType	type=VARIABLE_TYPE_INT32 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+42	IndexDeathIdleType	type=VARIABLE_TYPE_INT32 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+43	IndexDeathIdleVariation	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+44	IndexFallType	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+45	ThrowID	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+46	BlendPart01	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+47	BlendPart02	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+48	BlendPart03	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+49	BlendPart04	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+50	BlendPart05	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+51	BlendPart06	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+52	BlendPart07	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+53	BlendPart08	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+54	ParamIdleUnique	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+55	IndexModeChange	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+56	BlendSA	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+57	IdleUniqueStartTime	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+58	CeremonyRagdollEnabled	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+59	CeremonyRagdollBlend	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+60	CultRagdollKeyFrame	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+61	QuaternionVariable	type=VARIABLE_TYPE_QUATERNION role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 1.0])
+62	CaughtHeadAngle	type=VARIABLE_TYPE_QUATERNION role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 1.0])
+63	CultRagdollKeyframe	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+64	IndexLadderHand	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+65	MoveAngleReal	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+66	ThrowHoldBlendWeight	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+67	SYS_IsEndAnim	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+68	BlendDamageDir	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+69	BlendCriticalDamage	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+70	ParallelMoveTaeFront	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+71	ParallelMoveTaeBack	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+72	ParallelMoveTaeLeft	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+73	ParallelMoveTaeRight	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+74	BlendDamageFire	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+75	DamageDefaultState	type=VARIABLE_TYPE_INT32 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+76	IsEnableTAEThrowHold	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+77	Debug01	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+78	Debug02	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+79	Debug03	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+80	Debug04	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+81	Debug05	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+82	Debug06	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+83	Debug07	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+84	Debug08	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+85	Debug09	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+86	Debug10	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+87	Debug12	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+88	Debug13	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+89	Debug14	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+90	Debug15	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+91	Debug16	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+92	Debug17	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+93	Debug18	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+94	Debug19	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+95	Debug20	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+96	Debug11	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+97	DebugActionTypeCmbCancel	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+98	DebugActionTypeAtkCancel	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+99	DebugActionTypeStpCancel	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+100	DebugDamageLevel	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+101	DebugDamageType	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+102	DebugActionType	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+103	DebugAiRecognition	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+104	DebugDamagedAny	type=VARIABLE_TYPE_VECTOR4 role=ROLE_DEFAULT flags=FLAG_NONE init=Quad([0.0, 0.0, 0.0, 0.0])
+105	DebugDinamicTest01	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+106	DebugDinamicTest02	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+107	DebugIsEnableVectorTest	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+108	BlendPart09	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+109	BlendPart10	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+110	BlendPart11	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+111	BlendPart12	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+112	BlendPart13	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+113	BlendPart14	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+114	BlendPart15	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+115	BlendPart16	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+116	AttackJustGuardBoundBlend	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+117	AttackGuardBoundBlend	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+118	AddBlend09	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+119	ContactWallAngle	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+120	IndexAddBlend00	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+121	IndexAddBlend01	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+122	IndexAddBlend02	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+123	IndexAddBlend03	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+124	IndexAddBlend04	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+125	IndexAddBlend05	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+126	IndexAddBlend06	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+127	IndexAddBlend07	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+128	IndexAddBlend08	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+129	IndexAddBlend09	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+130	PhysicsJumped	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+131	DiedByLightning	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+132	IndexDamageLightningLoop	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+133	IndexAddBlendFace00	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+134	AddBlendFace00	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+135	AddBlendFace01	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+136	AddBlendFace02	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+137	SlopeAngle	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+138	SlopeBlendWeight	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+139	FallProtectWallAngle	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+140	IndexAddBlendFace01	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+141	IndexAddBlendFace02	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+142	AddBlendFace03	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+143	AddBlendFace04	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+144	AddBlendFace05	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+145	AddBlendFace06	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+146	AddBlendFace07	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+147	AddBlendFace08	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+148	AddBlendFace09	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+149	IndexAddBlendFace03	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+150	IndexAddBlendFace04	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+151	IndexAddBlendFace05	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+152	IndexAddBlendFace06	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+153	IndexAddBlendFace07	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+154	IndexAddBlendFace08	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+155	IndexAddBlendFace09	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+156	LipSyncBlend00	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+157	ExpressionlessFaceLayerWeight	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+158	IndexLipSync	type=VARIABLE_TYPE_REAL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+159	IndexTrunkCollapseBurst	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+160	IndexDeathStartBackReality	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+161	IndexThrowNearReaction	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+162	IndexThrowFarReaction	type=VARIABLE_TYPE_INT16 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+163	IsAffectedSpin	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+164	IsRequestedBgmChange	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+165	TalkPlayPrevID	type=VARIABLE_TYPE_INT8 role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+166	IsDoneTalkPlayOneshot	type=VARIABLE_TYPE_BOOL role=ROLE_DEFAULT flags=FLAG_NONE init=Word(0)
+== EVENTS ==
+0	W_Step
+1	W_GuardStart
+2	W_GuardEnd
+3	W_LadderDownLeft
+4	W_LadderUpLeft
+5	W_Init
+6	Idle_wild
+7	W_Attack3000
+8	W_Attack3001
+9	W_Attack3002
+10	W_Attack3003
+11	W_Attack3004
+12	W_Attack3005
+13	W_Attack3006
+14	W_Attack3007
+15	W_Attack3008
+16	W_Attack3009
+17	W_Attack3010
+18	W_Attack3011
+19	W_Attack3012
+20	W_Attack3013
+21	W_Attack3014
+22	W_Attack3015
+23	W_Attack3016
+24	W_Attack3017
+25	W_Attack3018
+26	W_Attack3019
+27	W_Step5200
+28	W_Step5202
+29	W_Step5201
+30	W_Step5203
+31	W_DamageLargeBlow
+32	W_DamageBlowFront
+33	W_DamageFling
+34	W_DamageUpper
+35	W_DamageWeak
+36	W_GuardBreakRight
+37	W_Death
+38	W_FallingDefault
+39	W_Land
+40	PartBlend_Add01_to_PartBlend_NoAdd01
+41	PartBlend_Add02_to_PartBlend_NoAdd02
+42	PartBlend_Add03_to_PartBlend_NoAdd03
+43	PartBlend_Add04_to_PartBlend_NoAdd04
+44	PartBlend_Add05_to_PartBlend_NoAdd05
+45	PartBlend_Add06_to_PartBlend_NoAdd06
+46	PartBlend_Add07_to_PartBlend_NoAdd07
+47	PartBlend_Add08_to_PartBlend_NoAdd08
+48	W_PartBlend_NoAdd01
+49	W_PartBlend_NoAdd02
+50	W_PartBlend_NoAdd03
+51	W_PartBlend_NoAdd04
+52	W_PartBlend_NoAdd05
+53	W_PartBlend_NoAdd06
+54	W_PartBlend_NoAdd07
+55	W_PartBlend_NoAdd08
+56	W_PartBlend_Add01
+57	W_PartBlend_Add02
+58	W_PartBlend_Add03
+59	W_PartBlend_Add04
+60	W_PartBlend_Add05
+61	W_PartBlend_Add06
+62	W_PartBlend_Add07
+63	W_PartBlend_Add08
+64	W_ThrowRelease
+65	W_IdleUnique
+66	W_Event20000
+67	W_Event20001
+68	W_Event20002
+69	W_Event20003
+70	W_Event20004
+71	W_Event20005
+72	W_Event20006
+73	W_Event20007
+74	W_Event20008
+75	W_Event20009
+76	W_Event21000
+77	W_Event21001
+78	W_TransToCautionBattleFromDefault
+79	W_TransToCautionBattleFromBattle
+80	W_DamageSpecial
+81	W_SABlend_Add_Front
+82	W_SABlend_Add_Left
+83	W_SABlend_Add_Back
+84	W_SABlend_Add_Right
+85	W_Event3000
+86	W_Event3001
+87	W_Event3002
+88	W_Event3003
+89	W_Event3004
+90	W_Event3005
+91	W_Event3006
+92	W_Event3008
+93	W_Event3009
+94	W_Event3010
+95	W_Event3011
+96	W_Event3012
+97	W_Event3013
+98	W_Event3014
+99	W_Event3015
+100	W_Event3016
+101	W_Event3017
+102	W_Event3019
+103	W_Attack
+104	W_Damage
+105	W_Master
+106	W_Event
+107	W_Fall
+108	W_Throw
+109	W_LadderUpRight
+110	W_LadderDownRight
+111	W_LadderStartTop
+112	W_LadderStartBottom
+113	W_LadderEndTopLeft
+114	W_LadderEndBottomRight
+115	W_LadderDamageSmallRight
+116	W_LadderDamageLargeRight
+117	W_LadderDamageSmallLeft
+118	W_LadderDamageLargeLeft
+119	W_LadderAttackDownLeft
+120	W_LadderAttackDownRight
+121	W_LadderAttackUpLeft
+122	W_LadderAttackUpRight
+123	W_LadderFallStart
+124	LadderFallStart_to_LadderFall
+125	W_LadderEndTopRight
+126	W_LadderEndBottomLeft
+127	W_LadderDeath
+128	W_LadderCoastStart
+129	W_LadderCoastLeft
+130	LadderCoastStart_to_LadderCoastLeft
+131	W_LadderCoastRight
+132	W_LadderCoastStopLeft
+133	W_LadderCoastStopRight
+134	W_LadderCoastEnd
+135	W_Attack3020
+136	W_Event3020
+137	W_Attack3021
+138	W_Event3021
+139	W_Attack3022
+140	W_Event3022
+141	W_Attack3023
+142	W_Event3023
+143	W_Attack3024
+144	W_Event3024
+145	W_Attack3025
+146	W_Event3025
+147	W_Attack3026
+148	W_Event3026
+149	W_Attack3027
+150	W_Event3027
+151	W_Attack3028
+152	W_Event3028
+153	W_Attack3029
+154	W_Event3029
+155	W_Attack3030
+156	W_Event3030
+157	W_Attack3031
+158	W_Event3031
+159	W_Attack3032
+160	W_Event3032
+161	W_Attack3033
+162	W_Event3033
+163	W_Attack3034
+164	W_Event3034
+165	W_Attack3035
+166	W_Event3035
+167	W_Attack3036
+168	W_Event3036
+169	W_Attack3037
+170	W_Event3037
+171	W_Attack3038
+172	W_Event3038
+173	W_Attack3039
+174	W_Event3039
+175	W_TransAi
+176	W_Ladder
+177	W_LadderFall
+178	W_LadderIdleLeft
+179	W_LadderIdleRight
+180	W_Event21002
+181	W_Event21003
+182	W_Event21004
+183	W_Event21006
+184	W_Event21005
+185	W_Event21007
+186	W_Event21008
+187	W_Event21009
+188	SABlend_Add_Front_to_SABlend_NoAdd
+189	W_LadderFallLand
+190	LadderDeath_to_LadderDeathFall
+191	W_LadderDeathFall
+192	W_DeathStartLadder
+193	LadderStartTop_to_LadderIdleLeft
+194	LadderStartBottom_to_LadderIdleLeft
+195	W_Generate
+196	W_DeathIdleDefault
+197	W_DeathIdleWeak
+198	W_DeathIdleBlast
+199	W_DeathIdleFling
+200	W_DeathIdleUpper
+201	W_DeathIdleLandDefault
+202	W_DeathStartDefault
+203	W_DeathStartWeak
+204	W_DeathStartBlast
+205	W_DeathStartFling
+206	W_DeathStartUpper
+207	W_DeathStartLandDefault
+208	W_DeathStart
+209	W_DeathIdle
+210	W_Event3007
+211	W_Event3018
+212	W_DamageBlend_NoAdd
+213	SABlend_Add_Back_to_SABlend_NoAdd
+214	SABlend_Add_Left_to_SABlend_NoAdd
+215	SABlend_Add_Right_to_SABlend_NoAdd
+216	W_SABlend_NoAdd
+217	W_DirDamageLargeRight_Add
+218	W_DirDamageLargeFront_Add
+219	DirDamageLargeRight_Add_to_DamageBlend_NoAdd
+220	W_DirDamageSmallLeft_Add
+221	W_DirDamageSmallRight_Add
+222	W_DirDamageSmallFront_Add
+223	W_DirDamageSmallBack_Add
+224	W_DirDamageLargeBack_Add
+225	DirDamageLargeBack_Add_to_DamageBlend_NoAdd
+226	DirDamageSmallLeft_Add_to_DamageBlend_NoAdd
+227	DirDamageSmallRight_Add_to_DamageBlend_NoAdd
+228	DirDamageSmallFront_Add_to_DamageBlend_NoAdd
+229	DirDamageSmallBack_Add_to_DamageBlend_NoAdd
+230	W_DirDamageLargeLeft_Add
+231	W_DirDamageMiddleBack_Add
+232	W_DirDamageMiddleFront_Add
+233	W_DirDamageMiddleRight_Add
+234	W_DirDamageMiddleLeft_Add
+235	DirDamageMiddleLeft_Add_to_DamageBlend_NoAdd
+236	DirDamageMiddleRight_Add_to_DamageBlend_NoAdd
+237	DirDamageMiddleFront_Add_to_DamageBlend_NoAdd
+238	DirDamageMiddleBack_Add_to_DamageBlend_NoAdd
+239	DirDamageLargeFront_Add_to_DamageBlend_NoAdd
+240	DirDamageLargeLeft_Add_to_DamageBlend_NoAdd
+241	W_TurnDefault_Left90
+242	W_TurnDefault_Right90
+243	W_TurnDefault_Left180
+244	W_TurnDefault_Right180
+245	W_TurnDefault_Left45
+246	W_TurnDefault_Right45
+247	W_TurnCautionBattle_Left90
+248	W_TurnCautionBattle_Right90
+249	W_TurnCautionBattle_Left180
+250	W_TurnCautionBattle_Right180
+251	W_TurnCautionBattle_Left45
+252	W_TurnCautionBattle_Right45
+253	W_LadderRemoveWeaponTop
+254	W_LadderRemoveWeaponBottom
+255	W_LadderEquipWeapon
+256	LadderEndTopRight_to_LadderEquipWeapon
+257	LadderEndTopLeft_to_LadderEquipWeapon
+258	LadderEndBottomLeft_to_LadderEquipWeapon
+259	LadderEndBottomRight_to_LadderEquipWeapon
+260	W_DeathIdleLadder
+261	W_DamageSmall
+262	W_DamageMiddle
+263	W_DamageLarge
+264	W_DirDamageSmallFrontDown_Add
+265	W_DirDamageSmallFrontUp_Add
+266	DirDamageSmallFrontDown_Add_to_DamageBlend_NoAdd
+267	DirDamageSmallFrontUp_Add_to_DamageBlend_NoAdd
+268	DirDamageMiddleFrontUp_Add_to_DamageBlend_NoAdd
+269	DirDamageMiddleFrontDown_Add_to_DamageBlend_NoAdd
+270	W_DirDamageMiddleFrontUp_Add
+271	W_DirDamageMiddleFrontDown_Add
+272	DirDamageLargeFrontUp_Add_to_DamageBlend_NoAdd
+273	DirDamageLargeFrontDown_Add_to_DamageBlend_NoAdd
+274	W_DirDamageLargeFrontUp_Add
+275	W_DirDamageLargeFrontDown_Add
+276	LadderCoastEnd_to_LadderEquipWeapon
+277	W_FallStartDefault
+278	W_FallStartUpward
+279	W_FallStartDownward
+280	W_FallingUpward
+281	W_FallingDownward
+282	FallStartDefault_to_FallingDefault
+283	FallStartUpward_to_FallingUpward
+284	FallStartDownward_to_FallingDownward
+285	W_LandDefault
+286	W_LandUpward
+287	W_LandDownward
+288	W_DeathStartLandUpward
+289	W_DeathStartLandDownward
+290	W_DeathIdleLandUpward
+291	W_DeathIdleLandDownward
+292	W_RunFrontCautionBattle
+293	W_WalkFrontCautionBattle
+294	W_WalkLeftCautionBattle
+295	W_WalkRightCautionBattle
+296	W_WalkBackCautionBattle
+297	W_RunFrontBattle
+298	W_WalkFrontBattle
+299	W_WalkLeftBattle
+300	W_WalkBackBattle
+301	W_WalkRightBattle
+302	W_IdleUniqueDefault401
+303	W_IdleUniqueDefault411
+304	W_IdleUniqueDefault421
+305	W_IdleUniqueDefault431
+306	W_IdleUniqueDefault441
+307	W_IdleUniqueDefault402
+308	W_IdleUniqueDefault412
+309	W_Event0412
+310	W_IdleUniqueDefault422
+311	W_IdleUniqueDefault432
+312	W_Event0432
+313	W_IdleUniqueDefault442
+314	W_Event0402
+315	W_Event0422
+316	W_Event0442
+317	LadderRemoveWeaponBottom_to_LadderStartBottom00
+318	LadderRemoveWeaponTop_to_LadderStartTop00
+319	W_Event0401
+320	W_Event0411
+321	W_Event0421
+322	W_Event0431
+323	W_Event0441
+324	PartBlend_Add16_to_PartBlend_NoAdd16
+325	PartBlend_Add09_to_PartBlend_NoAdd09
+326	PartBlend_Add10_to_PartBlend_NoAdd10
+327	PartBlend_Add11_to_PartBlend_NoAdd11
+328	PartBlend_Add12_to_PartBlend_NoAdd12
+329	PartBlend_Add13_to_PartBlend_NoAdd13
+330	PartBlend_Add14_to_PartBlend_NoAdd14
+331	PartBlend_Add15_to_PartBlend_NoAdd15
+332	W_PartBlend_NoAdd09
+333	W_PartBlend_Add09
+334	W_PartBlend_NoAdd10
+335	W_PartBlend_Add10
+336	W_PartBlend_NoAdd11
+337	W_PartBlend_Add11
+338	W_PartBlend_NoAdd12
+339	W_PartBlend_Add12
+340	W_PartBlend_NoAdd13
+341	W_PartBlend_Add13
+342	W_PartBlend_NoAdd14
+343	W_PartBlend_Add14
+344	W_PartBlend_NoAdd15
+345	W_PartBlend_Add15
+346	W_PartBlend_NoAdd16
+347	W_PartBlend_Add16
+348	W_TransToBattleFromCautionBattle
+349	W_TransToDefaultFromCautionBattle
+350	W_RunFrontDefault
+351	W_WalkFrontDefault
+352	W_WalkLeftDefault
+353	W_WalkRightDefault
+354	W_WalkBackDefault
+355	W_TurnBattle_Left90
+356	W_TurnBattle_Right90
+357	W_TurnBattle_Left180
+358	W_TurnBattle_Right180
+359	W_TurnBattle_Left45
+360	W_TurnBattle_Right45
+361	HangStart_to_Climb
+362	W_HangStart
+363	DockingInterval_End_HangStart
+364	DockingInterval_Start_HangStart
+365	W_StandtoFlight
+366	W_WalkUpward
+367	W_WalkDownward
+368	W_FlighttoStand
+369	W_StandtoCrouch
+370	W_CrouchtoStand
+371	W_Attack3040
+372	W_Event3040
+373	W_Attack3041
+374	W_Event3041
+375	W_Attack3042
+376	W_Event3042
+377	W_Attack3043
+378	W_Event3043
+379	W_Attack3044
+380	W_Event3044
+381	W_Attack3045
+382	W_Event3045
+383	W_Attack3046
+384	W_Event3046
+385	W_Attack3047
+386	W_Event3047
+387	W_Attack3048
+388	W_Event3048
+389	W_Attack3049
+390	W_Event3049
+391	W_Attack3050
+392	W_Event3050
+393	W_Attack3051
+394	W_Event3051
+395	W_Attack3052
+396	W_Event3052
+397	W_Attack3053
+398	W_Event3053
+399	W_Attack3054
+400	W_Event3054
+401	W_Attack3055
+402	W_Event3055
+403	W_Attack3056
+404	W_Event3056
+405	W_Attack3057
+406	W_Event3057
+407	W_Attack3058
+408	W_Event3058
+409	W_Attack3059
+410	W_Event3059
+411	W_Attack3060
+412	W_Event3060
+413	W_Attack3061
+414	W_Event3061
+415	W_Attack3062
+416	W_Event3062
+417	W_Attack3063
+418	W_Event3063
+419	W_Attack3064
+420	W_Event3064
+421	W_Attack3065
+422	W_Event3065
+423	W_Attack3066
+424	W_Event3066
+425	W_Attack3067
+426	W_Event3067
+427	W_Attack3068
+428	W_Event3068
+429	W_Attack3069
+430	W_Event3069
+431	W_Attack3070
+432	W_Event3070
+433	W_Attack3071
+434	W_Event3071
+435	W_Attack3072
+436	W_Event3072
+437	W_Attack3073
+438	W_Event3073
+439	W_Attack3074
+440	W_Event3074
+441	W_Attack3075
+442	W_Event3075
+443	W_Attack3076
+444	W_Event3076
+445	W_Attack3077
+446	W_Event3077
+447	W_Attack3078
+448	W_Event3078
+449	W_Attack3079
+450	W_Event3079
+451	W_Attack3080
+452	W_Event3080
+453	W_Attack3081
+454	W_Event3081
+455	W_Attack3082
+456	W_Event3082
+457	W_Attack3083
+458	W_Event3083
+459	W_Attack3084
+460	W_Event3084
+461	W_Attack3085
+462	W_Event3085
+463	W_Attack3086
+464	W_Event3086
+465	W_Attack3087
+466	W_Event3087
+467	W_Attack3088
+468	W_Event3088
+469	W_Attack3089
+470	W_Event3089
+471	W_Attack3090
+472	W_Event3090
+473	W_Attack3091
+474	W_Event3091
+475	W_Attack3092
+476	W_Event3092
+477	W_Attack3093
+478	W_Event3093
+479	W_Attack3094
+480	W_Event3094
+481	W_Attack3095
+482	W_Event3095
+483	W_Attack3096
+484	W_Event3096
+485	W_Attack3097
+486	W_Event3097
+487	W_Attack3098
+488	W_Event3098
+489	W_Attack3099
+490	W_Event3099
+491	W_Attack3100
+492	W_Event3100
+493	W_Attack3101
+494	W_Event3101
+495	W_Attack3102
+496	W_Event3102
+497	W_Attack3103
+498	W_Event3103
+499	W_Attack3104
+500	W_Event3104
+501	W_Attack3105
+502	W_Event3105
+503	W_Attack3106
+504	W_Event3106
+505	W_Attack3107
+506	W_Event3107
+507	W_Attack3108
+508	W_Event3108
+509	W_Attack3109
+510	W_Event3109
+511	W_GuardBreakLeft
+512	W_AttackNoBoundEnemy1_Right
+513	W_AttackNoBoundEnemy1_Left
+514	W_AttackBoundEnemy1_Left
+515	W_AttackBoundEnemy1_Right
+516	W_FallingThrowDefBack
+517	W_FallingThrowDefBackDeath
+518	W_LandThrowDefBack
+519	W_DeathStartLandThrowDefBack
+520	W_Event20010
+521	W_Event20011
+522	W_Event20012
+523	W_Event20013
+524	W_Event20014
+525	W_Event20015
+526	W_Event20016
+527	W_Event20017
+528	W_Event20018
+529	W_Event20019
+530	W_LandHeavy
+531	W_Step5210
+532	W_Step5211
+533	W_Step5212
+534	W_Step5213
+535	W_AnimeTest
+536	W_AttackJustGuardBound_NoAdd
+537	W_AttackJustGuardBound_Add01
+538	AttackJustGuardBound_Add01_to_AttackJustGuardBound_NoAdd
+539	W_AttackGuardBound_NoAdd
+540	W_AttackGuardBound_Add01
+541	AttackGuardBound_Add01_to_AttackGuardBound_NoAdd
+542	W_IdleUniqueDefault200
+543	W_IdleUniqueDefault210
+544	W_IdleUniqueDefault220
+545	W_IdleUniqueDefault230
+546	W_IdleUniqueDefault240
+547	W_Event0200
+548	W_Event0210
+549	W_Event0220
+550	W_Event0230
+551	W_Event0240
+552	W_IdleUniqueDefault400
+553	W_IdleUniqueDefault410
+554	W_IdleUniqueDefault420
+555	W_IdleUniqueDefault430
+556	W_IdleUniqueDefault440
+557	W_Event0400
+558	W_Event0410
+559	W_Event0420
+560	W_Event0430
+561	W_Event0440
+562	W_Event20020
+563	W_Event20021
+564	W_Event20022
+565	W_Event20023
+566	W_Event20024
+567	W_Event20025
+568	W_Event20026
+569	W_Event20027
+570	W_Event20028
+571	W_Event20029
+572	W_Event20030
+573	W_Event20031
+574	W_Event20032
+575	W_Event20033
+576	W_Event20034
+577	W_Event20035
+578	W_Event20036
+579	W_Event20037
+580	W_Event20038
+581	W_Event20039
+582	W_Event21010
+583	W_Event21011
+584	W_Event21012
+585	W_Event21013
+586	W_Event21014
+587	W_Event21015
+588	W_Event21016
+589	W_Event21017
+590	W_Event21018
+591	W_Event21019
+592	W_AssassinationBloodReaction
+593	W_Reaction20111
+594	W_Reaction20112
+595	W_Reaction20113
+596	W_Reaction20114
+597	W_IdleUniqueCaution200200
+598	W_IdleUniqueCaution200210
+599	W_IdleUniqueCaution200220
+600	W_IdleUniqueCaution200230
+601	W_IdleUniqueCaution200240
+602	W_Event200200
+603	W_Event200210
+604	W_Event200220
+605	W_Event200230
+606	W_Event200240
+607	W_IdleUniqueBattle400200
+608	W_IdleUniqueBattle400210
+609	W_IdleUniqueBattle400220
+610	W_IdleUniqueBattle400230
+611	W_IdleUniqueBattle400240
+612	W_Event400200
+613	W_Event400210
+614	W_Event400220
+615	W_Event400230
+616	W_Event400240
+617	W_TransToBattleFromBattle
+618	W_IdleDefault
+619	W_IdleCautionBattle
+620	W_IdleBattle
+621	W_TransToDefaultFromDefault
+622	W_TransToDefaultFromBattle
+623	W_TransToBattleFromDefault
+624	W_AttackGuardBound_Add02
+625	W_AttackGuardBound_Add03
+626	W_AttackGuardBound_Add04
+627	AttackGuardBound_Add02_to_AttackGuardBound_NoAdd
+628	AttackGuardBound_Add03_to_AttackGuardBound_NoAdd
+629	AttackGuardBound_Add04_to_AttackGuardBound_NoAdd
+630	W_AttackJustGuardBound_Add02
+631	W_AttackJustGuardBound_Add03
+632	W_AttackJustGuardBound_Add04
+633	AttackJustGuardBound_Add02_to_AttackJustGuardBound_NoAdd
+634	AttackJustGuardBound_Add03_to_AttackJustGuardBound_NoAdd
+635	AttackJustGuardBound_Add04_to_AttackJustGuardBound_NoAdd
+636	W_SearchDefault600
+637	W_SearchDefault610
+638	W_SearchDefault620
+639	W_SearchBattle400600
+640	W_SearchBattle400610
+641	W_SearchBattle400620
+642	W_DamageBlowBack
+643	W_GuardIdle
+644	W_Idle
+645	W_FallingThrowDefFront
+646	W_FallingThrowDefFrontDeath
+647	W_LandThrowDefFront
+648	W_DeathStartLandThrowDefFront
+649	W_FallingThrowDefAntiAir
+650	W_FallingThrowDefAntiAirDeath
+651	W_LandThrowDefAntiAir
+652	W_DeathStartLandThrowDefAntiAir
+653	W_ListenSound700
+654	W_ListenSound710
+655	W_ListenSound720
+656	W_RunLeftBattle
+657	W_RunRightBattle
+658	W_Event20200
+659	W_GeneralStanceIdle
+660	W_GeneralStanceStart401060
+661	W_GeneralStanceStart401061
+662	W_GeneralStanceStart401062
+663	W_GeneralStanceStart401063
+664	W_GeneralStanceStart401064
+665	W_GeneralStanceEnd601040
+666	W_GeneralStanceEnd601041
+667	W_GeneralStanceEnd601042
+668	W_GeneralStanceEnd601043
+669	W_GeneralStanceEnd601044
+670	W_GeneralStanceAttack603000
+671	W_GeneralStanceAttack603001
+672	W_GeneralStanceAttack603002
+673	W_GeneralStanceAttack603003
+674	W_GeneralStanceAttack603004
+675	W_GeneralStanceAttack603005
+676	W_GeneralStanceAttack603006
+677	W_GeneralStanceAttack603007
+678	W_GeneralStanceAttack603008
+679	W_GeneralStanceAttack603009
+680	W_GeneralStanceRunFront
+681	W_GeneralStanceWalkFront
+682	W_GeneralStanceWalkBack
+683	W_GeneralStanceWalkLeft
+684	W_GeneralStanceWalkRight
+685	W_GeneralStanceTrun_Left90
+686	W_GeneralStanceTrun_Right90
+687	W_GeneralStanceTrun_Left180
+688	W_GeneralStanceTrun_Right180
+689	W_GuardAttack503000
+690	W_GuardAttack503001
+691	W_GuardAttack503002
+692	W_GuardAttack503003
+693	W_GuardAttack503004
+694	W_GuardAttack503005
+695	W_GuardAttack503006
+696	W_GuardAttack503007
+697	W_GuardAttack503008
+698	W_GuardAttack503009
+699	W_GuardRun
+700	W_GuardWalkFront
+701	W_GuardWalkBack
+702	W_GuardWalkLeft
+703	W_GuardWalkRight
+704	W_TurnGuard_Left90
+705	W_TurnGuard_Right90
+706	W_TurnGuard_Left180
+707	W_TurnGuard_Right180
+708	W_TurnGuard_Left45
+709	W_TurnGuard_Right45
+710	W_GuardDamageSmall_RighttoLeft
+711	W_GuardDamageSmall_LefttoRight
+712	W_GuardDamageSpecial_RighttoLeft
+713	W_JustGuardDamage_RighttoLeft
+714	W_JustGuardDamage_LefttoRight
+715	W_GuardDamageSpecial_LefttoRight
+716	W_GuardDamageLarge_RighttoLeft
+717	W_GuardDamageLarge_LefttoRight
+718	DamageFireBlend_Add_to_DamageFireBlend_NoAdd
+719	W_DamageFireBlend_Add
+720	W_DamageFireBlend_NoAdd
+721	W_FireReaction
+722	W_DeathStartFire
+723	W_DamageFire
+724	W_AttackBoundEnemy2_Right
+725	W_AttackBoundEnemy2_Left
+726	W_AttackNoBoundEnemy2_Right
+727	W_AttackNoBoundEnemy2_Left
+728	W_DeathIdleSpecial
+729	W_JumpMoveStart
+730	W_JumpMoveJumping
+731	W_JumpMoveEnd
+732	W_AttackNoBoundEnemy3_Right
+733	W_AttackNoBoundEnemy3_Left
+734	W_AttackBoundEnemy3_Right
+735	W_AttackBoundEnemy3_Left
+736	W_AttackBoundEmptyStaminaEnemy_Left
+737	W_AttackBoundEmptyStaminaEnemy_Right
+738	W_JumpAttack3200
+739	W_JumpAttack3201
+740	W_JumpAttack3202
+741	W_JumpAttack3210
+742	W_JumpAttack3211
+743	W_JumpAttack3212
+744	W_JumpAttack3220
+745	W_JumpAttack3221
+746	W_JumpAttack3222
+747	W_JumpAttack3230
+748	W_JumpAttack3231
+749	W_JumpAttack3232
+750	W_JumpAttack3240
+751	W_JumpAttack3241
+752	W_JumpAttack3242
+753	W_JumpAttack3250
+754	W_JumpAttack3251
+755	W_JumpAttack3252
+756	W_JumpAttack3260
+757	W_JumpAttack3261
+758	W_JumpAttack3262
+759	W_JumpAttack3270
+760	W_JumpAttack3271
+761	W_JumpAttack3272
+762	W_JumpAttack3280
+763	W_JumpAttack3281
+764	W_JumpAttack3282
+765	W_JumpAttack3290
+766	W_JumpAttack3291
+767	W_JumpAttack3292
+768	W_DamageLightningStart
+769	W_DeathStartLightning
+770	W_GuardKick_RighttoLeft
+771	W_GuardKick_LefttoRight
+772	W_IdleCautionNoBattle
+773	W_TransToCautionNoBattleSmallFromDefault
+774	W_TransToCautionNoBattleBigFromDefault
+775	W_TransToDefaultFromCautionNoBattle
+776	W_RunFrontCautionNoBattle
+777	W_WalkFrontCautionNoBattle
+778	W_TurnCautionNoBattle_Left90
+779	W_TurnCautionNoBattle_Left180
+780	W_TurnCautionNoBattle_Right90
+781	W_TurnCautionNoBattle_Right180
+782	W_DamageLightningEnd
+783	W_GuardDamageSpecial2_LefttoRight
+784	W_GuardDamageSpecial2_RighttoLeft
+785	W_FallStartTrunk
+786	W_FallLoopTrunk
+787	W_LandTrunk
+788	W_DamageAerialBlow
+789	W_DamageAerialFront
+790	W_DamageAerialBack
+791	W_DeathAerialBlow
+792	W_DeathAerialFront
+793	W_DeathAerialBack
+794	W_FallStartDeathUpward
+795	W_FallingDeathUpward
+796	W_FallStartDeathDownward
+797	W_FallingDeathDownward
+798	W_DamageLightningLoop
+799	Event
+800	JumpMoveStart_to_JumpMoveJumping
+801	JumpAttack3200_to_JumpAttack3201
+802	JumpAttack3210_to_JumpAttack3211
+803	JumpAttack3220_to_JumpAttack3221
+804	JumpAttack3230_to_JumpAttack3231
+805	JumpAttack3240_to_JumpAttack3241
+806	JumpAttack3250_to_JumpAttack3251
+807	JumpAttack3260_to_JumpAttack3261
+808	JumpAttack3270_to_JumpAttack3271
+809	JumpAttack3280_to_JumpAttack3281
+810	JumpAttack3290_to_JumpAttack3291
+811	FallStartTrunk_to_FallLoopTrunk
+812	FallStartDeathUpward_to_FallingDeathUpward
+813	FallStartDeathDownward_to_FallingDeathDownward
+814	W_DamagePushFront
+815	W_DamagePushBack
+816	W_JustGuardDamageSpecial_RighttoLeft
+817	W_JustGuardDamageSpecial_LefttoRight
+818	W_JustGuardDamageSpecial2_RighttoLeft
+819	W_JustGuardDamageSpecial2_LefttoRight
+820	a000_009999_End
+821	W_AttackBoundEmptyStaminaEnemyAerial_Right
+822	W_AttackBoundEmptyStaminaEnemyAerial_Left
+823	W_ThrowAtk4000
+824	W_ThrowAtk4100
+825	W_ThrowAtk4110
+826	W_ThrowAtk4120
+827	W_ThrowDef12000
+828	W_ThrowDef12090
+829	W_ThrowDef12100
+830	W_ThrowDef12110
+831	W_ThrowDef12120
+832	W_ThrowDef12190
+833	W_ThrowDef12200
+834	W_ThrowDef12210
+835	W_ThrowDef12220
+836	W_ThrowDef12230
+837	W_ThrowDef12300
+838	W_ThrowDef12310
+839	W_ThrowDef12320
+840	W_ThrowDef12400
+841	W_ThrowDef12410
+842	W_ThrowDef12500
+843	W_ThrowDef12600
+844	W_ThrowDef12700
+845	W_ThrowDef12800
+846	W_ThrowDef12900
+847	W_ThrowDef12950
+848	W_ThrowDef13000
+849	W_ThrowDef13100
+850	W_ThrowDef13110
+851	W_ThrowDef13120
+852	W_ThrowDef13200
+853	W_ThrowDef13210
+854	W_ThrowDef13220
+855	W_ThrowDef13230
+856	W_ThrowDef13290
+857	W_ThrowDef13300
+858	W_ThrowDef13310
+859	W_ThrowDef13400
+860	W_ThrowDef13410
+861	W_ThrowDef13500
+862	W_ThrowDef13510
+863	W_ThrowDef13600
+864	W_ThrowDef13610
+865	W_ThrowDef13690
+866	W_ThrowDef13700
+867	W_ThrowDef13800
+868	W_ThrowDef13900
+869	W_ThrowDef14300
+870	W_ThrowDef14400
+871	W_ThrowDef14500
+872	W_ThrowDefDeath12001
+873	W_ThrowDefDeath12111
+874	W_ThrowDefDeath12201
+875	W_ThrowDefDeath12211
+876	W_ThrowDefDeath12231
+877	W_ThrowDefDeath12411
+878	W_ThrowDefDeath12501
+879	W_ThrowDefDeath12601
+880	W_ThrowDefDeath12701
+881	W_ThrowDefDeath12901
+882	W_ThrowDefDeath12951
+883	W_ThrowDefDeath13111
+884	W_ThrowDefDeath13201
+885	W_ThrowDefDeath13411
+886	W_ThrowDefDeath13511
+887	W_ThrowDefDeath13611
+888	W_ThrowDefDeath14401
+889	W_ThrowDefDeath14501
+890	W_ThrowDefDeath12311
+891	W_ThrowKill4001
+892	W_ThrowKill4101
+893	W_ThrowKill4111
+894	W_ThrowKill4121
+895	Event00
+896	W_ThrowDef17000
+897	W_ThrowDef17200
+898	W_ThrowDef17210
+899	W_ThrowDef17220
+900	W_ThrowDef17230
+901	W_ThrowDef17300
+902	W_ThrowDef17310
+903	W_ThrowDef18200
+904	W_ThrowDef18210
+905	W_ThrowDef18220
+906	W_ThrowDef18230
+907	W_ThrowDef18400
+908	W_ThrowDef18410
+909	W_ThrowDef18500
+910	W_ThrowDef18510
+911	W_ThrowDefDeath18511
+912	W_ThrowDefDeath17001
+913	W_ThrowDefDeath17201
+914	W_ThrowDefDeath17311
+915	W_ThrowDefDeath18201
+916	W_ThrowDefDeath18411
+917	W_TransToBattleFromCautionNoBattle
+918	W_ResurrectionIdleUpward
+919	W_ResurrectionIdleDownward
+920	W_ResurrectionStartUpward
+921	W_ResurrectionStartDownward
+922	W_DeathStartLightShot
+923	W_WalkBackCautionNoBattle
+924	W_DeathStartGhost
+925	W_DeathStartSlash
+926	W_DeathStartLightKnock
+927	W_DeathStartSting
+928	W_DeathStartHeavyKnock
+929	W_DeathStartAntiGround
+930	W_DeathStartAntiAir
+931	a000_000441_End
+932	W_ThrowRelease4112
+933	W_ThrowRelease4122
+934	W_ThrowRelease4102
+935	W_ThrowRelease4132
+936	a000_000442_End
+937	W_ExpressionlessFace
+938	W_IdleUniqueDefault450
+939	W_IdleUniqueDefault460
+940	W_IdleUniqueDefault470
+941	W_IdleUniqueDefault480
+942	W_IdleUniqueDefault490
+943	W_Event0450
+944	W_Event0460
+945	W_Event0470
+946	W_Event0480
+947	W_Event0490
+948	W_IdleUniqueDefault451
+949	W_IdleUniqueDefault461
+950	W_IdleUniqueDefault471
+951	W_IdleUniqueDefault481
+952	W_IdleUniqueDefault491
+953	W_Event0451
+954	W_Event0461
+955	W_Event0471
+956	W_Event0481
+957	W_Event0491
+958	W_IdleUniqueDefault452
+959	W_IdleUniqueDefault462
+960	W_IdleUniqueDefault472
+961	W_IdleUniqueDefault482
+962	W_IdleUniqueDefault492
+963	W_Event0452
+964	W_Event0462
+965	W_Event0472
+966	W_Event0482
+967	W_Event0492
+968	Init_wild
+969	W_DeathStartUniqueCase
+970	W_DeathIdleUniqueCase
+971	W_LipSync
+972	W_TrunkCollapseBurst
+973	W_TrunkCollapseFront
+974	W_TrunkCollapseBack
+975	W_TrunkCollapseAerial
+976	W_TrunkCollapseLarge
+977	W_FireFearReaction
+978	W_HideReaction
+979	W_BackRealityReaction
+980	W_SpecialPoisonReaction
+981	Event01
+982	W_DeathStartHide
+983	W_DeathStartSpecialPoison
+984	W_DeathStartBackReality
+985	W_ThrowNearReaction
+986	W_ThrowFarReaction
+987	W_ThrowDef14000
+988	W_ThrowDef14100
+989	W_ThrowDef14200
+990	W_DamageWire0
+991	W_DamageWire1
+992	W_DamageWire2
+993	W_DamageWire3
+994	W_DamageWire4
+995	W_Event0000
+996	W_DeathIdleReturn
+997	W_TrunkCollapseLightningStart
+998	W_TrunkCollapseLightningLoop
+999	W_TrunkCollapseLightningEnd
+1000	W_FingerWhistle
+1001	W_FingerWhistleReaction
+== STATE MACHINES ==
+SM offset=0x218 start=2 states=1
+  state 2 Master gen=hkbScriptGenerator(Modifier_Script)
+  WILD to=2 event=105(W_Master) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0xf368 start=0 states=1
+  state 0 LipSync gen=hkbManualSelectorGenerator(LipSync_Selector)
+  WILD to=0 event=937(W_ExpressionlessFace) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=971(W_LipSync) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x13050 start=0 states=1
+  state 0 PartBlend_NoAdd01 gen=CustomManualSelectorGenerator(PartBlend_NoAdd01_CMSG)
+  WILD to=0 event=40(PartBlend_Add01_to_PartBlend_NoAdd01) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=48(W_PartBlend_NoAdd01) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x13230 start=0 states=1
+  state 0 PartBlend_NoAdd02 gen=CustomManualSelectorGenerator(PartBlend_NoAdd02_CMSG)
+  WILD to=0 event=41(PartBlend_Add02_to_PartBlend_NoAdd02) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=49(W_PartBlend_NoAdd02) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x13410 start=1 states=1
+  state 1 PartBlend_NoAdd03 gen=CustomManualSelectorGenerator(PartBlend_NoAdd03_CMSG)
+  WILD to=1 event=42(PartBlend_Add03_to_PartBlend_NoAdd03) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=50(W_PartBlend_NoAdd03) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x135f0 start=0 states=1
+  state 0 PartBlend_NoAdd04 gen=CustomManualSelectorGenerator(PartBlend_NoAdd04_CMSG)
+  WILD to=0 event=43(PartBlend_Add04_to_PartBlend_NoAdd04) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=51(W_PartBlend_NoAdd04) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x137d0 start=1 states=1
+  state 1 PartBlend_NoAdd05 gen=CustomManualSelectorGenerator(PartBlend_NoAdd05_CMSG)
+  WILD to=1 event=44(PartBlend_Add05_to_PartBlend_NoAdd05) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=52(W_PartBlend_NoAdd05) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x139b0 start=0 states=1
+  state 0 PartBlend_NoAdd06 gen=CustomManualSelectorGenerator(PartBlend_NoAdd06_CMSG)
+  WILD to=0 event=45(PartBlend_Add06_to_PartBlend_NoAdd06) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=53(W_PartBlend_NoAdd06) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x13b90 start=0 states=1
+  state 0 PartBlend_NoAdd07 gen=CustomManualSelectorGenerator(PartBlend_NoAdd07_CMSG)
+  WILD to=0 event=46(PartBlend_Add07_to_PartBlend_NoAdd07) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=54(W_PartBlend_NoAdd07) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x13d70 start=0 states=1
+  state 0 PartBlend_NoAdd08 gen=CustomManualSelectorGenerator(PartBlend_NoAdd08_CMSG)
+  WILD to=0 event=47(PartBlend_Add08_to_PartBlend_NoAdd08) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=55(W_PartBlend_NoAdd08) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x13f50 start=0 states=1
+  state 0 PartBlend_NoAdd09 gen=CustomManualSelectorGenerator(PartBlend_NoAdd09_CMSG)
+  WILD to=0 event=325(PartBlend_Add09_to_PartBlend_NoAdd09) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=332(W_PartBlend_NoAdd09) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x14130 start=0 states=1
+  state 0 PartBlend_NoAdd10 gen=CustomManualSelectorGenerator(PartBlend_NoAdd10_CMSG)
+  WILD to=0 event=326(PartBlend_Add10_to_PartBlend_NoAdd10) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=334(W_PartBlend_NoAdd10) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x14310 start=0 states=1
+  state 0 PartBlend_NoAdd11 gen=CustomManualSelectorGenerator(PartBlend_NoAdd11_CMSG)
+  WILD to=0 event=327(PartBlend_Add11_to_PartBlend_NoAdd11) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=336(W_PartBlend_NoAdd11) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x144f0 start=0 states=1
+  state 0 PartBlend_NoAdd12 gen=CustomManualSelectorGenerator(PartBlend_NoAdd12_CMSG)
+  WILD to=0 event=328(PartBlend_Add12_to_PartBlend_NoAdd12) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=338(W_PartBlend_NoAdd12) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x146d0 start=0 states=1
+  state 0 PartBlend_NoAdd13 gen=CustomManualSelectorGenerator(PartBlend_NoAdd13_CMSG)
+  WILD to=0 event=329(PartBlend_Add13_to_PartBlend_NoAdd13) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=340(W_PartBlend_NoAdd13) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x148b0 start=0 states=1
+  state 0 PartBlend_NoAdd14 gen=CustomManualSelectorGenerator(PartBlend_NoAdd14_CMSG)
+  WILD to=0 event=330(PartBlend_Add14_to_PartBlend_NoAdd14) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=342(W_PartBlend_NoAdd14) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x14a90 start=0 states=1
+  state 0 PartBlend_NoAdd15 gen=CustomManualSelectorGenerator(PartBlend_NoAdd15_CMSG)
+  WILD to=0 event=331(PartBlend_Add15_to_PartBlend_NoAdd15) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=344(W_PartBlend_NoAdd15) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x14c70 start=0 states=1
+  state 0 PartBlend_NoAdd16 gen=CustomManualSelectorGenerator(PartBlend_NoAdd16_CMSG)
+  WILD to=0 event=324(PartBlend_Add16_to_PartBlend_NoAdd16) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=346(W_PartBlend_NoAdd16) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x14e50 start=0 states=5
+  state 0 SABlend_NoAdd gen=CustomManualSelectorGenerator(SABlend_NoAdd_CMSG)
+  state 1 SABlend_Add_Front gen=CustomManualSelectorGenerator(SABlend_Add_Front_CMSG)
+    to=0 event=188(SABlend_Add_Front_to_SABlend_NoAdd) flags=0x0 cond=[] eff=CustomTransitionEffect
+  state 2 SABlend_Add_Back gen=CustomManualSelectorGenerator(SABlend_Add_Back_CMSG)
+    to=0 event=213(SABlend_Add_Back_to_SABlend_NoAdd) flags=0x0 cond=[] eff=CustomTransitionEffect
+  state 3 SABlend_Add_Left gen=CustomManualSelectorGenerator(SABlend_Add_Left_CMSG)
+    to=0 event=214(SABlend_Add_Left_to_SABlend_NoAdd) flags=0x0 cond=[] eff=CustomTransitionEffect
+  state 4 SABlend_Add_Right gen=CustomManualSelectorGenerator(SABlend_Add_Right_CMSG)
+    to=0 event=215(SABlend_Add_Right_to_SABlend_NoAdd) flags=0x0 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=81(W_SABlend_Add_Front) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=83(W_SABlend_Add_Back) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=82(W_SABlend_Add_Left) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=4 event=84(W_SABlend_Add_Right) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=216(W_SABlend_NoAdd) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x15050 start=1 states=2
+  state 0 AttackGuardBound_Add01 gen=CustomManualSelectorGenerator(AttackGuardBound_Add01_CMSG)
+    to=1 event=541(AttackGuardBound_Add01_to_AttackGuardBound_NoAdd) flags=0x0 cond=[] eff=CustomTransitionEffect
+  state 1 AttackGuardBound_NoAdd gen=CustomManualSelectorGenerator(AttackGuardBound_NoAdd_CMSG)
+  WILD to=1 event=539(W_AttackGuardBound_NoAdd) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=540(W_AttackGuardBound_Add01) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=627(AttackGuardBound_Add02_to_AttackGuardBound_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=628(AttackGuardBound_Add03_to_AttackGuardBound_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=629(AttackGuardBound_Add04_to_AttackGuardBound_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+SM offset=0x15240 start=1 states=2
+  state 0 AttackJustGuardBound_Add01 gen=CustomManualSelectorGenerator(AttackJustGuardBound_Add01_CMSG)
+    to=1 event=538(AttackJustGuardBound_Add01_to_AttackJustGuardBound_NoAdd) flags=0x0 cond=[] eff=CustomTransitionEffect
+  state 1 AttackJustGuardBound_NoAdd gen=CustomManualSelectorGenerator(AttackJustGuardBound_NoAdd_CMSG)
+  WILD to=1 event=536(W_AttackJustGuardBound_NoAdd) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=537(W_AttackJustGuardBound_Add01) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=633(AttackJustGuardBound_Add02_to_AttackJustGuardBound_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=634(AttackJustGuardBound_Add03_to_AttackJustGuardBound_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=635(AttackJustGuardBound_Add04_to_AttackJustGuardBound_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+SM offset=0x17af8 start=1 states=17
+  state 0 AnimeTest gen=CustomManualSelectorGenerator(AnimeTest_CMSG00)
+  state 1 Init gen=CustomManualSelectorGenerator(Init_CMSG)
+  state 4 Attack gen=hkbStateMachine(Attack_SM)
+  state 5 Step gen=hkbStateMachine(Step_SM)
+  state 7 Fall gen=hkbScriptGenerator(Fall Script)
+  state 8 Damage gen=hkbStateMachine(Damage_SM)
+  state 9 Death gen=hkbStateMachine(Death_SM)
+  state 10 Throw gen=hkbScriptGenerator(Throw_Script)
+  state 12 Event gen=hkbStateMachine(Event_SM)
+  state 23 TransAi gen=hkbStateMachine(TransAi_SM)
+  state 32 Land gen=hkbStateMachine(Land_SM)
+  state 33 Move gen=hkbStateMachine(Move_SM)
+  state 34 Turn gen=hkbStateMachine(Turn_SM)
+  state 35 Guard gen=hkbStateMachine(Guard_SM)
+  state 43 Idle gen=hkbStateMachine(Idle_SM)
+  state 47 Dummy gen=hkbClipGenerator(DummyClip)hkbClipGenerator [animationName=a000_999999]
+  state 42 Reaction gen=hkbStateMachine(Reaction_SM)
+  WILD to=1 event=5(W_Init) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=9 event=37(W_Death) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=4 event=103(W_Attack) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=8 event=104(W_Damage) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=12 event=106(W_Event) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=7 event=107(W_Fall) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=10 event=108(W_Throw) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=5 event=0(W_Step) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=23 event=175(W_TransAi) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=32 event=39(W_Land) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=535(W_AnimeTest) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=43 event=6(Idle_wild) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=43 event=644(W_Idle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=968(Init_wild) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x1fd58 start=0 states=1
+  state 0 DefualtAttack gen=hkbStateMachine(DefualtAttack_SM)
+SM offset=0x1fed8 start=1 states=3
+  state 3 Step5203 gen=CustomManualSelectorGenerator(Step5203_CMSG)
+  state 1 Step5201 gen=CustomManualSelectorGenerator(Step5201_CMSG)
+  state 2 Step5202 gen=CustomManualSelectorGenerator(Step5202_CMSG)
+  WILD to=2 event=28(W_Step5202) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=29(W_Step5201) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=30(W_Step5203) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x20170 start=5 states=11
+  state 44 TrunkCollapse gen=hkbStateMachine(TrunkCollapse_SM)
+  state 5 DamageLargeBlow gen=CustomManualSelectorGenerator(DamageLargeBlow_CMSG)
+  state 6 DamageBlowFront gen=CustomManualSelectorGenerator(DamageBlowFront_CMSG)
+  state 16 GuardBreakRight gen=CustomManualSelectorGenerator(GuardBreakRight_CMSG)
+  state 24 GuardBreakLeft gen=CustomManualSelectorGenerator(GuardBreakLeft_CMSG)
+  state 28 AttackBound gen=hkbStateMachine(AttackBound_SM)
+  state 31 DamageBlend gen=hkbBlenderGenerator(DamageBlend Blend)
+  state 32 DamageBlowBack gen=CustomManualSelectorGenerator(DamageBlowBack_CMSG)
+  state 34 FireReaction gen=CustomManualSelectorGenerator(FireReaction_CMSG)
+  state 42 DamagePushBack gen=CustomManualSelectorGenerator(DamagePushBack_CMSG)
+  state 43 DamagePushFront gen=CustomManualSelectorGenerator(DamagePushFront_CMSG)
+  WILD to=5 event=31(W_DamageLargeBlow) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=6 event=32(W_DamageBlowFront) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=16 event=36(W_GuardBreakRight) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=24 event=511(W_GuardBreakLeft) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=32 event=642(W_DamageBlowBack) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=34 event=721(W_FireReaction) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=43 event=814(W_DamagePushFront) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=42 event=815(W_DamagePushBack) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x20338 start=8 states=2
+  state 9 DeathStart gen=hkbScriptGenerator(DeathStart Script)
+  state 8 DeathIdle gen=hkbStateMachine(DeathIdle_SM)
+  WILD to=9 event=208(W_DeathStart) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=8 event=209(W_DeathIdle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x205d8 start=1 states=2
+  state 2 EventLoop gen=hkbStateMachine(EventLoop_SM)
+  state 1 EventSingle gen=hkbStateMachine(EventSingle_SM)
+SM offset=0x20760 start=111 states=3
+  state 114 TransToBattleFromDefault gen=CustomManualSelectorGenerator(TransToBattleFromDefault_CMSG)
+  state 111 TransToBattleFromBattle gen=CustomManualSelectorGenerator(TransToBattleFromBattle_CMSG)
+  state 113 TransToDefaultFromBattle gen=CustomManualSelectorGenerator(TransToDefaultFromBattle_CMSG)
+  WILD to=111 event=617(W_TransToBattleFromBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=113 event=622(W_TransToDefaultFromBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=114 event=623(W_TransToBattleFromDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x208e8 start=0 states=2
+  state 0 LandDefault gen=CustomManualSelectorGenerator(Land_Default_CMSG)
+  state 7 LandTrunk gen=CustomManualSelectorGenerator(LandTrunk_CMSG)
+  WILD to=0 event=285(W_LandDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=7 event=787(W_LandTrunk) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x20a68 start=1 states=2
+  state 4 MoveBattle gen=hkbStateMachine(MoveBattle_SM)
+  state 1 MoveDefault gen=hkbStateMachine(MoveDefault_SM)
+SM offset=0x20be8 start=3 states=2
+  state 2 TurnDefault gen=hkbStateMachine(TurnDefault_SM)
+  state 3 TurnBattle gen=hkbStateMachine(TurnBattle_SM)
+SM offset=0x20d68 start=100 states=6
+  state 130 GuardDamage gen=hkbStateMachine(GuardDamage_SM)
+  state 100 GuardStart gen=CustomManualSelectorGenerator(GuardStart_CMSG)
+  state 101 GuardEnd gen=CustomManualSelectorGenerator(GuardEnd_CMSG)
+  state 102 GuardIdle gen=CustomManualSelectorGenerator(GuardIdle_CMSG)
+  state 128 GuardMove gen=hkbStateMachine(GuradMove_SM)
+  state 129 GuardTurn gen=hkbStateMachine(GuardTurn_SM)
+  WILD to=100 event=1(W_GuardStart) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=101 event=2(W_GuardEnd) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=102 event=643(W_GuardIdle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x20f10 start=0 states=2
+  state 0 IdleDefault gen=CustomManualSelectorGenerator(IdleDefault_CMSG)
+  state 2 IdleBattle gen=CustomManualSelectorGenerator(IdleBattle_CMSG)
+  WILD to=0 event=618(W_IdleDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=620(W_IdleBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=995(W_Event0000) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x21208 start=10 states=2
+  state 18 SpecialPoisonReaction gen=CustomManualSelectorGenerator(SpecialPoisonReaction_CMSG)
+  state 10 AssassinationBloodReaction gen=CustomManualSelectorGenerator(AssassinationBloodReaction_CMSG)
+  WILD to=10 event=592(W_AssassinationBloodReaction) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=18 event=980(W_SpecialPoisonReaction) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x21b68 start=1 states=4
+  state 14 FallLoopTrunk gen=CustomManualSelectorGenerator(FallLoopTrunk_CMSG)
+  state 2 FallingDefault gen=CustomManualSelectorGenerator(FallingDefault_CMSG)
+  state 1 FallStartDefault gen=CustomManualSelectorGenerator(FallStartDefault_CMSG)
+    to=2 event=282(FallStartDefault_to_FallingDefault) flags=0x0 cond=[] eff=CustomTransitionEffect
+  state 13 FallStartTrunk gen=CustomManualSelectorGenerator(FallStartTrunk_CMSG)
+    to=14 event=811(FallStartTrunk_to_FallLoopTrunk) flags=0x0 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=38(W_FallingDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=277(W_FallStartDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=13 event=785(W_FallStartTrunk) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=14 event=786(W_FallLoopTrunk) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x22780 start=12 states=3
+  state 17 ThrowDefDeath gen=hkbStateMachine(ThrowDefDeath_SM)
+  state 12 ThrowAtk gen=hkbStateMachine(ThrowAtk_SM)
+  state 13 ThrowDef gen=hkbStateMachine(ThrowDef_SM)
+SM offset=0x23a38 start=1 states=40
+  state 106 Attack3102 gen=CustomManualSelectorGenerator(Attack3102_CMSG)
+  state 1 Attack3000 gen=CustomManualSelectorGenerator(Attack3000_CMSG)
+  state 2 Attack3001 gen=CustomManualSelectorGenerator(Attack3001_CMSG)
+  state 3 Attack3002 gen=CustomManualSelectorGenerator(Attack3002_CMSG)
+  state 4 Attack3003 gen=CustomManualSelectorGenerator(Attack3003_CMSG)
+  state 5 Attack3004 gen=CustomManualSelectorGenerator(Attack3004_CMSG)
+  state 6 Attack3005 gen=CustomManualSelectorGenerator(Attack3005_CMSG)
+  state 7 Attack3006 gen=CustomManualSelectorGenerator(Attack3006_CMSG)
+  state 9 Attack3008 gen=CustomManualSelectorGenerator(Attack3008_CMSG)
+  state 11 Attack3010 gen=CustomManualSelectorGenerator(Attack3010_CMSG)
+  state 12 Attack3011 gen=CustomManualSelectorGenerator(Attack3011_CMSG)
+  state 13 Attack3012 gen=CustomManualSelectorGenerator(Attack3012_CMSG)
+  state 14 Attack3013 gen=CustomManualSelectorGenerator(Attack3013_CMSG)
+  state 16 Attack3015 gen=CustomManualSelectorGenerator(Attack3015_CMSG)
+  state 17 Attack3016 gen=CustomManualSelectorGenerator(Attack3016_CMSG)
+  state 18 Attack3017 gen=CustomManualSelectorGenerator(Attack3017_CMSG)
+  state 19 Attack3018 gen=CustomManualSelectorGenerator(Attack3018_CMSG)
+  state 20 Attack3019 gen=CustomManualSelectorGenerator(Attack3019_CMSG)
+  state 24 Attack3020 gen=CustomManualSelectorGenerator(Attack3020_CMSG)
+  state 25 Attack3021 gen=CustomManualSelectorGenerator(Attack3021_CMSG)
+  state 26 Attack3022 gen=CustomManualSelectorGenerator(Attack3022_CMSG)
+  state 27 Attack3023 gen=CustomManualSelectorGenerator(Attack3023_CMSG)
+  state 28 Attack3024 gen=CustomManualSelectorGenerator(Attack3024_CMSG)
+  state 29 Attack3025 gen=CustomManualSelectorGenerator(Attack3025_CMSG)
+  state 30 Attack3026 gen=CustomManualSelectorGenerator(Attack3026_CMSG)
+  state 31 Attack3027 gen=CustomManualSelectorGenerator(Attack3027_CMSG)
+  state 44 Attack3040 gen=CustomManualSelectorGenerator(Attack3040_CMSG)
+  state 64 Attack3060 gen=CustomManualSelectorGenerator(Attack3060_CMSG)
+  state 65 Attack3061 gen=CustomManualSelectorGenerator(Attack3061_CMSG)
+  state 66 Attack3062 gen=CustomManualSelectorGenerator(Attack3062_CMSG)
+  state 70 Attack3066 gen=CustomManualSelectorGenerator(Attack3066_CMSG)
+  state 71 Attack3067 gen=CustomManualSelectorGenerator(Attack3067_CMSG)
+  state 72 Attack3068 gen=CustomManualSelectorGenerator(Attack3068_CMSG)
+  state 74 Attack3070 gen=CustomManualSelectorGenerator(Attack3070_CMSG)
+  state 79 Attack3075 gen=CustomManualSelectorGenerator(Attack3075_CMSG)
+  state 84 Attack3080 gen=CustomManualSelectorGenerator(Attack3080_CMSG)
+  state 104 Attack3100 gen=CustomManualSelectorGenerator(Attack3100_CMSG)
+  state 105 Attack3101 gen=CustomManualSelectorGenerator(Attack3101_CMSG)
+  state 102 Attack3098 gen=CustomManualSelectorGenerator(Attack3098_CMSG)
+  state 103 Attack3099 gen=CustomManualSelectorGenerator(Attack3099_CMSG)
+  WILD to=1 event=7(W_Attack3000) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=8(W_Attack3001) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=9(W_Attack3002) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=4 event=10(W_Attack3003) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=5 event=11(W_Attack3004) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=6 event=12(W_Attack3005) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=7 event=13(W_Attack3006) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=9 event=15(W_Attack3008) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=11 event=17(W_Attack3010) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=12 event=18(W_Attack3011) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=13 event=19(W_Attack3012) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=14 event=20(W_Attack3013) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=16 event=22(W_Attack3015) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=17 event=23(W_Attack3016) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=18 event=24(W_Attack3017) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=19 event=25(W_Attack3018) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=20 event=26(W_Attack3019) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=85(W_Event3000) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=86(W_Event3001) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=87(W_Event3002) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=4 event=88(W_Event3003) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=5 event=89(W_Event3004) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=6 event=90(W_Event3005) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=7 event=91(W_Event3006) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=9 event=92(W_Event3008) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=11 event=94(W_Event3010) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=12 event=95(W_Event3011) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=13 event=96(W_Event3012) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=14 event=97(W_Event3013) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=16 event=99(W_Event3015) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=17 event=100(W_Event3016) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=18 event=101(W_Event3017) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=19 event=211(W_Event3018) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=20 event=102(W_Event3019) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=24 event=136(W_Event3020) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=25 event=138(W_Event3021) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=26 event=140(W_Event3022) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=27 event=142(W_Event3023) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=28 event=144(W_Event3024) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=29 event=146(W_Event3025) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=30 event=148(W_Event3026) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=31 event=150(W_Event3027) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=24 event=135(W_Attack3020) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=25 event=137(W_Attack3021) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=26 event=139(W_Attack3022) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=27 event=141(W_Attack3023) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=28 event=143(W_Attack3024) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=29 event=145(W_Attack3025) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=30 event=147(W_Attack3026) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=31 event=149(W_Attack3027) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=44 event=371(W_Attack3040) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=44 event=372(W_Event3040) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=64 event=411(W_Attack3060) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=64 event=412(W_Event3060) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=65 event=413(W_Attack3061) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=65 event=414(W_Event3061) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=66 event=415(W_Attack3062) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=66 event=416(W_Event3062) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=70 event=423(W_Attack3066) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=70 event=424(W_Event3066) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=71 event=425(W_Attack3067) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=71 event=426(W_Event3067) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=72 event=427(W_Attack3068) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=72 event=428(W_Event3068) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=74 event=431(W_Attack3070) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=74 event=432(W_Event3070) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=79 event=441(W_Attack3075) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=79 event=442(W_Event3075) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=84 event=451(W_Attack3080) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=84 event=452(W_Event3080) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=104 event=491(W_Attack3100) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=104 event=492(W_Event3100) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=105 event=493(W_Attack3101) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=105 event=494(W_Event3101) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=106 event=495(W_Attack3102) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=106 event=496(W_Event3102) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=102 event=487(W_Attack3098) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=103 event=489(W_Attack3099) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x24418 start=29 states=4
+  state 37 TrunkCollapseLarge gen=CustomManualSelectorGenerator(TrunkCollapseLarge_CMSG)
+  state 29 TrunkCollapseFront gen=CustomManualSelectorGenerator(TrunkCollapseFront_CMSG)
+  state 30 TrunkCollapseBack gen=CustomManualSelectorGenerator(TrunkCollapseBack_CMSG)
+  state 38 TrunkCollapseAerial gen=CustomManualSelectorGenerator(TrunkCollapseAerial_CMSG)
+  WILD to=29 event=973(W_TrunkCollapseFront) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=30 event=974(W_TrunkCollapseBack) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=38 event=975(W_TrunkCollapseAerial) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=37 event=976(W_TrunkCollapseLarge) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x24a80 start=22 states=8
+  state 38 AttackBoundEmptyStaminaEnemy_Right gen=CustomManualSelectorGenerator(AttackBoundEmptyStaminaEnemy_Right_CMSG)
+  state 22 AttackBoundEnemy1_Left gen=CustomManualSelectorGenerator(AttackBoundEnemy1_Left_CMSG)
+  state 18 AttackBoundEnemy1_Right gen=CustomManualSelectorGenerator(AttackBoundEnemy1_Right_CMSG)
+  state 33 AttackBoundEnemy3_Right gen=CustomManualSelectorGenerator(AttackBoundEnemy3_Right_CMSG)
+  state 34 AttackBoundEnemy3_Left gen=CustomManualSelectorGenerator(AttackBoundEnemy3_Left_CMSG)
+  state 35 AttackNoBoundEnemy3_Right gen=CustomManualSelectorGenerator(AttackNoBoundEnemy3_Right_CMSG)
+  state 36 AttackNoBoundEnemy3_Left gen=CustomManualSelectorGenerator(AttackNoBoundEnemy3_Left_CMSG)
+  state 37 AttackBoundEmptyStaminaEnemy_Left gen=CustomManualSelectorGenerator(AttackBoundEmptyStaminaEnemy_Left_CMSG)
+  WILD to=22 event=514(W_AttackBoundEnemy1_Left) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=18 event=515(W_AttackBoundEnemy1_Right) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=35 event=732(W_AttackNoBoundEnemy3_Right) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=36 event=733(W_AttackNoBoundEnemy3_Left) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=33 event=734(W_AttackBoundEnemy3_Right) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=34 event=735(W_AttackBoundEnemy3_Left) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=37 event=736(W_AttackBoundEmptyStaminaEnemy_Left) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=38 event=737(W_AttackBoundEmptyStaminaEnemy_Right) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x25330 start=1 states=2
+  state 37 DeathIdleUniqueCase gen=CustomManualSelectorGenerator(DeathIdleUniqueCase_CMSG)
+  state 1 DeathIdleDefault gen=hkbManualSelectorGenerator(DeathIdleDefault_Selector)
+  WILD to=1 event=196(W_DeathIdleDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=37 event=970(W_DeathIdleUniqueCase) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x25660 start=17 states=8
+  state 24 Event21007 gen=CustomManualSelectorGenerator(Event21007_CMSG)
+  state 18 Event21001 gen=CustomManualSelectorGenerator(Event21001_CMSG)
+  state 17 Event21000 gen=CustomManualSelectorGenerator(Event21000_CMSG)
+  state 19 Event21002 gen=CustomManualSelectorGenerator(Event21002_CMSG)
+  state 20 Event21003 gen=CustomManualSelectorGenerator(Event21003_CMSG)
+  state 21 Event21004 gen=CustomManualSelectorGenerator(Event21004_CMSG)
+  state 22 Event21005 gen=CustomManualSelectorGenerator(Event21005_CMSG)
+  state 23 Event21006 gen=CustomManualSelectorGenerator(Event21006_CMSG)
+  WILD to=17 event=76(W_Event21000) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=18 event=77(W_Event21001) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=19 event=180(W_Event21002) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=20 event=181(W_Event21003) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=21 event=182(W_Event21004) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=23 event=183(W_Event21006) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=22 event=184(W_Event21005) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=24 event=185(W_Event21007) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x25810 start=7 states=11
+  state 17 Event20010 gen=CustomManualSelectorGenerator(Event20010_CMSG)
+  state 7 Event20000 gen=CustomManualSelectorGenerator(Event20000_CMSG)
+  state 8 Event20001 gen=CustomManualSelectorGenerator(Event20001_CMSG)
+  state 9 Event20002 gen=CustomManualSelectorGenerator(Event20002_CMSG)
+  state 10 Event20003 gen=CustomManualSelectorGenerator(Event20003_CMSG)
+  state 11 Event20004 gen=CustomManualSelectorGenerator(Event20004_CMSG)
+  state 12 Event20005 gen=CustomManualSelectorGenerator(Event20005_CMSG)
+  state 13 Event20006 gen=CustomManualSelectorGenerator(Event20006_CMSG)
+  state 14 Event20007 gen=CustomManualSelectorGenerator(Event20007_CMSG)
+  state 15 Event20008 gen=CustomManualSelectorGenerator(Event20008_CMSG)
+  state 16 Event20009 gen=CustomManualSelectorGenerator(Event20009_CMSG)
+  WILD to=7 event=66(W_Event20000) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=8 event=67(W_Event20001) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=9 event=68(W_Event20002) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=10 event=69(W_Event20003) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=11 event=70(W_Event20004) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=12 event=71(W_Event20005) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=13 event=72(W_Event20006) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=14 event=73(W_Event20007) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=15 event=74(W_Event20008) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=16 event=75(W_Event20009) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=17 event=520(W_Event20010) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x25ff8 start=0 states=7
+  state 0 RunFrontBattle gen=CustomManualSelectorGenerator(RunFrontBattle_CMSG)
+  state 1 WalkFrontBattle gen=CustomManualSelectorGenerator(WalkFrontBattle_CMSG)
+  state 2 WalkLeftBattle gen=CustomManualSelectorGenerator(WalkLeftBattle_CMSG)
+  state 3 WalkBackBattle gen=CustomManualSelectorGenerator(WalkBackBattle_CMSG)
+  state 4 WalkRightBattle gen=CustomManualSelectorGenerator(WalkRightBattle_CMSG)
+  state 5 RunLeftBattle gen=CustomManualSelectorGenerator(RunLeftBattle_CMSG)
+  state 6 RunRightBattle gen=CustomManualSelectorGenerator(RunRightBattle_CMSG)
+  WILD to=0 event=297(W_RunFrontBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=298(W_WalkFrontBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=299(W_WalkLeftBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=300(W_WalkBackBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=4 event=301(W_WalkRightBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=5 event=656(W_RunLeftBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=6 event=657(W_RunRightBattle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x261a8 start=2 states=1
+  state 2 WalkFrontDefault gen=CustomManualSelectorGenerator(WalkFrontDefault_CMSG)
+  WILD to=2 event=351(W_WalkFrontDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x26328 start=0 states=4
+  state 0 TurnDefault_Left90 gen=CustomManualSelectorGenerator(TurnDefault_Left90_CMSG)
+  state 1 TurnDefault_Right90 gen=CustomManualSelectorGenerator(TurnDefault_Right90_CMSG)
+  state 2 TurnDefault_Left180 gen=CustomManualSelectorGenerator(TurnDefault_Left180_CMSG)
+  state 3 TurnDefault_Right180 gen=CustomManualSelectorGenerator(TurnDefault_Right180_CMSG)
+  WILD to=0 event=241(W_TurnDefault_Left90) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=242(W_TurnDefault_Right90) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=243(W_TurnDefault_Left180) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=244(W_TurnDefault_Right180) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x264c0 start=0 states=4
+  state 0 TurnBattle_Left90 gen=CustomManualSelectorGenerator(TurnBattle_Left90_CMSG)
+  state 1 TurnBattle_Right90 gen=CustomManualSelectorGenerator(TurnBattle_Right90_CMSG)
+  state 2 TurnBattle_Left180 gen=CustomManualSelectorGenerator(TurnBattle_Left180_CMSG)
+  state 3 TurnBattle_Right180 gen=CustomManualSelectorGenerator(TurnBattle_Right180_CMSG)
+  WILD to=0 event=355(W_TurnBattle_Left90) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=356(W_TurnBattle_Right90) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=357(W_TurnBattle_Left180) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=358(W_TurnBattle_Right180) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x26650 start=13 states=6
+  state 126 GuardDamageSpecial_RighttoLeft gen=CustomManualSelectorGenerator(GuardDamageSpecial_RighttoLeft_CMSG)
+  state 13 GuardDamageSmall_RighttoLeft gen=CustomManualSelectorGenerator(GuardDamageSmall_RighttoLeft_CMSG)
+  state 120 GuardDamageSmall_LefttoRight gen=CustomManualSelectorGenerator(GuardDamageSmall_LefttoRight_CMSG)
+  state 121 JustGuardDamage_RighttoLeft gen=CustomManualSelectorGenerator(JustGuardDamage_RighttoLeft_CMSG)
+  state 124 JustGuardDamage_LefttoRight gen=CustomManualSelectorGenerator(JustGuardDanage_LefttoRight_CMSG)
+  state 125 GuardDamageSpecial_LefttoRight gen=CustomManualSelectorGenerator(GuardDamageSpecial_LefttoRight_CMSG)
+  WILD to=13 event=710(W_GuardDamageSmall_RighttoLeft) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=120 event=711(W_GuardDamageSmall_LefttoRight) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=126 event=712(W_GuardDamageSpecial_RighttoLeft) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=121 event=713(W_JustGuardDamage_RighttoLeft) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=124 event=714(W_JustGuardDamage_LefttoRight) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=125 event=715(W_GuardDamageSpecial_LefttoRight) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x26b78 start=103 states=4
+  state 106 GuardWalkRight gen=CustomManualSelectorGenerator(GuardWalkRight_CMSG)
+  state 103 GuardWalkFront gen=CustomManualSelectorGenerator(GuardWalkFront_CMSG)
+  state 104 GuardWalkBack gen=CustomManualSelectorGenerator(GuardWalkBack_CMSG)
+  state 105 GuardWalkLeft gen=CustomManualSelectorGenerator(GuardWalkLeft_CMSG)
+  WILD to=103 event=700(W_GuardWalkFront) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=104 event=701(W_GuardWalkBack) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=105 event=702(W_GuardWalkLeft) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=106 event=703(W_GuardWalkRight) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x26d10 start=1 states=4
+  state 117 TurnGuard_Right180 gen=CustomManualSelectorGenerator(TurnGuard_Right180_CMSG)
+  state 1 TurnGuard_Left90 gen=CustomManualSelectorGenerator(TurnGuard_Left90_CMSG)
+  state 115 TurnGuard_Right90 gen=CustomManualSelectorGenerator(TurnGuard_Right90_CMSG)
+  state 116 TurnGuard_Left180 gen=CustomManualSelectorGenerator(TurnGuard_Left180_CMSG)
+  WILD to=1 event=704(W_TurnGuard_Left90) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=115 event=705(W_TurnGuard_Right90) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=116 event=706(W_TurnGuard_Left180) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=117 event=707(W_TurnGuard_Right180) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x2c188 start=0 states=2
+  state 0 DeathStartDefault gen=hkbManualSelectorGenerator(DeathStartDefault_Selector)
+  state 6 DeathStartLandDefault gen=CustomManualSelectorGenerator(DeathStartLand_CMSG)
+  WILD to=0 event=202(W_DeathStartDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=6 event=207(W_DeathStartLandDefault) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x2c500 start=0 states=6
+  state 0 ThrowDefDeath12001 gen=CustomManualSelectorGenerator(ThrowDefDeath12001_CMSG)
+  state 1 ThrowDefDeath12111 gen=CustomManualSelectorGenerator(ThrowDefDeath12111_CMSG)
+  state 11 ThrowDefDeath13111 gen=CustomManualSelectorGenerator(ThrowDefDeath13111_CMSG)
+  state 12 ThrowDefDeath13201 gen=CustomManualSelectorGenerator(ThrowDefDeath13201_CMSG)
+  state 13 ThrowDefDeath13411 gen=CustomManualSelectorGenerator(ThrowDefDeath13411_CMSG)
+  state 14 ThrowDefDeath13511 gen=CustomManualSelectorGenerator(ThrowDefDeath13511_CMSG)
+  WILD to=0 event=872(W_ThrowDefDeath12001) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=873(W_ThrowDefDeath12111) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=11 event=883(W_ThrowDefDeath13111) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=12 event=884(W_ThrowDefDeath13201) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=13 event=885(W_ThrowDefDeath13411) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=14 event=886(W_ThrowDefDeath13511) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x2c6a8 start=1 states=1
+  state 1 ThrowAtk4100 gen=CustomManualSelectorGenerator(ThrowAtk4100_CMSG)
+  WILD to=1 event=824(W_ThrowAtk4100) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x2c828 start=0 states=13
+  state 0 ThrowDef12000 gen=CustomManualSelectorGenerator(ThrowDef12000_CMSG)
+  state 2 ThrowDef12100 gen=CustomManualSelectorGenerator(ThrowDef12100_CMSG)
+  state 3 ThrowDef12110 gen=CustomManualSelectorGenerator(ThrowDef12110_CMSG)
+  state 4 ThrowDef12120 gen=CustomManualSelectorGenerator(ThrowDef12120_CMSG)
+  state 22 ThrowDef13100 gen=CustomManualSelectorGenerator(ThrowDef13100_CMSG)
+  state 23 ThrowDef13110 gen=CustomManualSelectorGenerator(ThrowDef13110_CMSG)
+  state 24 ThrowDef13120 gen=CustomManualSelectorGenerator(ThrowDef13120_CMSG)
+  state 25 ThrowDef13200 gen=CustomManualSelectorGenerator(ThrowDef13200_CMSG)
+  state 32 ThrowDef13400 gen=CustomManualSelectorGenerator(ThrowDef13400_CMSG)
+  state 33 ThrowDef13410 gen=CustomManualSelectorGenerator(ThrowDef13410_CMSG)
+  state 34 ThrowDef13500 gen=CustomManualSelectorGenerator(ThrowDef13500_CMSG)
+  state 35 ThrowDef13510 gen=CustomManualSelectorGenerator(ThrowDef13510_CMSG)
+  state 40 ThrowDef13800 gen=CustomManualSelectorGenerator(ThrowDef13800_CMSG)
+  WILD to=0 event=827(W_ThrowDef12000) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=829(W_ThrowDef12100) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=830(W_ThrowDef12110) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=4 event=831(W_ThrowDef12120) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=22 event=849(W_ThrowDef13100) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=23 event=850(W_ThrowDef13110) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=24 event=851(W_ThrowDef13120) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=25 event=852(W_ThrowDef13200) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=32 event=859(W_ThrowDef13400) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=33 event=860(W_ThrowDef13410) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=34 event=861(W_ThrowDef13500) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=35 event=862(W_ThrowDef13510) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=40 event=867(W_ThrowDef13800) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x34b40 start=1 states=2
+  state 0 DamageFireBlend_Add gen=CustomManualSelectorGenerator(DamageFireBlend_Add_CMSG)
+    to=1 event=718(DamageFireBlend_Add_to_DamageFireBlend_NoAdd) flags=0x0 cond=[] eff=CustomTransitionEffect
+  state 1 DamageFireBlend_NoAdd gen=CustomManualSelectorGenerator(DamageFireBlend_NoAdd_CMSG)
+  WILD to=0 event=719(W_DamageFireBlend_Add) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=1 event=720(W_DamageFireBlend_NoAdd) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x34cc8 start=1 states=3
+  state 3 DamageLarge gen=hkbManualSelectorGenerator(DamageLarge_Selector)
+  state 1 DamageSmall gen=hkbManualSelectorGenerator(DamageSmall_Selector)
+  state 2 DamageMiddle gen=hkbManualSelectorGenerator(DamageMiddle_Selector)
+  WILD to=1 event=261(W_DamageSmall) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=2 event=262(W_DamageMiddle) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=3 event=263(W_DamageLarge) flags=0xe00 cond=[] eff=CustomTransitionEffect
+SM offset=0x34ec0 start=0 states=1
+  state 0 DamageBlend_NoAdd gen=CustomManualSelectorGenerator(FireSmall_NoAdd_CMSG)
+  WILD to=0 event=212(W_DamageBlend_NoAdd) flags=0xe00 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=219(DirDamageLargeRight_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=225(DirDamageLargeBack_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=226(DirDamageSmallLeft_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=227(DirDamageSmallRight_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=228(DirDamageSmallFront_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=229(DirDamageSmallBack_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=235(DirDamageMiddleLeft_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=236(DirDamageMiddleRight_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=237(DirDamageMiddleFront_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=238(DirDamageMiddleBack_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=239(DirDamageLargeFront_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=240(DirDamageLargeLeft_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=266(DirDamageSmallFrontDown_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=267(DirDamageSmallFrontUp_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=268(DirDamageMiddleFrontUp_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=269(DirDamageMiddleFrontDown_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=272(DirDamageLargeFrontUp_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+  WILD to=0 event=273(DirDamageLargeFrontDown_Add_to_DamageBlend_NoAdd) flags=0x800 cond=[] eff=CustomTransitionEffect
+== CLIPS/VARIABLE DRIVES ==
+BIND hkbModifierList 0xd6b0 BoundMember { member_path: "enable", target: CharacterProperty, index: 4, name: "RefTwistEnable", bit_index: -1 }
+BIND hkbModifierList 0xd7b8 BoundMember { member_path: "enable", target: CharacterProperty, index: 14, name: "RefQuadrupedTwistEnable", bit_index: -1 }
+BIND hkbLayer 0xd980 BoundMember { member_path: "blendingControlData/weight", target: Variable, index: 156, name: "LipSyncBlend00", bit_index: -1 }
+BIND hkbLayer 0xd980 BoundMember { member_path: "boneWeights", target: CharacterProperty, index: 19, name: "ExplessionlessFaceBoneWeightArrayCharProp", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:1/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:1/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:1/targetRotationRate", target: CharacterProperty, index: 16, name: "RefTwistSpineRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:1/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:1/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "twistParam:1/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "UpLimitAngle", target: CharacterProperty, index: 10, name: "RefTwistUpLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "DownLimitAngle", target: CharacterProperty, index: 11, name: "RefTwistDownLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "RightLimitAngle", target: CharacterProperty, index: 12, name: "RefTwistRightLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xda60 BoundMember { member_path: "LeftLimitAngle", target: CharacterProperty, index: 13, name: "RefTwistLeftLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdb80 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdb80 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdc90 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdc90 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdc90 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 16, name: "RefTwistSpineRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdc90 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdc90 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdc90 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdc90 BoundMember { member_path: "RightLimitAngle", target: CharacterProperty, index: 12, name: "RefTwistRightLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdc90 BoundMember { member_path: "LeftLimitAngle", target: CharacterProperty, index: 13, name: "RefTwistLeftLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "UpLimitAngle", target: CharacterProperty, index: 10, name: "RefTwistUpLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "DownLimitAngle", target: CharacterProperty, index: 11, name: "RefTwistDownLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "RightLimitAngle", target: CharacterProperty, index: 12, name: "RefTwistRightLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdda0 BoundMember { member_path: "LeftLimitAngle", target: CharacterProperty, index: 13, name: "RefTwistLeftLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdeb0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdeb0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdfc0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdfc0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdfc0 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 16, name: "RefTwistSpineRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdfc0 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdfc0 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdfc0 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdfc0 BoundMember { member_path: "RightLimitAngle", target: CharacterProperty, index: 12, name: "RefTwistRightLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xdfc0 BoundMember { member_path: "LeftLimitAngle", target: CharacterProperty, index: 13, name: "RefTwistLeftLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe0d0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe0d0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe0d0 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe0d0 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 20, name: "RefTwistTalkNeckOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe0d0 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe0d0 BoundMember { member_path: "UpLimitAngle", target: CharacterProperty, index: 10, name: "RefTwistUpLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe0d0 BoundMember { member_path: "DownLimitAngle", target: CharacterProperty, index: 11, name: "RefTwistDownLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe1e0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe1e0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe1e0 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe1e0 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe1e0 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe1e0 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe1e0 BoundMember { member_path: "RightLimitAngle", target: CharacterProperty, index: 12, name: "RefTwistRightLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe1e0 BoundMember { member_path: "LeftLimitAngle", target: CharacterProperty, index: 13, name: "RefTwistLeftLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe2f0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe2f0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe2f0 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe2f0 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 20, name: "RefTwistTalkNeckOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe2f0 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe2f0 BoundMember { member_path: "UpLimitAngle", target: CharacterProperty, index: 10, name: "RefTwistUpLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe2f0 BoundMember { member_path: "DownLimitAngle", target: CharacterProperty, index: 11, name: "RefTwistDownLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe400 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe400 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe400 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe400 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe400 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe400 BoundMember { member_path: "RightLimitAngle", target: CharacterProperty, index: 12, name: "RefTwistRightLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe400 BoundMember { member_path: "LeftLimitAngle", target: CharacterProperty, index: 13, name: "RefTwistLeftLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe510 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe510 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe510 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe510 BoundMember { member_path: "twistParam:1/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe510 BoundMember { member_path: "twistParam:1/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe510 BoundMember { member_path: "twistParam:1/targetRotationRate", target: CharacterProperty, index: 18, name: "RefTwistNeckRateReversal", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe630 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe630 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe630 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe630 BoundMember { member_path: "twistParam:1/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe630 BoundMember { member_path: "twistParam:1/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe630 BoundMember { member_path: "twistParam:1/targetRotationRate", target: CharacterProperty, index: 18, name: "RefTwistNeckRateReversal", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe750 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe750 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe750 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe750 BoundMember { member_path: "twistParam:1/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe750 BoundMember { member_path: "twistParam:1/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe750 BoundMember { member_path: "twistParam:1/targetRotationRate", target: CharacterProperty, index: 18, name: "RefTwistNeckRateReversal", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe870 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe870 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe870 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe870 BoundMember { member_path: "twistParam:1/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe870 BoundMember { member_path: "twistParam:1/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe870 BoundMember { member_path: "twistParam:1/targetRotationRate", target: CharacterProperty, index: 18, name: "RefTwistNeckRateReversal", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe990 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xe990 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xecd0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0xecd0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND hkbKeyframeBonesModifier 0xf030 BoundMember { member_path: "enable", target: Variable, index: 60, name: "CultRagdollKeyFrame", bit_index: -1 }
+BIND hkbKeyframeBonesModifier 0xf030 BoundMember { member_path: "keyframeInfo:0/keyframedPosition", target: Variable, index: 18, name: "CaughtHeadPos", bit_index: -1 }
+BIND hkbKeyframeBonesModifier 0xf030 BoundMember { member_path: "keyframeInfo:0/keyframedRotation", target: Variable, index: 62, name: "CaughtHeadAngle", bit_index: -1 }
+BIND hkbKeyframeBonesModifier 0xf030 BoundMember { member_path: "keyframeInfo:0/isValid", target: Variable, index: 60, name: "CultRagdollKeyFrame", bit_index: -1 }
+BIND hkbKeyframeBonesModifier 0xf030 BoundMember { member_path: "keyframeInfo:0/boneIndex", target: CharacterProperty, index: 6, name: "CultRagdollBoneIndex", bit_index: -1 }
+BIND hkbKeyframeBonesModifier 0xf030 BoundMember { member_path: "keyframedBonesList", target: CharacterProperty, index: 5, name: "CultRagdollKeyFrameBoneList", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 16, name: "RefTwistSpineRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:1/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:1/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:1/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:1/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:1/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:1/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:2/startBoneIndex", target: CharacterProperty, index: 15, name: "RefQuadrupedTwistRoot", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:2/endBoneIndex", target: CharacterProperty, index: 15, name: "RefQuadrupedTwistRoot", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:2/targetRotationRate", target: CharacterProperty, index: 16, name: "RefTwistSpineRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:2/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:2/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "twistParam:2/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "RightLimitAngle", target: CharacterProperty, index: 12, name: "RefTwistRightLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x111a0 BoundMember { member_path: "LeftLimitAngle", target: CharacterProperty, index: 13, name: "RefTwistLeftLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x112f0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x112f0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x112f0 BoundMember { member_path: "twistParam:0/newTargetGain", target: CharacterProperty, index: 7, name: "RefTwistNewTargetGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x112f0 BoundMember { member_path: "twistParam:0/onGain", target: CharacterProperty, index: 8, name: "RefTwistOnGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x112f0 BoundMember { member_path: "twistParam:0/offGain", target: CharacterProperty, index: 9, name: "RefTwistOffGain", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x112f0 BoundMember { member_path: "UpLimitAngle", target: CharacterProperty, index: 10, name: "RefTwistUpLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x112f0 BoundMember { member_path: "DownLimitAngle", target: CharacterProperty, index: 11, name: "RefTwistDownLimitAngle", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:1/startBoneIndex", target: CharacterProperty, index: 15, name: "RefQuadrupedTwistRoot", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:1/endBoneIndex", target: CharacterProperty, index: 15, name: "RefQuadrupedTwistRoot", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:1/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:2/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:2/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x114d0 BoundMember { member_path: "twistParam:2/targetRotationRate", target: CharacterProperty, index: 18, name: "RefTwistNeckRateReversal", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:0/startBoneIndex", target: CharacterProperty, index: 2, name: "RefTwistSpineStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:0/endBoneIndex", target: CharacterProperty, index: 3, name: "RefTwistSpineEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:0/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:1/startBoneIndex", target: CharacterProperty, index: 15, name: "RefQuadrupedTwistRoot", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:1/endBoneIndex", target: CharacterProperty, index: 15, name: "RefQuadrupedTwistRoot", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:1/targetRotationRate", target: CharacterProperty, index: 17, name: "RefTwistNeckRate", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:2/startBoneIndex", target: CharacterProperty, index: 0, name: "RefTwistNeckStart", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:2/endBoneIndex", target: CharacterProperty, index: 1, name: "RefTwistNeckEnd", bit_index: -1 }
+BIND CustomLookAtTwistModifier 0x11620 BoundMember { member_path: "twistParam:2/targetRotationRate", target: CharacterProperty, index: 18, name: "RefTwistNeckRateReversal", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11980 BoundMember { member_path: "weight", target: Variable, index: 46, name: "BlendPart01", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x119e0 BoundMember { member_path: "weight", target: Variable, index: 47, name: "BlendPart02", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11a40 BoundMember { member_path: "weight", target: Variable, index: 48, name: "BlendPart03", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11aa0 BoundMember { member_path: "weight", target: Variable, index: 49, name: "BlendPart04", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11b00 BoundMember { member_path: "weight", target: Variable, index: 50, name: "BlendPart05", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11b60 BoundMember { member_path: "weight", target: Variable, index: 51, name: "BlendPart06", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11bc0 BoundMember { member_path: "weight", target: Variable, index: 52, name: "BlendPart07", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11c20 BoundMember { member_path: "weight", target: Variable, index: 53, name: "BlendPart08", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11c80 BoundMember { member_path: "weight", target: Variable, index: 108, name: "BlendPart09", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11ce0 BoundMember { member_path: "weight", target: Variable, index: 109, name: "BlendPart10", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11d40 BoundMember { member_path: "weight", target: Variable, index: 110, name: "BlendPart11", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11da0 BoundMember { member_path: "weight", target: Variable, index: 111, name: "BlendPart12", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11e00 BoundMember { member_path: "weight", target: Variable, index: 112, name: "BlendPart13", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11e60 BoundMember { member_path: "weight", target: Variable, index: 113, name: "BlendPart14", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11ec0 BoundMember { member_path: "weight", target: Variable, index: 114, name: "BlendPart15", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11f20 BoundMember { member_path: "weight", target: Variable, index: 115, name: "BlendPart16", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11f80 BoundMember { member_path: "weight", target: Variable, index: 56, name: "BlendSA", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x11fe0 BoundMember { member_path: "weight", target: Variable, index: 117, name: "AttackGuardBoundBlend", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x12040 BoundMember { member_path: "weight", target: Variable, index: 116, name: "AttackJustGuardBoundBlend", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x12100 BoundMember { member_path: "weight", target: Variable, index: 19, name: "AddBlend00", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x12160 BoundMember { member_path: "weight", target: Variable, index: 134, name: "AddBlendFace00", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x121c0 BoundMember { member_path: "weight", target: Variable, index: 138, name: "SlopeBlendWeight", bit_index: -1 }
+BIND hkbManualSelectorGenerator 0x15520 BoundMember { member_path: "selectedGeneratorIndex", target: Variable, index: 120, name: "IndexAddBlend00", bit_index: -1 }
+BIND hkbManualSelectorGenerator 0x156b0 BoundMember { member_path: "selectedGeneratorIndex", target: Variable, index: 133, name: "IndexAddBlendFace00", bit_index: -1 }
+BIND hkbBlenderGenerator 0x15880 BoundMember { member_path: "blendParameter", target: Variable, index: 137, name: "SlopeAngle", bit_index: -1 }
+BIND hkbManualSelectorGenerator 0x15988 BoundMember { member_path: "selectedGeneratorIndex", target: Variable, index: 158, name: "IndexLipSync", bit_index: -1 }
+CLIP 0x1be70 bundle= anim=a000_040000 mode=1
+CLIP 0x1c000 bundle= anim=a000_041000 mode=1
+CLIP 0x1c190 bundle= anim=a000_041010 mode=1
+CLIP 0x1c320 bundle= anim=a000_041020 mode=1
+CLIP 0x1c4b0 bundle= anim=a000_041030 mode=1
+CLIP 0x1c640 bundle= anim=a000_041040 mode=1
+CLIP 0x1c7d0 bundle= anim=a000_041050 mode=1
+CLIP 0x1c960 bundle= anim=a000_041060 mode=1
+CLIP 0x1caf0 bundle= anim=a000_041080 mode=1
+CLIP 0x1cc80 bundle= anim=a000_041090 mode=1
+CLIP 0x1cf40 bundle= anim=a000_041500 mode=0
+CLIP 0x1d0d0 bundle= anim=a000_041501 mode=0
+CLIP 0x1d260 bundle= anim=a000_041502 mode=0
+CLIP 0x1d3f0 bundle= anim=a000_009999 mode=1
+CLIP 0x1d580 bundle= anim=a000_009999 mode=1
+CLIP 0x1d710 bundle= anim=a000_009999 mode=1
+CLIP 0x1d8a0 bundle= anim=a000_009999 mode=1
+CLIP 0x1da30 bundle= anim=a000_009999 mode=1
+CLIP 0x1dbc0 bundle= anim=a000_009999 mode=1
+CLIP 0x1dd50 bundle= anim=a000_009999 mode=1
+CLIP 0x1dee0 bundle= anim=a000_009999 mode=1
+CLIP 0x1e070 bundle= anim=a000_009999 mode=1
+CLIP 0x1e200 bundle= anim=a000_009999 mode=1
+CLIP 0x1e390 bundle= anim=a000_009999 mode=1
+CLIP 0x1e520 bundle= anim=a000_009999 mode=1
+CLIP 0x1e6b0 bundle= anim=a000_009999 mode=1
+CLIP 0x1e840 bundle= anim=a000_009999 mode=1
+CLIP 0x1e9d0 bundle= anim=a000_009999 mode=1
+CLIP 0x1eb60 bundle= anim=a000_009999 mode=1
+CLIP 0x1ecf0 bundle= anim=a000_009999 mode=1
+CLIP 0x1ee80 bundle= anim=a000_009500 mode=0
+CLIP 0x1f010 bundle= anim=a000_009501 mode=0
+CLIP 0x1f1a0 bundle= anim=a000_009502 mode=0
+CLIP 0x1f330 bundle= anim=a000_009503 mode=0
+CLIP 0x1f4c0 bundle= anim=a000_009700 mode=0
+CLIP 0x1f650 bundle= anim=a000_009999 mode=1
+CLIP 0x1f7e0 bundle= anim=a000_009600 mode=0
+CLIP 0x1f970 bundle= anim=a000_009999 mode=1
+BIND hkbStateMachine 0x20f10 BoundMember { member_path: "startStateId", target: Variable, index: 0, name: "IndexAiState", bit_index: -1 }
+CLIP 0x21090 bundle= anim=a000_999999 mode=1
+CLIP 0x21390 bundle= anim=a000_009999 mode=1
+CLIP 0x21510 bundle= anim=a000_000000 mode=1
+CLIP 0x21690 bundle= anim=a000_000000 mode=0
+CLIP 0x29e70 bundle= anim=a000_005203 mode=0
+CLIP 0x2a000 bundle= anim=a000_005201 mode=0
+CLIP 0x2a190 bundle= anim=a000_005202 mode=0
+CLIP 0x2ac90 bundle= anim=a000_008130 mode=0
+CLIP 0x2ae20 bundle= anim=a000_008120 mode=0
+CLIP 0x2afb0 bundle= anim=a000_008550 mode=0
+CLIP 0x2b140 bundle= anim=a000_008551 mode=0
+BIND hkbBlenderGeneratorChild 0x2ba30 BoundMember { member_path: "weight", target: Variable, index: 74, name: "BlendDamageFire", bit_index: -1 }
+BIND hkbBlenderGeneratorChild 0x2baf0 BoundMember { member_path: "weight", target: Variable, index: 68, name: "BlendDamageDir", bit_index: -1 }
+CLIP 0x2bb50 bundle= anim=a000_008121 mode=0
+CLIP 0x2bce0 bundle= anim=a000_008900 mode=0
+CLIP 0x2be70 bundle= anim=a000_008051 mode=0
+CLIP 0x2c000 bundle= anim=a000_008050 mode=0
+CLIP 0x2da80 bundle= anim=a000_001040 mode=0
+CLIP 0x2dc10 bundle= anim=a000_401040 mode=0
+CLIP 0x2dda0 bundle= anim=a000_401000 mode=0
+CLIP 0x2df30 bundle= anim=a000_007020 mode=0
+CLIP 0x2e0c0 bundle= anim=a000_007620 mode=0
+CLIP 0x2f680 bundle= anim=a000_401050 mode=0
+CLIP 0x2f810 bundle= anim=a000_501040 mode=0
+CLIP 0x2f9a0 bundle= anim=a000_500000 mode=1
+CLIP 0x30270 bundle= anim=a000_000000 mode=1
+CLIP 0x30400 bundle= anim=a000_400000 mode=1
+CLIP 0x30590 bundle= anim=a000_020160 mode=0
+CLIP 0x30720 bundle= anim=a000_020110 mode=0
+CLIP 0x335d0 bundle= anim=a000_007610 mode=1
+CLIP 0x33760 bundle= anim=a000_007010 mode=1
+CLIP 0x338f0 bundle= anim=a000_007000 mode=0
+CLIP 0x33a80 bundle= anim=a000_007600 mode=0
+BIND hkbStateMachine 0x34cc8 BoundMember { member_path: "startStateId", target: Variable, index: 75, name: "DamageDefaultState", bit_index: -1 }
+BIND hkbManualSelectorGenerator 0x35368 BoundMember { member_path: "selectedGeneratorIndex", target: Variable, index: 40, name: "IndexDeathVariation", bit_index: -1 }
+CLIP 0x3a2b0 bundle= anim=a000_003102 mode=0
+CLIP 0x3a440 bundle= anim=a000_003000 mode=0
+CLIP 0x3a5d0 bundle= anim=a000_003001 mode=0
+CLIP 0x3a760 bundle= anim=a000_003002 mode=0
+CLIP 0x3a8f0 bundle= anim=a000_003003 mode=0
+CLIP 0x3aa80 bundle= anim=a000_003004 mode=0
+CLIP 0x3ac10 bundle= anim=a000_003005 mode=0
+CLIP 0x3ada0 bundle= anim=a000_003006 mode=0
+CLIP 0x3af30 bundle= anim=a000_003008 mode=0
+CLIP 0x3b0c0 bundle= anim=a000_003010 mode=0
+CLIP 0x3b250 bundle= anim=a000_003011 mode=0
+CLIP 0x3b3e0 bundle= anim=a000_003012 mode=0
+CLIP 0x3b570 bundle= anim=a000_003013 mode=0
+CLIP 0x3b700 bundle= anim=a000_003015 mode=0
+CLIP 0x3b890 bundle= anim=a000_003016 mode=0
+CLIP 0x3ba20 bundle= anim=a000_003017 mode=0
+CLIP 0x3bbb0 bundle= anim=a000_003018 mode=0
+CLIP 0x3bd40 bundle= anim=a000_003019 mode=0
+CLIP 0x3bed0 bundle= anim=a000_003020 mode=0
+CLIP 0x3c060 bundle= anim=a000_003021 mode=0
+CLIP 0x3c1f0 bundle= anim=a000_003022 mode=0
+CLIP 0x3c380 bundle= anim=a000_003023 mode=0
+CLIP 0x3c510 bundle= anim=a000_003024 mode=0
+CLIP 0x3c6a0 bundle= anim=a000_003025 mode=0
+CLIP 0x3c830 bundle= anim=a000_003026 mode=0
+CLIP 0x3c9c0 bundle= anim=a000_003027 mode=0
+CLIP 0x3cb50 bundle= anim=a000_003040 mode=0
+CLIP 0x3cce0 bundle= anim=a000_003060 mode=0
+CLIP 0x3ce70 bundle= anim=a000_003061 mode=0
+CLIP 0x3d000 bundle= anim=a000_003062 mode=0
+CLIP 0x3d190 bundle= anim=a000_003066 mode=0
+CLIP 0x3d320 bundle= anim=a000_003067 mode=0
+CLIP 0x3d4b0 bundle= anim=a000_003068 mode=0
+CLIP 0x3d640 bundle= anim=a000_003070 mode=0
+CLIP 0x3d7d0 bundle= anim=a000_003075 mode=0
+CLIP 0x3d960 bundle= anim=a000_003080 mode=0
+CLIP 0x3daf0 bundle= anim=a000_003100 mode=0
+CLIP 0x3dc80 bundle= anim=a000_003101 mode=0
+CLIP 0x4bc20 bundle= anim=a000_008500 mode=0
+CLIP 0x4bf50 bundle= anim=a000_008501 mode=0
+CLIP 0x3de10 bundle= anim=a000_008310 mode=0
+CLIP 0x3dfa0 bundle= anim=a000_008300 mode=0
+CLIP 0x3e130 bundle= anim=a000_008301 mode=0
+CLIP 0x3e2c0 bundle= anim=a000_008320 mode=0
+CLIP 0x3e450 bundle= anim=a000_008650 mode=0
+CLIP 0x3e5e0 bundle= anim=a000_008601 mode=0
+CLIP 0x3e770 bundle= anim=a000_008600 mode=0
+CLIP 0x3e900 bundle= anim=a000_008604 mode=0
+CLIP 0x3ea90 bundle= anim=a000_008605 mode=0
+CLIP 0x3ec20 bundle= anim=a000_008704 mode=0
+CLIP 0x3edb0 bundle= anim=a000_008705 mode=0
+CLIP 0x3ef40 bundle= anim=a000_008651 mode=0
+BIND hkbManualSelectorGenerator 0x3fc10 BoundMember { member_path: "selectedGeneratorIndex", target: Variable, index: 40, name: "IndexDeathVariation", bit_index: -1 }
+CLIP 0x3fe80 bundle= anim=a000_010161 mode=1
+CLIP 0x41af0 bundle= anim=a000_021007 mode=1
+CLIP 0x41c80 bundle= anim=a000_021001 mode=1
+CLIP 0x41e10 bundle= anim=a000_021000 mode=1
+CLIP 0x41fa0 bundle= anim=a000_021002 mode=1
+CLIP 0x42130 bundle= anim=a000_021003 mode=1
+CLIP 0x422c0 bundle= anim=a000_021004 mode=1
+CLIP 0x42450 bundle= anim=a000_021005 mode=1
+CLIP 0x425e0 bundle= anim=a000_021006 mode=1
+CLIP 0x42770 bundle= anim=a000_020010 mode=0
+CLIP 0x42900 bundle= anim=a000_020000 mode=0
+CLIP 0x42a90 bundle= anim=a000_020001 mode=0
+CLIP 0x42c20 bundle= anim=a000_020002 mode=0
+CLIP 0x42db0 bundle= anim=a000_020003 mode=0
+CLIP 0x42f40 bundle= anim=a000_020004 mode=0
+CLIP 0x430d0 bundle= anim=a000_020005 mode=0
+CLIP 0x43260 bundle= anim=a000_020006 mode=0
+CLIP 0x433f0 bundle= anim=a000_020007 mode=0
+CLIP 0x43580 bundle= anim=a000_020008 mode=0
+CLIP 0x43710 bundle= anim=a000_020009 mode=0
+CLIP 0x438a0 bundle= anim=a000_405010 mode=1
+CLIP 0x43a30 bundle= anim=a000_405000 mode=1
+CLIP 0x43bc0 bundle= anim=a000_405002 mode=1
+CLIP 0x43d50 bundle= anim=a000_405001 mode=1
+CLIP 0x43ee0 bundle= anim=a000_405003 mode=1
+CLIP 0x44070 bundle= anim=a000_405012 mode=1
+CLIP 0x44200 bundle= anim=a000_405013 mode=1
+CLIP 0x44390 bundle= anim=a000_005000 mode=1
+CLIP 0x44520 bundle= anim=a000_005400 mode=0
+CLIP 0x446b0 bundle= anim=a000_005401 mode=0
+CLIP 0x44840 bundle= anim=a000_005402 mode=0
+CLIP 0x449d0 bundle= anim=a000_005403 mode=0
+CLIP 0x44b60 bundle= anim=a000_405400 mode=0
+CLIP 0x44cf0 bundle= anim=a000_405401 mode=0
+CLIP 0x44e80 bundle= anim=a000_405402 mode=0
+CLIP 0x45010 bundle= anim=a000_405403 mode=0
+CLIP 0x451a0 bundle= anim=a000_008502 mode=0
+CLIP 0x45330 bundle= anim=a000_008500 mode=0
+CLIP 0x454c0 bundle= anim=a000_008501 mode=0
+CLIP 0x45650 bundle= anim=a000_008400 mode=0
+CLIP 0x457e0 bundle= anim=a000_008401 mode=0
+CLIP 0x45970 bundle= anim=a000_008503 mode=0
+CLIP 0x45b00 bundle= anim=a000_505003 mode=1
+CLIP 0x45c90 bundle= anim=a000_505000 mode=1
+CLIP 0x45e20 bundle= anim=a000_505001 mode=1
+CLIP 0x45fb0 bundle= anim=a000_505002 mode=1
+CLIP 0x46140 bundle= anim=a000_505403 mode=0
+CLIP 0x462d0 bundle= anim=a000_505400 mode=0
+CLIP 0x46460 bundle= anim=a000_505401 mode=0
+CLIP 0x465f0 bundle= anim=a000_505402 mode=0
+BIND hkbManualSelectorGenerator 0x46a78 BoundMember { member_path: "selectedGeneratorIndex", target: Variable, index: 38, name: "IndexDamageDirection", bit_index: -1 }
+BIND hkbManualSelectorGenerator 0x46bb8 BoundMember { member_path: "selectedGeneratorIndex", target: Variable, index: 38, name: "IndexDamageDirection", bit_index: -1 }
+BIND hkbManualSelectorGenerator 0x46cf8 BoundMember { member_path: "selectedGeneratorIndex", target: Variable, index: 38, name: "IndexDamageDirection", bit_index: -1 }
+CLIP 0x47110 bundle= anim=a000_007021 mode=0
+CLIP 0x472a0 bundle= anim=a000_010001 mode=1
+CLIP 0x47430 bundle= anim=a000_012001 mode=0
+CLIP 0x475c0 bundle= anim=a000_012111 mode=0
+CLIP 0x47750 bundle= anim=a000_013111 mode=0
+CLIP 0x478e0 bundle= anim=a000_013201 mode=0
+CLIP 0x47a70 bundle= anim=a000_013411 mode=0
+CLIP 0x47c00 bundle= anim=a000_013511 mode=0
+CLIP 0x47d90 bundle= anim=a000_004100 mode=0
+CLIP 0x47f20 bundle= anim=a000_012000 mode=0
+CLIP 0x480b0 bundle= anim=a000_012100 mode=0
+CLIP 0x48240 bundle= anim=a000_012110 mode=0
+CLIP 0x483d0 bundle= anim=a000_012120 mode=0
+CLIP 0x48560 bundle= anim=a000_013100 mode=0
+CLIP 0x486f0 bundle= anim=a000_013110 mode=0
+CLIP 0x48880 bundle= anim=a000_013120 mode=0
+CLIP 0x48a10 bundle= anim=a000_013200 mode=0
+CLIP 0x48ba0 bundle= anim=a000_013400 mode=0
+CLIP 0x48d30 bundle= anim=a000_013410 mode=0
+CLIP 0x48ec0 bundle= anim=a000_013500 mode=0
+CLIP 0x49050 bundle= anim=a000_013510 mode=0
+CLIP 0x491e0 bundle= anim=a000_013800 mode=0
+CLIP 0x49370 bundle= anim=a000_009200 mode=0
+CLIP 0x49500 bundle= anim=a000_009999 mode=1
+CLIP 0x4a620 bundle= anim=a000_009999 mode=1
+CLIP 0x4a7b0 bundle= anim=a000_010000 mode=0
+CLIP 0x4a940 bundle= anim=a000_008020 mode=0
+CLIP 0x4aad0 bundle= anim=a000_008021 mode=0
+CLIP 0x4ac60 bundle= anim=a000_008022 mode=0
+CLIP 0x4adf0 bundle= anim=a000_008023 mode=0
+CLIP 0x4af80 bundle= anim=a000_008000 mode=0
+CLIP 0x4b110 bundle= anim=a000_008001 mode=0
+CLIP 0x4b2a0 bundle= anim=a000_008002 mode=0
+CLIP 0x4b430 bundle= anim=a000_008003 mode=0
+CLIP 0x4b5c0 bundle= anim=a000_008010 mode=0
+CLIP 0x4b750 bundle= anim=a000_008011 mode=0
+CLIP 0x4b8e0 bundle= anim=a000_008012 mode=0
+CLIP 0x4ba70 bundle= anim=a000_008013 mode=0
+== DIRECTION SELECTORS ==
+== CLASS COUNTS ==
+22	CustomLookAtTwistModifier
+208	CustomManualSelectorGenerator
+1	CustomPreDeleteIndexSelector
+4	CustomTransitionEffect
+1	hkRootLevelContainer
+1	hkbBehaviorGraph
+1	hkbBehaviorGraphData
+1	hkbBehaviorGraphStringData
+3	hkbBlenderGenerator
+27	hkbBlenderGeneratorChild
+1	hkbBoneIndexArray
+209	hkbClipGenerator
+1	hkbKeyframeBonesModifier
+2	hkbLayer
+1	hkbLayerGenerator
+8	hkbManualSelectorGenerator
+1	hkbModifierGenerator
+7	hkbModifierList
+5	hkbScriptGenerator
+56	hkbStateMachine
+220	hkbStateMachine::StateInfo
+60	hkbStateMachine::TransitionInfoArray
+59	hkbVariableBindingSet
+1	hkbVariableValueSet
