@@ -77,7 +77,10 @@ def put(o,fmt,*v):s.pack_into('<'+fmt,b,o+32,*v)
 put(4400,'I',len(new))
 put(280,'3I',309,2,184)
 put(296,'ff',183/60,60/183)
-put(236,'f',308/60)
+# DATA-relative hkaAnimation duration, immediately after animation type.
+assert s.unpack_from('<I',b,32+240)[0]==3
+assert abs(s.unpack_from('<f',b,32+244)[0]-380/60)<1e-6
+put(244,'f',308/60)
 put(129824+64,'f',308/60)
 pos=32+129920
 root=np.frombuffer(b,'<f4',381*4,pos).reshape(-1,4).copy()[72:]
