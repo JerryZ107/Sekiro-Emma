@@ -170,8 +170,8 @@ function ai:GetRandam_Int(a,z)
  return roll
 end
 for _,d in ipairs({0.99,1,1.01,4.49,4.5,6,30}) do
- for _,h in ipairs({0,0.499,0.5,0.999,1}) do
-  for _,v in ipairs({0,0.499,0.5,0.999,1}) do
+ for _,h in ipairs({0,0.499,0.5,0.9,0.9001,0.999,1}) do
+  for _,v in ipairs({0,0.499,0.5,0.9,0.9001,0.999,1}) do
    sides=math.min(h,v)<0.5 and 5 or 4
    for l=0,3 do
     for i=1,sides do
@@ -179,8 +179,9 @@ for _,d in ipairs({0.99,1,1.01,4.49,4.5,6,30}) do
      drawCount=0
      local result=Goal.Update(Goal,ai,ai)
      local eligible=d>1 and l==0
-     assert(drawCount==(eligible and 1 or 0))
-     if eligible and i>1 then
+     local random=eligible and math.min(h,v)<=0.9
+     assert(drawCount==(random and 1 or 0))
+     if random and i>1 then
       assert(result==10 and clears==1) checkBreath()
      else assert(result==11 and clears==0 and table.getn(actions)==0) end
      checks=checks+1

@@ -286,7 +286,8 @@ function Update(self,ai,goal)
        and ai:GetNumber(740098)==1 then
         local hp,sp=ai:GetHpRate(TARGET_SELF),ai:GetSpRate(TARGET_SELF)
         local sides=(hp<0.5 or sp<0.5) and 5 or 4
-        if ai:GetRandam_Int(1,sides)~=1 then
+        local roll=hp>0.9 and sp>0.9 and 1 or ai:GetRandam_Int(1,sides)
+        if roll~=1 then
             ai:GetNumber(740083)
             goal:ClearSubGoal()
             ai:GetNumber(743040)

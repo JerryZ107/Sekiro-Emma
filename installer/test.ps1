@@ -1,0 +1,262 @@
+param([string]$PreviousAi)
+$ErrorActionPreference='Stop'
+$setup="$PSScriptRoot/Emma-Setup.exe"
+$repo=(Resolve-Path "$PSScriptRoot/..").Path
+$env:PATH="$repo;$env:PATH"
+Add-Type -Path 'D:/game/mod/sekiro-bi-fork/tools.must-gitignore/Yabber 1.3.1/lib/SoulsFormats.dll'
+$box=Join-Path ([IO.Path]::GetTempPath()) ("Emma-"+[guid]::NewGuid().ToString("N"))
+New-Item "$box/other/script","$box/other/chr" -Type Directory | Out-Null
+function RunSetup($mode,$code=0,$backup="") {
+    $p=Start-Process $setup -ArgumentList "$mode ""$box"" $backup" -NoNewWindow -PassThru -Wait -RedirectStandardError "$box/error.log" -RedirectStandardOutput "$box/out.log"
+    if ($p.ExitCode -and $p.ExitCode -ne $code) { Get-Content "$box/error.log" }
+    if ($p.ExitCode -ne $code) { throw "$mode returned $($p.ExitCode)" }
+}
+function Hash($file) { (Get-FileHash $file).Hash }
+function Assert($condition,$message) { if (!$condition) { throw $message } }
+function ChangeEntry($path,$name) {
+    $b=[SoulsFormats.BND4]::Read($path)
+    $f=@($b.Files | Where-Object Name -like "*\$name")
+    Assert ($f.Count -eq 1) $name
+    $f[0].Bytes=[byte[]](1,2,3,4)
+    $b.Write($path)
+}
+$ai="$box/other/script/aicommon.luabnd.dcx"
+$ani="$box/other/chr/c7400.anibnd.dcx"
+$dll="$box/dinput8_Emma.dll"
+try {
+    New-Item "$box/sekiro.exe" -Type File | Out-Null
+    Copy-Item "$repo/oo2core_6_win64.dll" $box
+    RunSetup install
+    Assert ((Hash "$box/dinput8.dll") -eq (Hash 'D:/game/mod/sekiro-bi-fork/third_party/modengine/dinput8_modengine.dll')) 'standalone engine'
+    Assert ((Get-Content "$box/modengine.ini" -Raw).Contains('dinput8_Emma.dll')) 'standalone chain'
+    Assert (!(Test-Path "$box/Emma-backups/history")) 'no backup manager history'
+    RunSetup restore 1
+    RunSetup purge 1
+    RunSetup uninstall
+    Assert (!(Test-Path "$box/dinput8.dll") -and !(Test-Path "$box/modengine.ini")) 'standalone removal'
+    Assert (!(Test-Path "$box/mods") -and !(Test-Path "$box/Emma-data")) 'created empty directories removed'
+    $pending="$box/Emma-backups/pending.xml"
+    $staged="$box/dinput8.dll"
+    Copy-Item "$repo/nativefinish/dinput8_Emma.dll" $staged
+    '<batch><file path="dinput8.dll" before="-" after="{0}" /></batch>' -f (Hash $staged) | Set-Content $pending -Encoding utf8
+    RunSetup check 1
+    Assert (Test-Path $staged) 'check should not recover'
+    RunSetup recover
+    Assert (!(Test-Path $staged) -and !(Test-Path $pending)) 'recover interrupted install'
+    $foreign="$box/otherPlugin.dll"
+    Copy-Item "$repo/nativefinish/dinput8_Emma.dll" $foreign
+    Copy-Item "$repo/oo2core_6_win64.dll" "$box/dinput8.dll"
+    $proxyHash=Hash "$box/dinput8.dll"
+    '[misc]', 'chainDInput8DLLPath="\otherPlugin.dll"' | Set-Content "$box/modengine.ini"
+    $originalIni=Hash "$box/modengine.ini"
+    RunSetup install
+    RunSetup install
+    Assert ((Hash "$box/Emma-data/previous.dll") -eq $proxyHash) 'previous loader'
+    Assert ((Get-Content "$box/Emma-data/chain.txt" -Encoding Unicode).Count -eq 2) 'preserve both chains'
+    RunSetup uninstall
+    Assert ((Hash "$box/dinput8.dll") -eq $proxyHash -and (Hash "$box/modengine.ini") -eq $originalIni) 'loader rollback'
+    Remove-Item -LiteralPath "$box/dinput8.dll"
+    $ini="[misc]`nchainDInput8DLLPath=`"`"`n[files]`nuseModOverrideDirectory=0`nmodOverrideDirectory=`"\中文目录`""
+    $ini | Set-Content "$box/modengine.ini" -Encoding utf8
+    RunSetup install
+    Assert (Test-Path "$box/中文目录/chr/c7400.anibnd.dcx") 'Chinese UTF-8 path'
+    Add-Content "$box/modengine.ini" '; keep this'
+    RunSetup uninstall
+    $result=Get-Content "$box/modengine.ini" -Raw
+    Assert ($result.Contains('useModOverrideDirectory=0') -and $result.Contains('; keep this') -and !$result.Contains('dinput8_Emma.dll')) 'ini reverse edit'
+    "useModOverrideDirectory=1`nmodOverrideDirectory=""\other""" | Set-Content "$box/modengine.ini"
+    RunSetup check
+    Assert (!(Test-Path "$box/Emma-data/install.xml")) 'check wrote data'
+    RunSetup install
+    ChangeEntry $ani a000_003061.hkx
+    RunSetup uninstall
+    $retained=[SoulsFormats.BND4]::Read($ani)
+    Assert ($retained.Files.Count -eq 161 -and ($retained.Files | Where-Object Name -like '*\a000_003061.hkx').Bytes.Length -eq 4) 'created bundle undo'
+    Remove-Item -LiteralPath $ani
+    RunSetup install
+    $maps='m11_01_00_00.luabnd.dcx','m11_02_00_00.luabnd.dcx'
+    foreach ($map in $maps) {
+        $installed=[SoulsFormats.BND4]::Read("$box/other/script/$map")
+        $stock=[SoulsFormats.BND4]::Read("$repo/script/$map")
+        Assert ($installed.Files.Count -eq $stock.Files.Count) "map count $map"
+        for ($i=0;$i -lt $stock.Files.Count;$i++) {
+            $src=$stock.Files[$i]
+            $dst=$installed.Files[$i]
+            $leaf=[IO.Path]::GetFileName($src.Name)
+            $expected=$src.Bytes
+            if ($leaf -like '740000_*') { $expected=[IO.File]::ReadAllBytes("$PSScriptRoot/payload/$leaf.new") }
+            Assert ($src.ID -eq $dst.ID -and $src.Name -eq $dst.Name -and $src.Flags -eq $dst.Flags -and [Linq.Enumerable]::SequenceEqual[byte]($expected,$dst.Bytes)) "map contents $map $leaf"
+        }
+    }
+    $one=Get-Item $ai
+    Assert ([SoulsFormats.BND4]::Read($ai).Files.Count -eq 108) 'vanilla AI'
+    RunSetup install
+    Assert ((Get-Item $ai).LastWriteTimeUtc -eq $one.LastWriteTimeUtc) 'repeat write'
+    function Measure-Startup {
+        $time=[Diagnostics.Stopwatch]::StartNew()
+        $worker=Start-Process "$box/Emma-data/Emma.exe" -ArgumentList startup -PassThru -WindowStyle Hidden
+        if (!$worker.WaitForExit(10000)) { $worker.Kill(); throw 'startup timeout' }
+        Assert ($worker.ExitCode -eq 0) 'startup check'
+        $time.ElapsedMilliseconds
+    }
+    $cold=Measure-Startup
+    $stamp=Hash "$box/Emma-data/startup.cache"
+    $warm=Measure-Startup
+    "Startup helper cold $cold ms, cached $warm ms"
+    Assert ((Hash "$box/Emma-data/startup.cache") -eq $stamp) 'repeat stamp'
+    (Get-Item $ai).LastWriteTimeUtc=[DateTime]::UtcNow.AddMinutes(-3)
+    Measure-Startup | Out-Null
+    Assert ((Hash "$box/Emma-data/startup.cache") -ne $stamp) 'cache invalidation'
+    RunSetup uninstall
+    foreach ($path in $ai,$ani,$dll,"$box/Emma-data/Emma.exe") {
+        Assert (!(Test-Path $path)) "uninstall residue $path"
+    }
+
+    foreach ($map in $maps) {
+        $path="$box/other/script/$map"
+        Assert (!(Test-Path $path)) "map uninstall $map"
+        $stub=[SoulsFormats.BND4]::Read("$repo/script/$map")
+        $stub.Files.RemoveAll([Predicate[SoulsFormats.BinderFile]]{param($f) $f.Name -like '*.lua'}) | Out-Null
+        $stub.Write($path,[SoulsFormats.DCX+Type]::SekiroDFLT)
+    }
+    $stubs=@($maps | ForEach-Object {Hash "$box/other/script/$_"})
+    RunSetup install
+    RunSetup uninstall
+    for ($i=0;$i -lt $maps.Count;$i++) {
+        $path="$box/other/script/$($maps[$i])"
+        Assert ((Hash $path) -eq $stubs[$i]) 'centralized map changed'
+        Remove-Item -LiteralPath $path
+    }
+    # Change an event parameter in an unrelated action before and after install.
+    function Set-ActionByte([string]$file,[long]$id,[byte]$marker) {
+        $pkg=[SoulsFormats.BND4]::Read($file)
+        $data=($pkg.Files | Where-Object Name -like '*\c7400.tae').Bytes
+        $table=[BitConverter]::ToInt32($data,88)
+        $count=[BitConverter]::ToInt32($data,84)
+        for ($i=0;$i -lt $count;$i++) {
+            $row=$table+16*$i
+            if ([BitConverter]::ToInt64($data,$row) -ne $id) {continue}
+            $descriptor=[BitConverter]::ToInt32($data,$row+8)
+            $events=[BitConverter]::ToInt32($data,$descriptor)
+            $payload=[BitConverter]::ToInt32($data,$events+16)
+            $data[$payload+16]=$marker
+            $pkg.Write($file)
+            return
+        }
+        throw "Missing action $id"
+    }
+    Copy-Item "$repo/chr/c7400.anibnd.dcx" $ani
+    Set-ActionByte $ani 505403 211
+    RunSetup install
+    $installed=[SoulsFormats.BND4]::Read($ani)
+    $tae=($installed.Files | Where-Object Name -like '*\c7400.tae').Bytes
+    Assert ($tae.Length -eq 486624) 'TAE merge'
+    Set-ActionByte $ani 505403 212
+    RunSetup uninstall
+    $expected="$box/expected.dcx"
+    Copy-Item "$repo/chr/c7400.anibnd.dcx" $expected
+    Set-ActionByte $expected 505403 212
+    $expectedTae=([SoulsFormats.BND4]::Read($expected).Files | Where-Object Name -like '*\c7400.tae').Bytes
+    $actualTae=([SoulsFormats.BND4]::Read($ani).Files | Where-Object Name -like '*\c7400.tae').Bytes
+    Assert ([Linq.Enumerable]::SequenceEqual[byte]($actualTae,$expectedTae)) 'TAE undo preserves foreign action'
+    Set-ActionByte $ani 3040 219
+    RunSetup check 1
+    Assert ((Get-Content "$box/error.log" -Raw).Contains('3040')) 'action conflict detail'
+    Copy-Item "$repo/original.dcx" $ai
+    Copy-Item "$repo/chr/c7400.anibnd.dcx" $ani
+    ChangeEntry $ai goal_list.lua
+    $first=Hash $ai
+    $second=Hash $ani
+    Copy-Item "$repo/nativefinish/dinput8_Emma.dll" $dll
+    $lock=[IO.File]::Open($dll,'Open','Read','Read')
+    try { RunSetup install 1 } finally { $lock.Dispose() }
+    Assert ((Hash $ai) -eq $first -and (Hash $ani) -eq $second -and !(Test-Path "$box/Emma-data/Emma.exe")) 'rollback'
+    Assert (!(Test-Path "$box/Emma-data")) 'rollback folder residue'
+    Remove-Item -LiteralPath $dll
+    RunSetup install
+    Assert (([SoulsFormats.BND4]::Read($ai).Files | Where-Object Name -like '*\goal_list.lua').Bytes.Length -eq 4) 'merge preservation'
+    Assert ([SoulsFormats.BND4]::Read($ani).Compression -eq 'SekiroDFLT') 'compression'
+    RunSetup uninstall
+    Assert ((Hash $ai) -eq $first -and (Hash $ani) -eq $second) 'restore original'
+    RunSetup install
+    ChangeEntry $ai common_battle_func.lua
+    RunSetup uninstall
+    $restored=[SoulsFormats.BND4]::Read($ai)
+    Assert (($restored.Files | Where-Object Name -like '*\common_battle_func.lua').Bytes.Length -eq 4) 'uninstall preservation'
+    Assert (($restored.Files | Where-Object Name -like '*\740000_battle.lua').Bytes.Length -eq 38259) 'undo AI'
+
+    RunSetup install
+    Copy-Item "$repo/original.dcx" $ai -Force
+    ChangeEntry $ai common_battle_func.lua
+    $replacement=Hash $ai
+    RunSetup install
+    RunSetup uninstall
+    Assert ((Hash $ai) -eq $replacement) 'replaced mod baseline'
+
+    RunSetup install
+    ChangeEntry $ai goal_list.lua
+    $partial=[SoulsFormats.BND4]::Read($ai)
+    $partial.Files.Remove(($partial.Files | Where-Object Name -like '*\740000_logic.lua')) | Out-Null
+    $partial.Write($ai)
+    RunSetup install
+    RunSetup uninstall
+    Assert (([SoulsFormats.BND4]::Read($ai).Files | Where-Object Name -like '*\goal_list.lua').Bytes.Length -eq 4) 'partial remerge'
+
+    Assert (!([SoulsFormats.BND4]::Read($ai).Files | Where-Object Name -like '*\740000_logic.lua')) 'removed logic stays absent'
+    Copy-Item "$repo/nativefinish/ani.dcx" $ani -Force
+    ChangeEntry $ani c7400.tae
+    $conflict=Hash $ani
+    $base=Hash $ai
+    RunSetup install 1
+    Assert ((Hash $ai) -eq $base -and (Hash $ani) -eq $conflict -and !(Test-Path $dll)) 'partial publication'
+    Copy-Item "$repo/route60/ai.dcx" $ai -Force
+    Copy-Item "$repo/nativefinish/ani.dcx" $ani -Force
+    Copy-Item "$repo/nativefinish/dinput8_Emma.dll" $dll
+    if ($PreviousAi) {
+        Copy-Item -LiteralPath $PreviousAi -Destination $ai -Force
+        $prior=Hash $ai
+        RunSetup install
+        $merged=[SoulsFormats.BND4]::Read($ai)
+        $previous=[SoulsFormats.BND4]::Read((Resolve-Path $PreviousAi).Path)
+        Assert ($merged.Files.Count -eq $previous.Files.Count) 'route60 entry count'
+        $changed=0
+        for ($i=0;$i -lt $merged.Files.Count;$i++) {
+            $file=$merged.Files[$i]
+            $original=$previous.Files[$i]
+            Assert ($file.ID -eq $original.ID -and $file.Name -eq $original.Name) 'route60 metadata'
+            $expected=$original.Bytes
+            if ($file.Name -like '*\740000_battle.lua') {
+                $expected=[IO.File]::ReadAllBytes("$repo/route60/ai.lua")
+                $changed++
+            }
+            Assert ([Linq.Enumerable]::SequenceEqual[byte]($file.Bytes,$expected)) $file.Name
+        }
+        Assert ($changed -eq 1) 'route60 upgrade'
+        RunSetup uninstall
+        Assert (([SoulsFormats.BND4]::Read($ai).Files | Where-Object Name -like '*\740000_battle.lua').Bytes.Length -eq 38259) 'route60 cleanup'
+        Copy-Item "$repo/route60/ai.dcx" $ai -Force
+    }
+    RunSetup install
+    Assert ((Hash $ai) -eq (Hash "$repo/route60/ai.dcx")) 'preinstalled AI'
+    RunSetup uninstall
+    Assert (!(Test-Path $dll)) 'legacy dll removed in one step'
+    Assert ((Test-Path "$box/other/script") -and (Test-Path "$box/other/chr")) 'existing directories preserved'
+    $cleanAi=[SoulsFormats.BND4]::Read($ai)
+    Assert (($cleanAi.Files | Where-Object Name -like '*\740000_battle.lua').Bytes.Length -eq 38259) 'manual AI restored'
+    RunSetup uninstall
+    Copy-Item "$repo/nativefinish/dinput8_Emma.dll" $dll
+    RunSetup uninstall
+    Assert (!(Test-Path $dll)) 'manual uninstall without journal'
+    RunSetup install
+    RunSetup uninstall
+    Assert (!(Test-Path $dll) -and !(Test-Path "$box/Emma-data")) 'purge with journal'
+    Set-Content -LiteralPath $dll -Value 'not an Emma DLL'
+    $unknown=Hash $dll
+    RunSetup uninstall 1
+    Assert ((Hash $dll) -eq $unknown) 'preserve unknown DLL'
+    'Emma setup tests passed'
+} finally {
+    if ((Split-Path $box -Leaf) -match '^Emma-[0-9a-f]{32}$' -and (Split-Path $box) -eq [IO.Path]::GetTempPath().TrimEnd('\')) {
+        Remove-Item -LiteralPath $box -Recurse -Force
+    }
+}

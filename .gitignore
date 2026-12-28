@@ -4,6 +4,8 @@
 *.pdb
 __pycache__/
 sample.csv
+/installer/payload/
+/installer/Emma-Setup.exe
 test.exe
 luac.out
 

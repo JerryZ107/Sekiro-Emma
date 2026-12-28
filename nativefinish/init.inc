@@ -12,7 +12,13 @@ using Dispatch=Ptr(*)(Ptr,Cursor*);
 static Dispatch normal0,extra0;
 static Ptr normal(Ptr ctx,Cursor* c){inspectEvent(c);return normal0(ctx,c);}
 static Ptr extra(Ptr ctx,Cursor* c){inspectEvent(c);return extra0(ctx,c);}
+#ifdef EMMA_SETUP
+#include "startup.inc"
+#endif
 static DWORD WINAPI init(void*){
+#ifdef EMMA_SETUP
+ if(!checkResources())return 0;
+#endif
  QueryPerformanceFrequency(&freq); QueryPerformanceCounter(&startQ);
  wchar_t path[MAX_PATH]={};
  if(GetModuleFileNameW(nullptr,path,MAX_PATH)>=MAX_PATH-24)return 0;

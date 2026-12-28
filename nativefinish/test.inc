@@ -25,6 +25,25 @@ static void traceTest(){
  setHP((Ptr)data.data(),900);
  tick(8000,0,.0167f,.7f,(Ptr)actor.data());
  assert(previousHP==900 && !lost && count>=10);
+ std::vector<unsigned char> pb(0x100),pd(0x200);
+ *(Ptr*)(player.data()+0x1ff8)=(Ptr)pb.data();
+ *(Ptr*)(pb.data()+0x18)=(Ptr)pd.data();
+ *(int*)(pd.data()+0x130)=*(int*)(pd.data()+0x134)=700;
+ int params[]={0,0,71};
+ Cursor blade={1,0,params,.667f,.767f,1,0};
+ currentActor=2;currentAnim=3019;inspectEvent(&blade);
+ assert(sampledHP==700 && strstr(lines[count-2],"EMMA_ATTACK,id=3019;judge=71;"));
+ currentActor=1;currentAnim=190000;
+ int effect=110125;
+ Cursor status={67,0,&effect,0,2,1,0};inspectEvent(&status);
+ assert(strstr(lines[count-1],"WOLF_BREAK_TAE"));
+ setHP((Ptr)pd.data(),700);assert(strstr(lines[count-1],"loss=0"));
+ setHP((Ptr)pd.data(),540);assert(strstr(lines[count-1],"loss=160"));
+ currentAnim=191000;status.type=950;status.params=nullptr;inspectEvent(&status);
+ assert(strstr(lines[count-1],"WOLF_PROTECT_TAE"));
+ vitals("frame",191000);assert(sampledHP==540 && previousHP==900);
+ currentActor=0;emmaData=0;
+ puts("Emma judge 71, collapse, protection, zero and nonzero HP writes passed");
  drain();fclose(logfile);
 }
 static void chainTest(){
@@ -209,8 +228,8 @@ static void recoveryTest(){
    hp+=x.hp;sp+=x.sp;
    bool finished=i*30>=89*fps;
    int early=(std::min)(2,i/fps);
-   assert(hp==8971*(finished?20:early*5)/100 && sp==1377*10*early/100);
-   if(finished)assert(x.sp==0);
+   assert(hp==8971*(finished?20:early*5)/100 && sp==1377*10*early/100+(finished?1377*15/100:0));
+   if(finished)assert(x.sp==(i*30==89*fps?1377*15/100:0));
    if(i*30==89*fps)assert(x.hp==897);
    assert(!r.advance(3040,a,b,i*1000/fps,8971,1377).hp);
    if(!finished)assert(r.pulses==15);
@@ -224,13 +243,16 @@ static void recoveryTest(){
    assert(!r.advance(41010,0,.01f,3000+10*i,8971,1377).hp);
    hp+=x.hp;sp+=x.sp;
   }
-  assert(hp==8971*20/100+8971*15/100 && sp==1377*20/100+1377*15/100);
+  assert(hp==8971*20/100+8971*15/100 && sp==1377*20/100+2*(1377*15/100));
  }
  Recovery r;
  assert(r.advance(3040,0,1,1000,1000,500).hp==50);
  assert(!r.advance(8010,0,.1f,1100,1000,500).hp && r.pulses==15);
  r.advance(3040,0,2.99999f,4200,1000,500);
  assert(!r.pulses && r.paid==3);
+ Recovery skipped;
+ assert(skipped.advance(3040,0,3,3000,1000,500).sp==175);
+ assert(!skipped.advance(3040,2.97f,3,3016,1000,500).sp);
  for(int i=1;i<=10;i++)r.advance(3040,(i-1)*.1f,i*.1f,4200+i*100,1000,500);
  assert(r.paid==1 && r.elapsed==1000 && !r.pulses);
  r.advance(3040,1,3,5300,1000,500);

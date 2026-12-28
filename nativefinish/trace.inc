@@ -80,6 +80,7 @@ static int identify(Ptr chr,int id,Ptr &data,int &hp,int &maxhp){
   return 2;
  }__except(EXCEPTION_EXECUTE_HANDLER){return 0;}
 }
+#include "settlement.inc"
 static void health(int hp,int maxhp,const char* src){
  int old=previousHP.exchange(hp);
  if(old!=hp)record("HP,source=%s;old=%d;new=%d;max=%d",src,old,hp,maxhp);
@@ -113,6 +114,7 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
  currentActor=who;currentAnim=id;saw8=false;
  if(who==1 && b>a && emmaData.load()){
   auto now=GetTickCount64();
+  vitals("frame",id);
   observeWolf(id,now);
   if(a<.001f && id>=50300000 && id<50400000)wolfWindup=now;
   if(a<.001f && ((id>=50300000&&id<=50300111)||(id>=50301000&&id<=50302111)||
@@ -143,9 +145,14 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
  currentActor=parent;currentAnim=oldAnim;saw8=old8;
 }
 static void setHP(Ptr data,int value){
+ bool wolf=data && emmaData.load() && data==playerModule();
  bool match=data && data==emmaData.load();
- int before=match?at<int>(data+0x130):0;
+ int before=(match||wolf)?at<int>(data+0x130):0;
  set0(data,value);
+ if(wolf && data==playerModule()){
+  int after=at<int>(data+0x130);
+  record("WOLF_WRITE,old=%d;requested=%d;new=%d;loss=%d",before,value,after,before-after);
+ }
  if(match){
   int now=at<int>(data+0x130);
   if(before!=now)record("HP_WRITE,old=%d;new=%d;requested=%d",before,now,value);
@@ -165,6 +172,7 @@ static float number(Ptr ai,int key){
   auto now=GetTickCount64();
   bool first=key!=740072 && !chain.collapsed;
   chain.collapsed=key!=740072;
+  if(first)record("WOLF_BREAK,key=%d",key);
   if(first)forceBreath(4,now,key==740070);
   ReleaseSRWLockExclusive(&chainLock);
   return first && now>breathUntil.load()?1.f:0.f;
@@ -262,6 +270,7 @@ static float number(Ptr ai,int key){
 static void inspectEvent(Cursor* c){
  __try{
   if(!c||!currentActor)return;
+  if(emmaData.load())settlementEvent(c);
   if(currentActor==2 && c->type==0 && c->params && *(int*)c->params==8){
    saw8=true;
    record("EVENT8,id=%d;a=%.5f;b=%.5f;begin=%d;end=%d",currentAnim,c->from,c->to,int(c->begin),int(c->finish));

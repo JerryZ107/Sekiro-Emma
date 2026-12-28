@@ -113,7 +113,7 @@ struct Chain {
 static Chain chain;
 static SRWLOCK chainLock=SRWLOCK_INIT;
 
-// The last FX frame also fires native 300200. Only the first two stages add SP here.
+// Pay posture alongside HP on each FX frame. Native 300200 is outside the clip.
 struct Gain { int hp=0,sp=0; };
 struct Recovery {
  ULONGLONG last=0,elapsed=0;
@@ -131,7 +131,10 @@ struct Recovery {
    previous=b;
    while(paid<3 && b+.00002f>=(paid==2?89.f/30:paid+1.f)){
     ++paid;
-    if(paid==3)gain.hp+=part(hpCap,10,2);
+    if(paid==3){
+     gain.hp+=part(hpCap,10,2);
+     gain.sp+=part(spCap,15,1);
+    }
     else {
      gain.hp+=part(hpCap,5,paid);
      gain.sp+=part(spCap,10,paid);
