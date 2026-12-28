@@ -185,8 +185,8 @@ static float number(Ptr ai,int key){
   bool draw=isSheath(chain.source);
   bool selected=false;
   if(key==740089){
-   // A chosen sheath breath owns the transition until the next animation.
-   if(draw)chain.switched=true;
+   // Consume the breath roll, but a fresh attack may preempt it until 3040 starts.
+   if(draw)chain.stage=-1;
   }else if(draw && !pendingBreath.reason){
    selected=chain.route(GetTickCount64(),wolfStrike.load(),key==740088,wolfWindup.load());
    if(selected){

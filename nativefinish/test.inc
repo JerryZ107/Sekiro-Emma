@@ -49,20 +49,32 @@ static void chainTest(){
  assert(!interrupted.takeFollow(231));
  puts("follow timing and cancellation passed");
  for(int id:{3060,3080}){
-  int first=id==3060?50:46,end=id==3060?66:61;
+  float point=(id==3060?54.f:50.f)/30;
   for(int fps:{30,60,90,120}){
    for(int i=1;i<fps*3;i++){
     Chain x;
     x.frame(id,(i-1.f)/fps,float(i)/fps,2000);
-    bool open=i*30>=first*fps && i*30<end*fps;
-    assert(!x.route(2001,2001,true,1990));
+    bool open=i*5>=4*fps && i<2*fps;
+    Chain interrupt=x;
+    assert(interrupt.route(2001,0,true,1990)==open);
+    assert(!interrupt.route(2002,2002,false));
     assert(!x.route(2001,1990,false));
     assert(!x.route(2001,0,false));
-    assert(x.route(2001,2001,false,2001)==open);
+    assert(x.route(2001,2001,false,1990)==open);
     assert(!x.route(2002,2002,true,2002));
    }
   }
-  float point=(first+4)/30.f;
+  Chain boundary;
+  boundary.frame(id,.76f,.79f,1000);
+  assert(!boundary.route(1000,1000,true));
+  boundary.frame(id,.79f,.8f,1010);
+  assert(!boundary.route(1011,1000,false)); // no buffered strike from before 0.8
+  Chain fresh=boundary;
+  assert(fresh.route(1011,1011,false));
+  boundary.frame(id,1.98f,1.99f,2200);
+  assert(boundary.opening==1010);
+  boundary.frame(id,1.99f,2.f,2210);
+  assert(!boundary.route(2211,2211,true) && !boundary.route(2211,2211,false));
   chain={};wolfWindup=wolfStrike=0;
   auto t=GetTickCount64();
   chain.frame(id,point-.06f,point-.02f,t);
@@ -72,7 +84,7 @@ static void chainTest(){
   assert(chain.read(t)==-1);
   chain={};chain.frame(id,point-.02f,point+.01f,t);
   assert(chain.read(t)==3080 && chain.read(t+301)==0);
-  number(1,740089);assert(!number(1,740088));
+  number(1,740089);assert(number(1,740088)==1 && !number(1,740088));
   chain={};chain.frame(id,point-.02f,point+.01f,t);
   assert(number(1,740088)==1 && chain.read(t)==-1);
   chain={};wolfWindup=wolfStrike=0;
@@ -88,7 +100,8 @@ static void chainTest(){
  chain.frame(3080,1.66f,1.68f,GetTickCount64());
  assert(chain.read(GetTickCount64())==-1);
  chain={};chain.frame(3080,1.66f,1.68f,GetTickCount64());
- number(1,740089);assert(!number(1,740088));
+ number(1,740089);assert(number(1,740088)==1 && !number(1,740088));
+ chain.frame(3040,0,.016f,GetTickCount64());assert(!number(1,740088));
  chain={};chain.frame(3060,1.7f,1.72f,GetTickCount64());
  chain.frame(8010,0,.01f,GetTickCount64());assert(!number(1,740088));
  chain={};

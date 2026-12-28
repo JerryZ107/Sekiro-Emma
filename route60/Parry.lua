@@ -17,7 +17,7 @@ function Parry(ai, goal, rate, back)
     if rate==nil then rate=50 end
     if back==nil then back=0 end
     local original
-    if ai:IsInsideTarget(TARGET_ENE_0,AI_DIR_TYPE_F,90) and ai:IsInsideTargetEx(TARGET_ENE_0,TARGET_SELF,AI_DIR_TYPE_F,180,reach) then
+    if dist<=reach then
         if rush then original=3100
         elseif special then
             if ai:IsTargetGuard(TARGET_SELF) and ReturnKengekiSpecialEffect(ai)==false then ai:GetNumber(740003) return false end
@@ -40,7 +40,7 @@ function Parry(ai, goal, rate, back)
             return true
         elseif r2<=Get_ConsecutiveGuardCount(ai)*rate then original=3102
         else original=3100 end
-    elseif ai:IsInsideTargetEx(TARGET_ENE_0,TARGET_SELF,AI_DIR_TYPE_F,90,reach+1) and r3<=back then
+    elseif dist<=reach+1 and r3<=back then
         goal:ClearSubGoal()
         ai:GetNumber(750000+5201)
         goal:AddSubGoal(GOAL_COMMON_SpinStep,1,5201,TARGET_ENE_0,0,AI_DIR_TYPE_B,0)
@@ -103,14 +103,16 @@ function Interrupt(self,ai,goal)
         end
         return true
     end
-    if ai:IsInterupt(INTERUPT_ParryTiming) then
-        ai:GetNumber(740093)
-        if ai:GetNumber(740088)==1 then
-            goal:ClearSubGoal()
-            ai:GetNumber(743019)
-            goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3019,TARGET_ENE_0,9999,0,0)
-            return true
-        end
+    local parry=ai:IsInterupt(INTERUPT_ParryTiming)
+    if parry then ai:GetNumber(740093) end
+    if (parry or ai:IsInterupt(INTERUPT_Damaged) or ai:IsInterupt(INTERUPT_ShootImpact))
+       and ai:GetNumber(740088)==1 then
+        goal:ClearSubGoal()
+        ai:GetNumber(743019)
+        goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3019,TARGET_ENE_0,9999,0,0)
+        return true
+    end
+    if parry then
         if ai:GetNumber(740092)==1 then
             ai:AddObserveSpecialEffectAttribute(TARGET_SELF,5025)
             goal:ClearSubGoal()
@@ -138,7 +140,7 @@ function Interrupt(self,ai,goal)
         if stage==-1 then return false end
         if stage==3080 then
             -- A fresh attack at the breath decision takes priority.
-            if ai:IsInsideTargetEx(TARGET_ENE_0,TARGET_SELF,AI_DIR_TYPE_F,180,6) and ai:GetNumber(740087)==1 then
+            if ai:GetDist(TARGET_ENE_0)<=6 and ai:GetNumber(740087)==1 then
                 goal:ClearSubGoal()
                 ai:GetNumber(743019)
                 goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3019,TARGET_ENE_0,9999,0,0)
@@ -263,7 +265,7 @@ function Update(self,ai,goal)
         end
         return Update_Default_NoSubGoal(self,ai,goal)
     end
-    if ai:IsInsideTargetEx(TARGET_ENE_0,TARGET_SELF,AI_DIR_TYPE_F,180,6) then
+    if ai:GetDist(TARGET_ENE_0)<=6 then
         if ai:GetNumber(740087)==1 then
             goal:ClearSubGoal()
             ai:GetNumber(743019)

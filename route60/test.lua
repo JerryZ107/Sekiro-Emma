@@ -15,7 +15,7 @@ local chosen,queued,actions
 GOAL_COMMON_ComboRepeat=4
 function ai:GetNumber(n) if n>=743000 and n<744000 then queued=true end if n>=750000 then chosen=n-750000 end return 0 end
 local effects,roll,pick,ok,inside,guard,count,action,clears
-function ai:GetDist() return 1 end
+function ai:GetDist() return inside and 1 or 3 end
 function GetDist_Parry() return 2 end
 function ai:GetRandam_Int(a,z) if z==10 then return pick end return roll end
 function ai:HasSpecialEffectId(t,id) return effects[id] or false end
@@ -97,9 +97,10 @@ do
  print("150 horizontal attack cases passed: 60/20/20, no side step or follow-up")
 end
 local stage,sp,hp,distance,ladder
-hp=1 distance=4
+hp=1 distance=1
 function ai:GetHpRate() return hp end
 function ai:GetDist() return distance end
+
 INTERUPT_ActivateSpecialEffect=1
 function ai:IsInterupt(id) return id==1 end
 function ai:GetSpecialEffectActivateInterruptType() return 5025 end
@@ -124,6 +125,7 @@ for _,dir in ipairs({5,6}) do
  end
  assert(counts[3061]==350 and counts[3080]==150 and counts[3027]==200)
 end
+distance=4
 for _,s in ipairs({0,3061,3067,3080,5201,5202,5203,5204}) do
  for _,v in ipairs({0,0.499,0.5,0.501,1}) do
   for i=1,100 do
@@ -248,6 +250,15 @@ event=3 breathing=1 ok=true actions={} distance=1
 effects={[9]=true}
 function GetDist_Parry() return 2 end
 assert(Goal.Interrupt(Goal,ai,ai) and actions[1][3]==3100)
+inside=false
+for _,d in ipairs({1,2,2.01,3,3.01}) do
+ distance=d actions={} clears=0
+ new(ai,ai,50,100)
+ if d<=2 then assert(actions[1][3]==3100)
+ elseif d<=3 then assert(actions[1][3]==5201)
+ else assert(clears==0) end
+end
+inside=true distance=1
 print("five equal branches, 13500 native break/item/sheath checks, cooldown and breath defense passed")
 GOAL_COMMON_Wait=8
 local active=0
@@ -278,9 +289,9 @@ distance=1 inside=true busy=true
 for _,key in ipairs({740091,740092}) do
  ready=key actions={} clears=0 event=3
  if key==740091 then
-  inside=false
+  inside=false distance=6.01
   assert(Goal.Update(Goal,ai,ai)==11 and clears==0 and ready==key)
-  inside=true
+  distance=6
   assert(Goal.Update(Goal,ai,ai)==10)
  else assert(Goal.Interrupt(Goal,ai,ai)) end
  assert(clears==1 and table.getn(actions)==1 and actions[1][3]==3075 and actions[1][1]==3)
@@ -337,19 +348,19 @@ for reason=1,5 do
 end
 print("pending retry, replan and no duplicate after start passed")
 
-for _,key in ipairs({740087,740088,740090}) do
- actions={} clears=0 distance=4 inside=true busy=true hp=0.2 sp=0.2
- event=key==740088 and 3 or 1 effect=5025
+for _,key in ipairs({740087,740088,740090,4,5}) do
+ actions={} clears=0 distance=4 inside=false busy=true hp=0.2 sp=0.2
+ event=key<10 and key or (key==740088 and 3 or 1) effect=5025
  function ai:GetNumber(n)
   if n==740090 and key==740090 then return 3080 end
-  if n==740087 and key~=740088 or n==740088 and key==740088 then return 1 end
+  if n==740087 and (key==740087 or key==740090) or n==740088 and (key==740088 or key<10) then return 1 end
   return 0
  end
  if key==740087 then assert(Goal.Update(Goal,ai,ai)==10)
  else assert(Goal.Interrupt(Goal,ai,ai)) end
  assert(clears==1 and table.getn(actions)==1 and actions[1][3]==3019 and actions[1][1]==3)
 end
-print("3019 on update, parry and simultaneous breath window passed")
+print("3019 on rear attack, damage, projectile, parry and breath window passed")
 
 for _,mark in ipairs({110125,109400}) do
  local seen=0

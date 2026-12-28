@@ -13,7 +13,7 @@ struct Chain {
  bool slashChosen=false;
  bool route(ULONGLONG now,ULONGLONG strike,bool parry,ULONGLONG windup=0){
   if(!opening || switched || now-seen>65)return false;
-  if(windup && windup<opening && now-windup<1200)return false;
+  if(!isSheath(source) && windup && windup<opening && now-windup<1200)return false;
   if(!parry && (!strike || strike<opening || now-strike>100))return false;
   switched=true;
   return true;
@@ -50,9 +50,9 @@ struct Chain {
    }
   }
   if(id==3061 || isSheath(id)){
-   // Close when 3019 would no longer land earlier than the native cut.
-   int first=id==3061?18:id==3060?50:46;
-   int end=id==3061?36:id==3060?66:61;
+   // Animation clock: sheath [0.8,2), dance pause [0.6,1.2).
+   int first=id==3061?18:24;
+   int end=id==3061?36:60;
    if(source!=id || a<.001f){opening=0;switched=false;slashChosen=false;source=id;}
    if(b<first/30.f-.00001f || b>=end/30.f-.00001f)opening=0;
    else {
@@ -99,7 +99,7 @@ struct Chain {
    float point=id==5201?.6f:.5f;
    if(a<point && b>=point){stage=fixedStep?5204:id;expires=now+200;}
   }
-  // Both 5025 events share Lua stage 3080, four frames into the draw window.
+  // Keep the original 5025 breath decisions independent of the draw window.
   if(isSheath(id)){
    float point=(id==3060?54.f:50.f)/30;
    if(a<point && b>=point){
