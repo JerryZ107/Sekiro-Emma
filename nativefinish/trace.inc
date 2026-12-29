@@ -34,6 +34,7 @@ static void drain(){
 using Ptr=uintptr_t;
 template<class T> static T at(Ptr a){return *(const T*)a;}
 #include "retreat.inc"
+#include "petals.inc"
 static std::atomic<Ptr> emmaData{0},activeTable{0};
 static std::atomic<int> previousHP{-1};
 static thread_local int currentActor=0,currentAnim=-1;
@@ -88,17 +89,21 @@ static void health(int hp,int maxhp,const char* src){
 using SetHP=void(*)(Ptr,int);
 static SetHP set0;
 static std::atomic<bool> healReady{false};
-static void restorePulse(Ptr data,Gain amount){
+static void applyPulse(Ptr data,VitalDelta amount){
  if((!amount.hp && !amount.sp)||!healReady.load()||data!=emmaData.load())return;
  __try{
   int hp=at<int>(data+0x130),cap=at<int>(data+0x134);
-  if(hp<=0 || cap<=0)return;
-  if(amount.hp>0 && hp<cap)set0(data,hp+(std::min)(amount.hp,cap-hp));
+  if(hp<=0 || hp>cap)return;
+  // The 20160 cost cannot kill Emma. Normal damage bypasses applyPulse.
+  int nextHp=hp+std::clamp(amount.hp,1-hp,cap-hp);
+  if(nextHp!=hp)set0(data,nextHp);
   int sp=at<int>(data+0x148),maxSp=at<int>(data+0x14c);
-  if(amount.sp>0 && sp>=0 && sp<maxSp){
-   int next=sp+(std::min)(amount.sp,maxSp-sp);
-   *(int*)(data+0x148)=next;
-   record("SP_HEAL,old=%d;new=%d;max=%d",sp,next,maxSp);
+  if(sp>=0 && sp<=maxSp){
+   int next=sp+std::clamp(amount.sp,-sp,maxSp-sp);
+   if(next!=sp)*(int*)(data+0x148)=next;
+   if(next>sp)record("SP_HEAL,old=%d;new=%d;max=%d",sp,next,maxSp);
+   if(amount.hp<0 || amount.sp<0)
+    record("REVIVE_COST,id=20160;hp=%d;newHp=%d;sp=%d;newSp=%d",hp,at<int>(data+0x130),sp,next);
   }
  }__except(EXCEPTION_EXECUTE_HANDLER){}
 }
@@ -122,8 +127,8 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
  }
  if(who==2){
   AcquireSRWLockExclusive(&chainLock);
-  Gain amount;
-  if(hp<=0){chain={};recovery={};retreat={};pendingBreath={};}
+  VitalDelta amount;
+  if(hp<=0){chain={};recovery={};retreat={};pendingBreath={};breathUntil=0;}
   else {
    auto now=GetTickCount64();
    if(b>a && id<40000){
@@ -131,15 +136,22 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
     sheathUntil=isSheath(id)?now+80:0;
    }
    if(b>a)sampleRetreat(chr,now);
-   chain.frame(id,a,b,now);
+   if(id==3068 && b>a && (a<.001f || (a<14.f/30 && b>=14.f/30)
+       || (a<23.f/30 && b>=23.f/30) || (a<.9f && b>=.9f))){
+    record("ARC3068,frame=%.4f;range=%.3f",b,retreat.last && now-retreat.last<80?retreat.range:-1.f);
+   }
+   chain.frame(id,a,b,now,wolfStrike.load());
    if(chain.lastBlocked){chain.lastBlocked=false;forceBreath(5,now,false);}
-   amount=recovery.advance(id,a,b,now,maximum,(std::max)(0,at<int>(data+0x14c)));
+   int spCap=(std::max)(0,at<int>(data+0x14c));
+   amount=recovery.advance(id,a,b,now,maximum,spCap);
+   if(healReady.load())recovery.pausePosture(id,a,b,(volatile LONG*)(data+0x148),spCap,amount.sp);
   }
   ReleaseSRWLockExclusive(&chainLock);
   health(hp,maximum,"frame");
-  restorePulse(data,amount);
+  applyPulse(data,amount);
  }
  tick0(id,a,b,duration,chr);
+ if(who==2 && id==20160)petalPosition(chr,a,b);
  if(who==2)record("FRAME,id=%d;a=%.5f;b=%.5f;dur=%.4f;hp=%d;event8=%d",id,a,b,duration,hp,int(saw8));
  if(who==1 && emmaData.load() && (a<0.04f||id>=3000))record("WOLF,id=%d;a=%.4f;b=%.4f",id,a,b);
  currentActor=parent;currentAnim=oldAnim;saw8=old8;
@@ -162,6 +174,10 @@ static void setHP(Ptr data,int value){
 using GetNum=float(*)(Ptr,int);
 static GetNum number0;
 static float number(Ptr ai,int key){
+ if(key==760160){
+  record("REVIVE,queued=3098;event=W_SpecialPoisonReaction;target=20160");
+  return 0.f;
+ }
  unsigned effect=unsigned(key)-760000u;
  if(effect==109974 || effect==110200 || effect==110212 || effect==110230 || effect==110294){
   record("SWEEP,effect=%u",effect);
@@ -173,18 +189,25 @@ static float number(Ptr ai,int key){
   bool first=key!=740072 && !chain.collapsed;
   chain.collapsed=key!=740072;
   if(first)record("WOLF_BREAK,key=%d",key);
-  if(first)forceBreath(4,now,key==740070);
+  bool eligible=first && !breathBlocked(now);
+  if(eligible)forceBreath(4,now,key==740070);
   ReleaseSRWLockExclusive(&chainLock);
-  return first && now>breathUntil.load()?1.f:0.f;
+  return eligible?1.f:0.f;
+ }
+ if(key==740073){
+  AcquireSRWLockShared(&chainLock);
+  bool blocked=breathBlocked(GetTickCount64());
+  ReleaseSRWLockShared(&chainLock);
+  return blocked?1.f:0.f;
  }
  if(key>=740081 && key<=740086){
   AcquireSRWLockExclusive(&chainLock);
   auto now=GetTickCount64();
   int result=0;
   if(key<=740083){
-   if(now>breathUntil.load())pendingBreath.request(key-740080,now);
+   if(!breathBlocked(now))pendingBreath.request(key-740080,now);
   }else if(key==740086)pendingBreath={};
-  else result=pendingBreath.check(now,key==740085);
+  else if(!breathBlocked(now))result=pendingBreath.check(now,key==740085);
   ReleaseSRWLockExclusive(&chainLock);
   return float(result);
  }
@@ -232,7 +255,22 @@ static float number(Ptr ai,int key){
   ReleaseSRWLockExclusive(&chainLock);
   return float(result);
  }
- if(key==740093){attackUntil=GetTickCount64()+65;return 0;}
+ if(key==740093){
+  auto now=GetTickCount64();
+  attackUntil=now+65;
+  AcquireSRWLockExclusive(&chainLock);
+  bool keep=chain.parryDance(now);
+  ReleaseSRWLockExclusive(&chainLock);
+  return keep?1.f:0.f;
+ }
+ if(key>=740041 && key<=740050){
+  int slot=key-740040;
+  AcquireSRWLockShared(&chainLock);
+  int route=chain.resolve(slot);
+  ReleaseSRWLockShared(&chainLock);
+  record("DANCE,slot=%d;route=%d",slot,route);
+  return float(route);
+ }
  if(key==740094)return GetTickCount64()<=breathUntil.load()?1.f:0.f;
  if(key==740095)return GetTickCount64()<=sheathUntil.load()?1.f:0.f;
  if(key==745201){
@@ -250,6 +288,21 @@ static float number(Ptr ai,int key){
   ReleaseSRWLockExclusive(&chainLock);
   if(id)record("FOLLOW,source=%d",id);
   return float(id);
+ }
+ if(key==740037){
+  AcquireSRWLockShared(&chainLock);
+  int keep=chain.keepAttack(GetTickCount64());
+  ReleaseSRWLockShared(&chainLock);
+  if(keep)record("ATTACK,keep=%d",keep);
+  return keep?1.f:0.f;
+ }
+ if(key==740038){
+  AcquireSRWLockShared(&chainLock);
+  int source=chain.source;
+  bool keep=isSheath(source) && GetTickCount64()<chain.sheathStartupUntil;
+  ReleaseSRWLockShared(&chainLock);
+  if(keep)record("SHEATH,prevent_restart=%d",source);
+  return keep?1.f:0.f;
  }
  if(key==740090){
   AcquireSRWLockShared(&chainLock);
@@ -270,6 +323,11 @@ static float number(Ptr ai,int key){
 static void inspectEvent(Cursor* c){
  __try{
   if(!c||!currentActor)return;
+  if(currentActor==2 && currentAnim==20160 && c->type==96 && c->params &&
+     at<int>((Ptr)c->params)==300953 && (c->begin||c->finish)){
+   record("PETAL_FX,fx=300953;dummy=%d;begin=%d;end=%d;from=%.4f;to=%.4f",
+          at<int>((Ptr)c->params+4),int(c->begin),int(c->finish),c->from,c->to);
+  }
   if(emmaData.load())settlementEvent(c);
   if(currentActor==2 && c->type==0 && c->params && *(int*)c->params==8){
    saw8=true;

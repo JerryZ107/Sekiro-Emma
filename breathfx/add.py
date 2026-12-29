@@ -1,9 +1,20 @@
 from timeline import *
 import timeline
 from bisect import bisect_left
-import sys
-b=timeline.b=bytearray(Path(sys.argv[1]).read_bytes())
-n0,kind,start,finish,*params=map(int,sys.argv[2:])
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument('source',type=Path)
+parser.add_argument('action',type=int)
+parser.add_argument('kind',type=int)
+parser.add_argument('frames',type=float,nargs=2)
+parser.add_argument('params',type=int,nargs='+')
+parser.add_argument('-o',type=Path,default=Path('breathfx/updated.tae'))
+args=parser.parse_args()
+b=timeline.b=bytearray(args.source.read_bytes())
+n0,kind,params=args.action,args.kind,args.params
+start,finish=args.frames
+assert len(params) in (4,8)
+fmt=f'{len(params)}i'
 targets={n0}
 def fp(frame):return s.unpack('<f',s.pack('<f',frame/30))[0]
 lo,hi=fp(start),fp(finish)
@@ -53,7 +64,7 @@ for idx,n in enumerate(ids):
    put('QQ',read('Q',p)[0],len(out)+16)
    out.extend(b[p+16:stop]);align()
   fix(ne+24*c,'3Q',nt+4*a0,nt+4*z0,len(out))
-  put('QQ8i',kind,len(out)+16,*params)
+  put('QQ'+fmt,kind,len(out)+16,*params)
   ng=len(out);out.extend(bytes(32*(d+1)))
   for i in range(d):
    k,r,q,w=read('4Q',g+i*32)
@@ -84,7 +95,7 @@ for n in ids:
  ev,gr=snapshot(original,n)
  if n in targets:
   gr.append((kind,[len(ev)]))
-  ev.append((lo,hi,kind,s.pack('<8i',*params).rstrip(bytes(1))))
+  ev.append((lo,hi,kind,s.pack('<'+fmt,*params).rstrip(bytes(1))))
  assert snapshot(out,n)==(ev,gr),n
  o,(e,g,t,h,c,d,f,_)=anim(n)
  assert g%16==0 and e%16==0 and t%16==0 and h%16==0
@@ -96,5 +107,5 @@ for n in ids:
   k,r,q,w=read('4Q',g+32*j)
   assert r%16==q%16==0
   assert all(e<=m<e+24*c and (m-e)%24==0 for m in read('I'*k,r))
-Path('breathfx/updated.tae').write_bytes(out)
+args.o.write_bytes(out)
 print('validated',n0,kind,lo,hi)

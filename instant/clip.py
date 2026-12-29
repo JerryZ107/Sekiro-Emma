@@ -72,8 +72,19 @@ assert block(new,False)==new
 
 
 assert len(new)<len(raw)
-b[a:a+len(raw)]=new+bytes(len(raw)-len(new))
+# Readers that walk the splines sequentially pad each block to 16 bytes.
+# The explicit Havok offsets and the sequential layout must agree.
+item14=b.rindex(b'ITEM')+4+14*12
+assert s.unpack_from('<II',b,item14+4)==(a-32,122880)
+assert s.unpack_from('<II',b,4416)==(0,90752)
+tail=b[a+90752:a+122880]
+assert block(tail,False)==tail
+second=(len(new)+15)&~15
+packed=new.ljust(second,b'\0')+tail
+b[a:a+122880]=packed.ljust(122880,b'\0')
+s.pack_into('<I',b,item14+8,len(packed))
 def put(o,fmt,*v):s.pack_into('<'+fmt,b,o+32,*v)
+put(4384,'II',0,second)
 put(4400,'I',len(new))
 put(280,'3I',309,2,184)
 put(296,'ff',183/60,60/183)

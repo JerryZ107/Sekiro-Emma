@@ -53,9 +53,10 @@ partial class Setup {
         if (bytes==null) return;
         var package=BND4.Read(bytes);
         bool changed=false;
-        foreach (var name in ai ? Scripts : Motions) {
+        foreach (var name in ai ? Scripts : IsBehavior(path) ? Graphs : Motions) {
             var file=Find(package,name);
             if (file==null) continue;
+            if (name=="a000_003026.hkx" && !PreviousClip(name,file.Bytes)) continue;
             if (name=="c7400.tae") {
                 var reversed=PatchActions(file.Bytes,new XElement("entry"),null,true,true);
                 if (reversed==file.Bytes) continue;
@@ -79,12 +80,6 @@ partial class Setup {
             edits[Dll]=null;
         }
 
-        var paths=new HashSet<string>(Paths);
-        foreach (var seen in state.Elements("seen")) {
-            string path=(string)seen.Attribute("path");
-            ValidateTarget(path);
-            paths.Add(path);
-        }
         var ini=PlannedFile(Ini);
         if (ini!=null) {
             var config=new Settings(ini);
@@ -93,16 +88,14 @@ partial class Setup {
                 config.Set("chainDInput8DLLPath","\"\"");
                 edits[Ini]=config.Bytes();
             }
-            if (config.Get("useModOverrideDirectory")!="0") {
-                var dir=ModDirectory(config);
-                paths.Add(Path.Combine(dir,Ai));
-                foreach (var map in MapAi) paths.Add(Path.Combine(dir,map));
-                paths.Add(Path.Combine(dir,Ani));
-            }
         }
-        foreach (var path in paths) {
+    }
+
+    static void CleanDirectory(string dir) {
+        foreach (var rel in ResourcePaths) {
+            string path=Path.Combine(dir,rel);
             if (AiKind(path)!=null) StripManualEntries(path,true);
-            else if (path.EndsWith(@"\"+Ani,StringComparison.OrdinalIgnoreCase)) StripManualEntries(path,false);
+            else if (IsBehavior(path) || path.EndsWith(@"\"+Ani,StringComparison.OrdinalIgnoreCase)) StripManualEntries(path,false);
         }
     }
 }

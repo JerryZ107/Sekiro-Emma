@@ -21,9 +21,13 @@ struct PendingBreath {
  }
 };
 static PendingBreath pendingBreath;
+// Caller holds chainLock. Keep active playback separate from AI eligibility.
+static bool breathBlocked(ULONGLONG now){
+ return now<=breathUntil.load() || recovery.cooling(now);
+}
 // Reasons 4/5: collapse and guarded final dance hit. Merge overlapping requests.
 static void forceBreath(int reason,ULONGLONG now,bool immediate){
- if(now<=breathUntil.load())return;
+ if(breathBlocked(now))return;
  if(pendingBreath.reason && now<=pendingBreath.until && pendingBreath.reason!=3)return;
  pendingBreath={};
  pendingBreath.request(reason,now);

@@ -10,8 +10,8 @@ partial class Setup {
 
     static void ValidateTarget(string path) {
         Safe(path);
-        if (path!=Journal && path!=Runtime && path!=Dll && !LoaderPath(path) &&
-            AiKind(path)==null &&
+        if (!path.EndsWith(@"\"+Marker,StringComparison.OrdinalIgnoreCase) && path!=Journal && path!=Runtime && path!=Dll && !LoaderPath(path) &&
+            AiKind(path)==null && !IsBehavior(path) && !IsPetals(path) &&
             !path.EndsWith(@"\"+Ani,StringComparison.OrdinalIgnoreCase))
             throw new Exception("无效的恢复路径 " + path);
     }

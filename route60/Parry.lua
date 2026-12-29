@@ -1,5 +1,6 @@
 -- Only replace the original EndureAttack decisions. Preserve other branches.
 function Parry(ai, goal, rate, back)
+    if ai:GetNumber(740037)==1 then return false end
     local dist = ai:GetDist(TARGET_ENE_0)
     ai:GetNumber(740000)
     local reach = GetDist_Parry(ai)
@@ -48,6 +49,8 @@ function Parry(ai, goal, rate, back)
     else ai:GetNumber(740006) return false end
     local pick=ai:GetRandam_Int(1,10)
     ai:GetNumber(740100+pick)
+    -- Until the first cut, never replace a sheath with a fresh 3080.
+    if (pick==7 or pick==8) and ai:GetNumber(740038)==1 then return false end
     goal:ClearSubGoal()
     -- Horizontal cut, shuriken/firecracker chase, axe sweep, spear chase.
     local sweep=nil
@@ -61,16 +64,11 @@ function Parry(ai, goal, rate, back)
         ai:GetNumber(750000+original)
         goal:AddSubGoal(GOAL_COMMON_EndureAttack,0.3,original,TARGET_ENE_0,9999,0)
     elseif pick==5 or pick==6 then
-        local follow=3027
-        -- The actual step event draws the 50% dance chance for all origins.
-        -- Of the remaining 50%, split 4:3 between 3027 and 3080.
-        if ai:GetRandam_Int(1,7)<=3 then follow=3080 end
+        -- Decide at the step event. Leave the fallback to normal AI planning.
         local step=5203
         if pick==6 then step=5202 end
         ai:GetNumber(750000+step)
         goal:AddSubGoal(GOAL_COMMON_EndureAttack,0.3,step,TARGET_ENE_0,9999,0)
-        goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,follow,TARGET_ENE_0,9999,0,0)
-        ai:GetNumber(740000+follow)
     else
         local id=3080
         if pick>=9 then id=3061 end
@@ -95,7 +93,7 @@ function Interrupt(self,ai,goal)
     end
     -- Only ThrowAtk4100 raises 5028. Replace its native 3026 follow-up.
     if ai:IsInterupt(INTERUPT_ActivateSpecialEffect) and ai:GetSpecialEffectActivateInterruptType(0)==5028 then
-        if ai:GetNumber(740094)~=1 and ai:GetStringIndexedNumber("EmmaDeathBreath")~=1 then
+        if ai:GetNumber(740073)~=1 and ai:GetStringIndexedNumber("EmmaDeathBreath")~=1 then
             ai:GetNumber(740082)
             goal:ClearSubGoal()
             ai:GetNumber(743040)
@@ -104,7 +102,7 @@ function Interrupt(self,ai,goal)
         return true
     end
     local parry=ai:IsInterupt(INTERUPT_ParryTiming)
-    if parry then ai:GetNumber(740093) end
+    if parry and ai:GetNumber(740093)==1 then return false end
     if (parry or ai:IsInterupt(INTERUPT_Damaged) or ai:IsInterupt(INTERUPT_ShootImpact))
        and ai:GetNumber(740088)==1 then
         goal:ClearSubGoal()
@@ -120,6 +118,8 @@ function Interrupt(self,ai,goal)
             goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3075,TARGET_ENE_0,9999,0,0)
             return true
         end
+        -- Give both dedicated counters first refusal, then keep a committed attack.
+        if ai:GetNumber(740037)==1 then return false end
         if ai:GetNumber(740094)==1 and not ai:IsLadderAct(TARGET_SELF) then
             return self.Parry(ai,goal,50,0)
         end
@@ -130,14 +130,18 @@ function Interrupt(self,ai,goal)
         local nextId=nil
         local finish=nil
         -- The interrupt and Update share a single consumable decision.
-        if (stage==-1 or stage==3015) and ai:GetNumber(740099)==3015 and ai:GetRandam_Int(1,100)<=60 then
+        local source=0
+        if stage==-1 or stage==3015 or stage==3016 then source=ai:GetNumber(740099) end
+        if (source==3015 or source==3016) and ai:GetRandam_Int(1,100)<=50 then
             ai:GetNumber(740079)
             goal:ClearSubGoal()
             ai:GetNumber(743017)
             goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3017,TARGET_ENE_0,9999,0,0)
             return true
         end
-        if stage==-1 then return false end
+        -- Only the vanilla 8704 event owns the native 5025 -> 3020 follow-up.
+        -- Missing, expired or not-yet-initialized bridge data must not restart a draw.
+        if stage==-1 or stage==0 then return false end
         if stage==3080 then
             -- A fresh attack at the breath decision takes priority.
             if ai:GetDist(TARGET_ENE_0)<=6 and ai:GetNumber(740087)==1 then
@@ -146,32 +150,40 @@ function Interrupt(self,ai,goal)
                 goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3019,TARGET_ENE_0,9999,0,0)
                 return true
             end
-            if ai:GetDist(TARGET_ENE_0)>2 then
+            if ai:GetDist(TARGET_ENE_0)>2 and ai:GetNumber(740073)~=1 then
                 local remain=ai:GetHpRate(TARGET_SELF)
                 local sp=ai:GetSpRate(TARGET_SELF)
                 if sp<remain then remain=sp end
                 if remain<1 and ai:GetRandam_Int(1,100)<=(remain<0.5 and 60 or 30) then ai:GetNumber(740089) nextId=3040 end
             end
-        elseif stage==3061 or stage==3067 then
-            local r=ai:GetRandam_Int(1,100)
-            if r<=20 then return false
-            elseif r<=40 then nextId=3023 finish=3019
-            elseif r<=60 then nextId=3019
-            elseif r<=80 then nextId=3023 finish=3027
-            else nextId=3080 end
+        elseif stage==-2 then return false
+        elseif stage==3061 then
+            local slot=ai:GetRandam_Int(1,10)
+            local r=ai:GetNumber(740040+slot)
+            if r==1 then nextId=3023 finish=3019
+            elseif r==2 then nextId=3023 finish=3027
+            elseif r==3 then nextId=3080
+            elseif r==4 then nextId=3068 -- Same arc as Kengeki10.
+            elseif r==5 then nextId=3019
+            else return false end
         elseif stage==3015 then nextId=3016 finish=3019
         elseif stage==3016 then nextId=3019
         elseif stage==5201 then
             local r=ai:GetRandam_Int(1,100)
             if r<=30 then nextId=3061
-            elseif r<=50 then nextId=3040 end
+            elseif r<=60 then nextId=3060 end
         elseif stage==5202 or stage==5203 then
-            if ai:GetRandam_Int(1,100)<=50 then nextId=3061 end
+            local danceChance=ai:GetSpRate(TARGET_SELF)<0.4 and 20 or 40
+            local r=ai:GetRandam_Int(1,100)
+            if r<=danceChance then nextId=3061
+            elseif r<=60 then nextId=3060 end
         elseif stage==5204 then
             -- Legacy reserved step.
             return false
-        else
+        elseif stage==8704 then
             return native(self,ai,goal)
+        else
+            return false
         end
         if nextId==nil then return false end
         goal:ClearSubGoal()
@@ -187,7 +199,7 @@ function Interrupt(self,ai,goal)
     -- Probe without consuming timer 4. On a miss the vanilla handler owns it.
     if not ai:IsLadderAct(TARGET_SELF) and ai:HasSpecialEffectId(TARGET_SELF,200004)
        and not ai:IsInterupt(INTERUPT_ShootImpact) and not ai:IsInterupt(INTERUPT_Damaged)
-       and ai:GetNumber(740094)~=1 and ai:GetNumber(740095)~=1 then
+       and ai:GetNumber(740073)~=1 and ai:GetNumber(740095)~=1 then
         if Interupt_Use_Item(ai) and ai:IsFinishTimer(4) then
             local hp,sp=ai:GetHpRate(TARGET_SELF),ai:GetSpRate(TARGET_SELF)
             local chance=0
@@ -254,10 +266,11 @@ function Update(self,ai,goal)
     local follow=nil
     if source==3006 then follow=3008
     elseif source==3011 or source==3012 or source==3021 or source==3022 then follow=3010
-    elseif source==3015 then follow=3017 end
+    elseif source==3015 or source==3016 or source==3013 then follow=3017 end
     if follow then
-        if ai:GetRandam_Int(1,100)<=60 then
-            if source==3015 then ai:GetNumber(740079) end
+        local chance=follow==3017 and 50 or 60
+        if ai:GetRandam_Int(1,100)<=chance then
+            if source==3015 or source==3016 then ai:GetNumber(740079) end
             goal:ClearSubGoal()
             ai:GetNumber(740000+follow)
             goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,follow,TARGET_ENE_0,9999,0,0)
@@ -281,7 +294,7 @@ function Update(self,ai,goal)
         end
     end
     if ai:GetDist(TARGET_ENE_0)>1 and not ai:IsLadderAct(TARGET_SELF)
-       and not ai:IsStartAttack() and ai:GetNumber(740094)~=1
+       and not ai:IsStartAttack() and ai:GetNumber(740073)~=1
        and ai:GetNumber(740095)~=1 and ai:GetNumber(740097)==0
        and ai:GetNumber(740098)==1 then
         local hp,sp=ai:GetHpRate(TARGET_SELF),ai:GetSpRate(TARGET_SELF)
@@ -298,6 +311,7 @@ function Update(self,ai,goal)
     return Update_Default_NoSubGoal(self,ai,goal)
 end
 
+-- 740073 covers live playback and cooldown. 740094 only means live playback.
 function LogicInterrupt(self,ai,goal)
     local function native(self,ai,goal) end
     if ai:IsInterupt(INTERUPT_ActivateSpecialEffect) then
@@ -306,7 +320,7 @@ function LogicInterrupt(self,ai,goal)
             if ai:GetStringIndexedNumber("EmmaDeathBreath")~=1 then
                 ai:SetStringIndexedNumber("EmmaDeathBreath",1)
                 ai:SetStringIndexedNumber("targetDeadFlag",1)
-                if ai:GetNumber(740094)~=1 then
+                if ai:GetNumber(740073)~=1 then
                     ai:GetNumber(740081)
                     goal:ClearSubGoal()
                     ai:GetNumber(743040)
@@ -315,10 +329,28 @@ function LogicInterrupt(self,ai,goal)
             end
             return true
         elseif effect==110015 then
+            -- A repeated revive notification must not replace the reaction with Wait.
+            if ai:GetStringIndexedNumber("EmmaDeathBreath")~=1 then return true end
             ai:GetNumber(740086)
             ai:SetStringIndexedNumber("EmmaDeathBreath",0)
             ai:SetStringIndexedNumber("targetDeadFlag",0)
+            ai:SetStringIndexedNumber("TargetDeadFlag",0)
+            goal:ClearSubGoal()
+            -- Emma's local Attack3098 state fires the native reaction on entry.
+            goal:AddSubGoal(GOAL_COMMON_EndureAttack,0.3,3098,TARGET_ENE_0,9999,0)
+            ai:GetNumber(760160)
+            return true
         end
     end
     return native(self,ai,goal)
+end
+
+-- Stock Kengeki09 can queue 3040 directly behind 5201. While blocked,
+-- keep the stock no-breath branch without spending its 30-second timer.
+function Kengeki09(ai,goal,unused)
+    local function native(ai,goal,unused) end
+    if ai:GetNumber(740073)~=1 then return native(ai,goal,unused) end
+    goal:ClearSubGoal()
+    goal:AddSubGoal(GOAL_COMMON_ComboRepeat,1,5201,TARGET_ENE_0,9999,0,0)
+    ai:SetNumber(5,1)
 end

@@ -29,14 +29,18 @@ partial class Setup {
     }
 
     static string StartupStamp() {
-        var entries=new StringBuilder("emma-2\n");
+        if (!Enabled(active)) return null;
+        var entries=new StringBuilder("emma-4\n");
         foreach (var path in new[]{Journal,Runtime,Dll,Proxy,Engine,Ini,Chain,Other,"BI-Setup.exe","BI-install.json","oo2core_6_win64.dll"})
             entries.AppendLine(path+"|"+Stamp(path));
         foreach (var item in state.Elements("seen")) {
             var path=(string)item.Attribute("path");
-            entries.AppendLine(path+"|"+Stamp(path));
+            if (Paths.Equals(ResourceDirectory(path),active)) entries.AppendLine(path+"|"+Stamp(path));
         }
-        return Hash(Encoding.UTF8.GetBytes(entries.ToString()));
+        var marker=Path.Combine(active,Marker);
+        if (!File.Exists(marker)) return null;
+        entries.AppendLine(marker+"|"+Stamp(marker));
+        return entries.ToString();
     }
     static string TryStamp() {
         try { return StartupStamp(); }
@@ -47,7 +51,7 @@ partial class Setup {
         if (stamp==null || stamp!=TryStamp()) return;
         try {
             var previous=Read(Cache);
-            var bytes=Encoding.ASCII.GetBytes(stamp);
+            var bytes=Encoding.Unicode.GetBytes(stamp);
             if (previous==null || !previous.SequenceEqual(bytes)) Replace(Cache,bytes,Hash(previous));
         } catch (IOException) { }
           catch (UnauthorizedAccessException) { }

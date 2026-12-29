@@ -34,6 +34,11 @@ aa,az,_=children(b)[1]
 ax,ay,[(am,an,_)]=children(p)[2]
 assert int.from_bytes(b[aa+8:aa+12],'little')==91 and p[am:am+8]==bytes(8)
 out=b[:aa]+p[ax:am]+b[aa:az]+p[an:ay]+b[az:a]+p[x:m]+b[a:z]+p[n:y]+p[u:v]+b[j:]
+# Wrap the original Kengeki09 so its optional breath respects the same gate.
+start,end,_=children(out)[49]
+assert int.from_bytes(out[start+8:start+12],'little')==1964
+u,v,[(m,n,_)]=children(p)[5]
+out=out[:start]+p[u:m]+out[start:end]+p[n:v]+out[end:]
 start,end,_=children(out)[68]
 assert int.from_bytes(out[start+8:start+12],'little')==2182
 u,v,_=children(p)[3]
@@ -44,4 +49,11 @@ assert out[k:k+8].hex()=='0280000259800100'
 out[k+1]=0
 assert len(children(out))==70
 Path('route60/ai.lua').write_bytes(out)
-Path('route60/logic.lua').write_bytes(Path('confirm/logic.lua').read_bytes())
+logic=Path('740000_logic.lua').read_bytes()
+assert logic[:22]==p[:22]
+start,end,_=children(logic)[1]
+u,v,[(a,z,_)]=children(p)[4]
+assert int.from_bytes(logic[start+8:start+12],'little')==43
+patched=logic[:start]+p[u:a]+logic[start:end]+p[z:v]+logic[end:]
+assert len(children(patched))==2
+Path('route60/logic.lua').write_bytes(patched)

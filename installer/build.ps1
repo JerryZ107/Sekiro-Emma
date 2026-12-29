@@ -1,4 +1,4 @@
-param([string]$Library='D:\game\mod\sekiro-bi-fork\tools.must-gitignore\Yabber 1.3.1\lib\SoulsFormats.dll')
+param([string]$Library='D:\game\mod\sekiro-bi-fork\tools.must-gitignore\Yabber 1.3.1\lib\SoulsFormats.dll',[string]$Output='Emma-Setup.exe')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $env:PATH="$(Resolve-Path ..);$env:PATH"
@@ -15,12 +15,30 @@ try {
     if ($LASTEXITCODE -or !(Test-Path managed.dll)) { throw 'Combat DLL build failed' }
 } finally { Pop-Location }
 
+Add-Type -Path "$pwd/Hook3068.cs"
+Add-Type -Path "$pwd/Petals.cs" -ReferencedAssemblies (@($Library)+(Get-ChildItem "$PSHOME/ref/*.dll").FullName)
+$common=[IO.File]::ReadAllBytes((Resolve-Path ../../../sfx/sfxbnd_commoneffects.ffxbnd.dcx).Path)
+$donor=([SoulsFormats.BND4]::Read($common).Files | Where-Object Name -like '*\f000300053.fxr').Bytes
+[IO.File]::WriteAllBytes("$pwd/payload/revive.fxr",$donor)
+node petals.mjs
+if ($LASTEXITCODE) { throw 'Petal effect build failed' }
+$effect=[IO.File]::ReadAllBytes("$pwd/payload/f000300953.fxr.new")
+[IO.File]::WriteAllBytes("$pwd/payload/petals.base",[Petals]::Update($common,$effect,$false))
 function Bundle($kind,$base,$source,$names) {
     $stock=[SoulsFormats.BND4]::Read((Resolve-Path $base).Path)
     $mod=[SoulsFormats.BND4]::Read((Resolve-Path $source).Path)
     $stock.Write("$pwd/payload/$kind.base",[SoulsFormats.DCX+Type]::SekiroDFLT)
     if ($kind -eq 'ai') {
         $stock=[SoulsFormats.BND4]::Read((Resolve-Path ../original.dcx).Path)
+    }
+    if ($kind -eq 'ani') {
+        $strike=$mod.Files | Where-Object Name -like '*\a000_003068.hkx'
+        $strike.Bytes=[Arc3068]::Build($strike.Bytes)
+        # Include stock 3026 solely for migrating the two retired variants.
+        $retired=$stock.Files | Where-Object Name -like '*\a000_003026.hkx'
+        foreach ($suffix in 'old','new') {
+            [IO.File]::WriteAllBytes("$pwd/payload/a000_003026.hkx.$suffix",$retired.Bytes)
+        }
     }
     $changed=@()
     foreach ($item in $mod.Files) {
@@ -43,10 +61,21 @@ foreach ($map in 'm11_01_00_00.luabnd.dcx','m11_02_00_00.luabnd.dcx') {
     }
     $stock.Write("$pwd/payload/$map.base",[SoulsFormats.DCX+Type]::SekiroDFLT)
 }
-Bundle ani ../chr/c7400.anibnd.dcx ../nativefinish/ani.dcx @('c7400.tae','a000_003040.hkx','a000_003075.hkx')
+Bundle ani ../chr/c7400.anibnd.dcx ../nativefinish/ani.dcx @('c7400.tae','a000_003068.hkx','a000_003040.hkx','a000_003075.hkx')
+# The project-root behavior bundle is a retired experiment. Verify the unpacked stock graph.
+$beh=[SoulsFormats.BND4]::Read((Resolve-Path ../../../chr/c7400.behbnd.dcx).Path)
+$graph=@($beh.Files | Where-Object Name -like '*\Behaviors\c9997.hkx')
+if ($graph.Count -ne 1 -or ![Linq.Enumerable]::SequenceEqual[byte]($graph[0].Bytes,[IO.File]::ReadAllBytes("$pwd/../beh.bin"))) { throw 'Unexpected behavior baseline' }
+$beh.Write("$pwd/payload/beh.base",[SoulsFormats.DCX+Type]::SekiroDFLT)
+[IO.File]::WriteAllBytes("$pwd/payload/c9997.hkx.old",$graph[0].Bytes)
+Push-Location ..
+try {
+    python behavior.py --revive installer/payload/c9997.hkx.new
+    if ($LASTEXITCODE) { throw 'Reaction graph build failed' }
+} finally { Pop-Location }
 $known=Get-ChildItem ../*/dinput8_Emma.dll,../route60/backup/dinput8_Emma.dll -File | Get-FileHash | Select-Object -ExpandProperty Hash | Sort-Object -Unique
 [IO.File]::WriteAllText("$pwd/payload/known-dlls",($known -join "`n"),[Text.Encoding]::ASCII)
 $resources=Get-ChildItem payload/*.new,payload/*.old,payload/*.base | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" }
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /platform:x64 /target:winexe /codepage:65001 /r:System.Xml.Linq.dll /out:Emma-Setup.exe "/reference:$Library" "/resource:$Library,SoulsFormats.dll" /resource:payload/managed.dll,combat /resource:../nativefinish/dinput8_Emma.dll,legacy "/resource:$engine,engine" "/resource:$engineRoot/modengine.ini,modengine.ini" /resource:payload/known-dlls,known-dlls @resources Setup.cs Cleanup.cs InstallerWindow.cs Loader.cs Transactions.cs Tae.cs StartupCache.cs
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /platform:x64 /target:winexe /codepage:65001 /r:System.Xml.Linq.dll "/out:$Output" "/reference:$Library" "/resource:$Library,SoulsFormats.dll" /resource:payload/managed.dll,combat /resource:../nativefinish/dinput8_Emma.dll,legacy "/resource:$engine,engine" "/resource:$engineRoot/modengine.ini,modengine.ini" /resource:payload/known-dlls,known-dlls @resources Setup.cs Instances.cs Petals.cs Cleanup.cs InstallerWindow.cs Loader.cs Transactions.cs Tae.cs StartupCache.cs
 if ($LASTEXITCODE) { throw 'Setup build failed' }
-Get-Item Emma-Setup.exe
+Get-Item -LiteralPath $Output

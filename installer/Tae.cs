@@ -106,6 +106,18 @@ partial class Setup {
         foreach (var pair in desired.blocks) {
             long id=pair.Key;
             var original=baseline.blocks[id];
+            if (id==3026) {
+                byte[] retired;
+                if (live.blocks.TryGetValue(id,out retired)) {
+                    var hash=Hash(retired);
+                    if (hash=="AFD62E882820BC6DC68AE497E410FDACE569EA39158877CA037DE3D4D1DF9D2D" ||
+                        hash=="A2A791414A8FE65B8E6AFA6E39B8050966BF8FE3C77B7C2418BD436A6C6772F0") {
+                        live.blocks[id]=original;
+                        changed=true;
+                    }
+                }
+                continue;
+            }
             if (original.SequenceEqual(pair.Value)) continue;
             var prior=old==null ? null : old.Elements("action").SingleOrDefault(a=>(long)a.Attribute("id")==id);
             bool ours=old!=null && (!old.Elements("action").Any() || prior!=null);
@@ -117,6 +129,15 @@ partial class Setup {
             }
             bool patched=block.SequenceEqual(pair.Value);
             bool previousAction =
+                (id==20160 && Hash(block)=="C2F7EC69DA76D382131B40C0EF817A6C217479AB0C414C2C32FC29BBED302269") ||
+                (id==20160 && Hash(block)=="88F018005292CD442B8522685ACB85991D412715F00CB2D608501C2565A2F64B") ||
+                (id==20160 && Hash(block)=="B55AEE81D2D74C0F636FCE6CF6BDC6DE80ED1BFC9B61829D84C23A327C70ABC2") ||
+                (id==20160 && Hash(block)=="CA765334F5B45624444417D5EED0B2D1F1D618BD2F17A24DEA78DBC6FF06FB0C") ||
+                (id==20160 && Hash(block)=="E4CF9288EC13B58996A3C45AE767267EC428830598DE086F11769B26B167CAB9") ||
+                (id==20160 && Hash(block)=="18310435D91817A6C02C8DEF1D4B280B07353A9B60DFADCA539380B31FD5EADD") ||
+                (id==20160 && Hash(block)=="9397E85E41C2138EF2A681CB585B98054F27F8DE48D2BA7DA1EA04FFE525C1CF") ||
+                (id==3061 && Hash(block)=="B08522EC999B3D147BB39FFFF8E171FB77B14B0D2BB19815A667D78B95813FC6") ||
+                (id==3075 && Hash(block)=="BAE0E79DF69012A50D245453D59BAC054CED34A38F8E90975FA163B3205BB3E1") ||
                 (id==3040 && Hash(block)=="39ECB583B68FD8D19F62A319BDA59FD74E73844D3515E26E4CF7D71F89284FD7") ||
                 (id==3060 && Hash(block)=="4123E144A5ACD9ADABD4913B06EF2CE71345139B8A1C7E7F661D80ADEDF31C98") ||
                 (id==3080 && Hash(block)=="D48CF30894B59F5D484F2AF49010B91BC70BBF0041FB7E850AF14B7478578426");

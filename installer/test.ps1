@@ -1,6 +1,6 @@
-param([string]$PreviousAi)
+param([string]$PreviousAi,[string]$SetupPath="$PSScriptRoot/Emma-Setup.exe")
 $ErrorActionPreference='Stop'
-$setup="$PSScriptRoot/Emma-Setup.exe"
+$setup=$SetupPath
 $repo=(Resolve-Path "$PSScriptRoot/..").Path
 $env:PATH="$repo;$env:PATH"
 Add-Type -Path 'D:/game/mod/sekiro-bi-fork/tools.must-gitignore/Yabber 1.3.1/lib/SoulsFormats.dll'
@@ -22,6 +22,8 @@ function ChangeEntry($path,$name) {
 }
 $ai="$box/other/script/aicommon.luabnd.dcx"
 $ani="$box/other/chr/c7400.anibnd.dcx"
+$beh="$box/other/chr/c7400.behbnd.dcx"
+$sfx="$box/other/sfx/sfxbnd_commoneffects.ffxbnd.dcx"
 $dll="$box/dinput8_Emma.dll"
 try {
     New-Item "$box/sekiro.exe" -Type File | Out-Null
@@ -68,8 +70,18 @@ try {
     RunSetup check
     Assert (!(Test-Path "$box/Emma-data/install.xml")) 'check wrote data'
     RunSetup install
+    $graph=([SoulsFormats.BND4]::Read($beh).Files | Where-Object Name -like '*\c9997.hkx').Bytes
+    Assert ([Text.Encoding]::ASCII.GetString($graph).Contains('Fire("W_SpecialPoisonReaction")')) 'revival event missing'
     ChangeEntry $ani a000_003061.hkx
     RunSetup uninstall
+    Assert (!(Test-Path $beh)) 'behavior bundle undo'
+    Assert (!(Test-Path $sfx)) 'petals bundle undo'
+    Copy-Item "$repo/../../chr/c7400.behbnd.dcx" $beh
+    ChangeEntry $beh c9997.hkx
+    $conflict=Hash $beh
+    RunSetup install 1
+    Assert ((Hash $beh) -eq $conflict) 'foreign behavior graph conflict'
+    Remove-Item -LiteralPath $beh
     $retained=[SoulsFormats.BND4]::Read($ani)
     Assert ($retained.Files.Count -eq 161 -and ($retained.Files | Where-Object Name -like '*\a000_003061.hkx').Bytes.Length -eq 4) 'created bundle undo'
     Remove-Item -LiteralPath $ani
@@ -89,6 +101,7 @@ try {
         }
     }
     $one=Get-Item $ai
+    Assert ((Hash $sfx) -eq (Hash "$repo/installer/payload/petals.base")) 'stock petals install'
     Assert ([SoulsFormats.BND4]::Read($ai).Files.Count -eq 108) 'vanilla AI'
     RunSetup install
     Assert ((Get-Item $ai).LastWriteTimeUtc -eq $one.LastWriteTimeUtc) 'repeat write'
@@ -99,16 +112,33 @@ try {
         Assert ($worker.ExitCode -eq 0) 'startup check'
         $time.ElapsedMilliseconds
     }
+    $probe=Join-Path $box 'cache-test.exe'
+    Push-Location $box
+    try {
+        $vc='C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat'
+        & cmd.exe /d /c ('call "{0}" >nul && cl /nologo /std:c++17 /O2 /MT /EHsc "{1}\cache-test.cpp"' -f $vc,$PSScriptRoot)
+        Assert ($LASTEXITCODE -eq 0) 'compile native cache test'
+    } finally { Pop-Location }
+    & $probe $box
+    Assert ($LASTEXITCODE -eq 0) 'native startup immediately after install'
+    [IO.File]::WriteAllText("$box/Emma-data/startup.cache","incomplete")
+    & $probe $box
+    Assert ($LASTEXITCODE -eq 1) 'reject incomplete startup cache'
     $cold=Measure-Startup
     $stamp=Hash "$box/Emma-data/startup.cache"
     $warm=Measure-Startup
     "Startup helper cold $cold ms, cached $warm ms"
     Assert ((Hash "$box/Emma-data/startup.cache") -eq $stamp) 'repeat stamp'
     (Get-Item $ai).LastWriteTimeUtc=[DateTime]::UtcNow.AddMinutes(-3)
+    & $probe $box
+    Assert ($LASTEXITCODE -eq 1) 'native invalidation after AI timestamp changed'
     Measure-Startup | Out-Null
+    & $probe $box
+    Assert ($LASTEXITCODE -eq 0) 'native match after helper verification'
+
     Assert ((Hash "$box/Emma-data/startup.cache") -ne $stamp) 'cache invalidation'
     RunSetup uninstall
-    foreach ($path in $ai,$ani,$dll,"$box/Emma-data/Emma.exe") {
+    foreach ($path in $ai,$ani,$dll,$sfx,"$box/Emma-data/Emma.exe") {
         Assert (!(Test-Path $path)) "uninstall residue $path"
     }
 
@@ -150,7 +180,30 @@ try {
     RunSetup install
     $installed=[SoulsFormats.BND4]::Read($ani)
     $tae=($installed.Files | Where-Object Name -like '*\c7400.tae').Bytes
-    Assert ($tae.Length -eq 486624) 'TAE merge'
+    $expectedMerged="$box/merged.dcx"
+    Copy-Item "$repo/nativefinish/ani.dcx" $expectedMerged
+    Set-ActionByte $expectedMerged 505403 211
+    $mergedTae=([SoulsFormats.BND4]::Read($expectedMerged).Files | Where-Object Name -like '*\c7400.tae').Bytes
+    Assert ([Linq.Enumerable]::SequenceEqual[byte]($tae,$mergedTae)) 'TAE merge'
+    $arc=($installed.Files | Where-Object Name -like '*\a000_003068.hkx').Bytes
+    $stock=([SoulsFormats.BND4]::Read("$repo/chr/c7400.anibnd.dcx").Files | Where-Object Name -like '*\a000_003068.hkx').Bytes
+    $at=47856
+    $copy=[byte[]]$arc.Clone()
+    for ($i=15;$i -lt 95;$i++) {
+        $p=$at+16*$i
+        $a=0.0
+        $b=0.0
+        foreach ($axis in 0,8) {
+            $q=$p+$axis
+            $a+=[Math]::Pow(([BitConverter]::ToSingle($arc,$q)-[BitConverter]::ToSingle($arc,$q-16)),2)
+            $b+=[Math]::Pow(([BitConverter]::ToSingle($stock,$q)-[BitConverter]::ToSingle($stock,$q-16)),2)
+            [Array]::Copy($stock,$q,$copy,$q,4)
+        }
+        Assert ([Math]::Abs($a-$b) -lt 0.00001) "3068 travel frame $i"
+    }
+    Assert ([Linq.Enumerable]::SequenceEqual[byte]($copy,$stock)) 'only X/Z past frame 14 changed'
+    $cut=[BitConverter]::ToSingle($arc,$at+23*16)
+    Assert ($cut -gt -0.7 -and $cut -lt 0) '3068 arcs inward before hit'
     Set-ActionByte $ani 505403 212
     RunSetup uninstall
     $expected="$box/expected.dcx"
@@ -159,6 +212,15 @@ try {
     $expectedTae=([SoulsFormats.BND4]::Read($expected).Files | Where-Object Name -like '*\c7400.tae').Bytes
     $actualTae=([SoulsFormats.BND4]::Read($ani).Files | Where-Object Name -like '*\c7400.tae').Bytes
     Assert ([Linq.Enumerable]::SequenceEqual[byte]($actualTae,$expectedTae)) 'TAE undo preserves foreign action'
+    $stock26=([SoulsFormats.BND4]::Read($expected).Files | Where-Object Name -like '*\a000_003026.hkx').Bytes
+    $restored26=([SoulsFormats.BND4]::Read($ani).Files | Where-Object Name -like '*\a000_003026.hkx').Bytes
+    Assert ([Linq.Enumerable]::SequenceEqual[byte]($stock26,$restored26)) 'restore 3026 on uninstall'
+    Set-ActionByte $ani 3026 219
+    RunSetup check
+    ChangeEntry $ani a000_003068.hkx
+    RunSetup check 1
+    Assert ((Get-Content "$box/error.log" -Raw).Contains('3068')) 'protect foreign 3068'
+    Copy-Item $expected $ani -Force
     Set-ActionByte $ani 3040 219
     RunSetup check 1
     Assert ((Get-Content "$box/error.log" -Raw).Contains('3040')) 'action conflict detail'
@@ -228,10 +290,13 @@ try {
             if ($file.Name -like '*\740000_battle.lua') {
                 $expected=[IO.File]::ReadAllBytes("$repo/route60/ai.lua")
                 $changed++
+            } elseif ($file.Name -like '*\740000_logic.lua') {
+                $expected=[IO.File]::ReadAllBytes("$repo/route60/logic.lua")
+                $changed++
             }
             Assert ([Linq.Enumerable]::SequenceEqual[byte]($file.Bytes,$expected)) $file.Name
         }
-        Assert ($changed -eq 1) 'route60 upgrade'
+        Assert ($changed -eq 2) 'route60 upgrade'
         RunSetup uninstall
         Assert (([SoulsFormats.BND4]::Read($ai).Files | Where-Object Name -like '*\740000_battle.lua').Bytes.Length -eq 38259) 'route60 cleanup'
         Copy-Item "$repo/route60/ai.dcx" $ai -Force

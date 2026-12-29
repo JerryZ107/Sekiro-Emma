@@ -6,6 +6,7 @@ using System.Drawing.Drawing2D;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Xml.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -17,17 +18,17 @@ sealed class InstallerWindow : Form {
     readonly Label status = new Label();
     readonly Label detail = new Label();
     readonly ProgressBar progress = new ProgressBar();
-    readonly Button browse, scan, install, remove;
+    readonly Button browse, scan, install, remove, manage;
     readonly Color ink = Color.FromArgb(33,46,46);
     readonly Color red = Color.FromArgb(159,56,40);
     readonly Button changes;
     readonly Label resources = new Label();
     bool busy, ready;
-    internal const string Release = "1.1.7";
+    internal const string Release = "1.2.2";
 
     public InstallerWindow(string executable) {
         setup = executable;
-        Text = "修罗斩·其一 · 只狼 Mod 安装器";
+        Text = Setup.ModName + " · 只狼 Mod 安装器";
         Font = new Font("Microsoft YaHei UI",10);
         AutoScaleMode = AutoScaleMode.None;
         ClientSize = new Size(690,500);
@@ -73,21 +74,19 @@ sealed class InstallerWindow : Form {
         Controls.Add(progress);
         scan = AddButton("重新检测",32,395,103,40,false);
         changes = AddButton("改动公告",145,395,103,40,false);
+        manage = AddButton("Mod 管理",258,395,121,40,false);
         remove = AddButton("卸载",389,395,103,40,false);
         install = AddButton("安装 / 更新",502,395,156,40,true);
-        Controls.Add(new Label { Text="修罗斩·其一  v"+Release+"      ·      安装或卸载前请退出只狼",
-            ForeColor=Color.FromArgb(90,98,93), Bounds=new Rectangle(30,455,440,26) });
+        Controls.Add(new Label { Text=Setup.ModName+"  v"+Release+"      ·      安装或卸载前请退出只狼",
+            ForeColor=Color.FromArgb(90,98,93), Bounds=new Rectangle(30,455,626,26) });
         remove.ForeColor=red;
         changes.Click += delegate {
-            MessageBox.Show(this,"修罗斩·其一  v"+Release+"\n\n防反与连招\n左右滑步、蹁跹与收刀十字斩可作为防反起手。收刀期间遇到玩家出刀，优先快速十字斩。\n\n吐纳 3040\n三秒内依次恢复 5%、5%、10% 生命，同步恢复 10%、10%、15% 躯干。完成后每两秒恢复 1% 生命和躯干，持续 30 秒。生命和躯干均高于 90% 时，常规移动判定固定为 1，继续原逻辑。\n\n安装器\n支持独立安装、魄术链载、按动作合并与中断恢复。\nMod Engine © Katalash", "改动公告");
+            MessageBox.Show(this,Setup.ModName+"  v"+Release+"\n\n防反与连招\n左右滑步、翩跹与收刀十字斩可作为防反起手。收刀期间遇到玩家出刀，优先快速十字斩。\n\n翩跹 3061 / 3075\n第三、四刀前遇到反击优先续招。每次末刀被完美弹反，一条不同的变招获得 10% 权重，最多五次。第五条变招直接使用 3068，快步过半沿圆弧切入，保持原出刀时间。\n\n吐纳 3040\n三秒内分三段恢复生命，每段恢复最大生命值的 5%，同步恢复 10%、10%、15% 躯干。完成后每两秒恢复 1% 生命和躯干，持续 30 秒。生命和躯干均高于 90% 时，常规移动判定固定为 1，继续原逻辑。\n\n回生反应 20160\n花瓣出现时扣除最大生命值的 30% 和最大架势值的 60%。生命最低保留 1 点，架势最低为 0。\n\n安装器\n支持多目录管理、独立卸载、魄术链载、按动作合并与中断恢复。\nMod Engine © Katalash", "改动公告");
         };
         scan.Click += async delegate { await Discover(); };
         install.Click += async delegate { await Execute("install"); };
-        remove.Click += async delegate {
-            if (MessageBox.Show(this,"将卸载修罗斩·其一，并清理可识别的旧版 DLL、手动安装的 AI、动作改动和相关链载设置。\n备份和日志会保留。是否继续？\n\n"+Path.GetDirectoryName(paths.Text),
-                "卸载修罗斩·其一",MessageBoxButtons.OKCancel,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)==DialogResult.OK)
-                await Execute("uninstall");
-        };
+        manage.Click += async delegate { await Manage(false); };
+        remove.Click += async delegate { await Manage(true); };
         FormClosing += (sender,e) => { if (busy && e.CloseReason == CloseReason.UserClosing) e.Cancel = true; };
         Shown += async delegate { await Discover(); };
     }
@@ -109,16 +108,16 @@ sealed class InstallerWindow : Form {
         using (var sun = new SolidBrush(Color.FromArgb(196,79,51)))
         using (var far = new SolidBrush(Color.FromArgb(63,82,79)))
         using (var near = new SolidBrush(Color.FromArgb(23,36,37)))
-        using (var title = new Font("SimSun",30,FontStyle.Bold))
-        using (var subtitle = new Font("Microsoft YaHei UI",12)) {
+        using (var title = new Font("SimSun",36,FontStyle.Bold,GraphicsUnit.Pixel))
+        using (var subtitle = new Font("Microsoft YaHei UI",16,GraphicsUnit.Pixel)) {
             g.FillEllipse(sun,551,17,65,65);
             g.FillPolygon(far,new Point[]{new Point(305,108),new Point(407,71),new Point(440,78),
                 new Point(514,44),new Point(546,66),new Point(580,72),new Point(654,42),new Point(690,51),new Point(690,108)});
             g.FillPolygon(near,new Point[]{new Point(396,108),new Point(479,85),new Point(513,92),
                 new Point(561,70),new Point(611,86),new Point(666,64),new Point(690,69),new Point(690,108)});
-            g.DrawString("修罗斩·其一",title,Brushes.FloralWhite,26,29);
-            g.DrawLine(Pens.DarkGray,296,39,296,70);
-            g.DrawString("只狼  Mod 安装器",subtitle,Brushes.FloralWhite,315,43);
+            g.DrawString(Setup.ModName,title,Brushes.FloralWhite,26,32);
+            g.DrawLine(Pens.DarkGray,307,39,307,70);
+            g.DrawString("只狼  Mod 安装器",subtitle,Brushes.FloralWhite,326,43);
         }
     }
 
@@ -213,15 +212,17 @@ sealed class InstallerWindow : Form {
         browse.Enabled = scan.Enabled = paths.Enabled = !value;
         bool selected=!value && paths.SelectedIndex>=0;
         install.Enabled=selected && ready;
-        remove.Enabled=selected;
+        manage.Enabled=remove.Enabled=selected;
     }
 
     // Run each operation in its own process so it has a fresh transaction and working directory.
-    string RunCommand(string mode,string folder) {
+    string RunCommand(string mode,string folder,string[] targets=null,string token="") {
         var info = new ProcessStartInfo(setup,mode+" \""+folder+"\"") {
             UseShellExecute=false, CreateNoWindow=true, RedirectStandardOutput=true, RedirectStandardError=true,
             StandardOutputEncoding=Encoding.UTF8, StandardErrorEncoding=Encoding.UTF8
         };
+        info.EnvironmentVariables["EMMA_SELECTION"]=token;
+        if (targets!=null) foreach (var dir in targets) info.Arguments+=" \""+dir+"\"";
         using (var process = Process.Start(info)) {
             var error = process.StandardError.ReadToEndAsync();
             var output = process.StandardOutput.ReadToEnd();
@@ -231,6 +232,102 @@ sealed class InstallerWindow : Form {
         }
     }
 
+    async Task Manage(bool removing) {
+        if (busy || paths.SelectedIndex<0) return;
+        string folder=Path.GetDirectoryName(paths.Text);
+        SetBusy(true);
+        try {
+            for (;;) {
+                var report=XElement.Parse(await Task.Run(()=>RunCommand("scan",folder)));
+                int total=(int)report.Attribute("total");
+                string active=(string)report.Attribute("active");
+                string mode=null;
+                string[] selected=null;
+                using (var dlg=new Form {
+                    Text=removing ? "卸载 · 选择永真实例" : Setup.ModName+" · Mod 管理",
+                    ClientSize=new Size(704,404),BackColor=BackColor,ForeColor=ink,Font=Font,
+                    StartPosition=FormStartPosition.CenterParent,FormBorderStyle=FormBorderStyle.FixedDialog,
+                    ShowIcon=false,MaximizeBox=false,MinimizeBox=false,AutoScaleMode=AutoScaleMode.None
+                }) {
+                    var list=new ListView {View=View.Details,CheckBoxes=true,FullRowSelect=true,
+                        Bounds=new Rectangle(22,83,660,210),HeaderStyle=ColumnHeaderStyle.Nonclickable,
+                        HideSelection=false,ForeColor=ink,BorderStyle=BorderStyle.FixedSingle};
+                    list.Columns.Add("Mod 文件夹",262);
+                    list.Columns.Add("永真状态",134);
+                    list.Columns.Add("版本",115);
+                    list.Columns.Add("安装次数",102);
+                    foreach (var row in report.Elements("folder")) {
+                        var item=list.Items.Add((string)row.Attribute("dir"));
+                        var statusText=(string)row.Attribute("status");
+                        item.Tag=statusText;
+                        foreach (var attr in new[]{"status","version","count"}) item.SubItems.Add((string)row.Attribute(attr));
+                        if (String.Equals(item.Text,active,StringComparison.OrdinalIgnoreCase)) item.ForeColor=red;
+                        if (removing && total==1 && statusText!="未安装" && statusText!="失联") item.Checked=true;
+                    }
+                    dlg.Controls.Add(list);
+                    dlg.Controls.Add(new Label {Text="当前目录   "+active,Bounds=new Rectangle(22,15,656,27),
+                        Font=new Font(Font,FontStyle.Bold),AutoEllipsis=true,UseMnemonic=false});
+                    dlg.Controls.Add(new Label {Text="实例 "+total+" 个（含禁用、失联）    ·    升级后累计安装 / 更新 "+(int)report.Attribute("count")+" 次",
+                        Bounds=new Rectangle(22,47,514,27)});
+                    var all=new CheckBox {Text="全选已安装",Bounds=new Rectangle(550,45,132,29)};
+                    all.CheckedChanged+=delegate {
+                        foreach (ListViewItem item in list.Items)
+                            item.Checked=all.Checked && (string)item.Tag!="未安装" && (string)item.Tag!="失联";
+                    };
+                    dlg.Controls.Add(all);
+                    dlg.Controls.Add(new Label {Text="禁用会还原资源并保留记录。只有启用的目录会在游戏启动时自动合并。",
+                        Bounds=new Rectangle(22,302,659,30)});
+                    Action<string,string,int,int> add=(action,title,left,width)=>{
+                        var b=new Button {Text=title,Bounds=new Rectangle(left,343,width,39),FlatStyle=FlatStyle.Flat,
+                            BackColor=action=="install" ? ink : BackColor,
+                            ForeColor=action=="install" ? Color.White : action=="uninstall" ? red : ink};
+                        b.Click+=delegate {
+                            if (action=="scan") { mode=action; dlg.Close(); return; }
+                            var rows=list.CheckedItems.Cast<ListViewItem>().ToArray();
+                            bool legacy=total==0 && action=="uninstall";
+                            if (legacy) selected=new[]{active};
+                            else {
+                                if (rows.Length==0 || rows.Any(r=>action=="forget" ? (string)r.Tag!="失联" :
+                                    (string)r.Tag=="失联" || (action!="install" && (string)r.Tag=="未安装"))) {
+                                    MessageBox.Show(dlg,"请勾选适用的目录。失联时请先找回原文件夹。");
+                                    return;
+                                }
+                                selected=rows.Select(r=>r.Text).ToArray();
+                            }
+                            string hint=legacy ? "没有安装记录。仅清理当前目录里能识别的手动版永真、旧 DLL 及直接链载设置。" :
+                                action=="install" ? "更新共享组件，并在所选目录安装或修复永真。同一目录重复安装只算一个实例。" :
+                                action=="disable" ? "还原所选目录的资源并保留实例。再次安装即可启用。" :
+                                (action=="forget" ? "无法还原失联目录。只在确认原目录已永久删除时继续。\n" :
+                                "移除所选目录中的永真改动，启动游戏时不会自动重装。\n")+
+                                (selected.Length==total ? "这是最后一批实例，将清理共享组件并还原加载器。" :
+                                "将保留共享组件，剩余 "+(total-selected.Length)+" 个实例。旧版首次迁移会更新启动组件。");
+                            if (MessageBox.Show(dlg,String.Join("\n",selected)+"\n\n"+hint,title,MessageBoxButtons.OKCancel,
+                                MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.OK) return;
+                            mode=action;
+                            dlg.Close();
+                        };
+                        dlg.Controls.Add(b);
+                    };
+                    add("scan","重新检测",22,98);
+                    add("install","安装 / 更新 / 修复",132,165);
+                    add("disable","禁用",309,76);
+                    add("forget","清除失联记录",397,132);
+                    add("uninstall",total==0 ? "清理手动版" : "卸载所选",541,141);
+                    dlg.ShowDialog(this);
+                }
+                if (mode==null) return;
+                if (mode=="scan") continue;
+                var result=await Task.Run(()=>RunCommand(mode,folder,selected,(string)report.Attribute("token")));
+                MessageBox.Show(this,mode=="install" ? "已安装 / 更新 "+selected.Length+" 个目录。" : result,Setup.ModName);
+                break;
+            }
+        } catch (Exception ex) {
+            MessageBox.Show(this,ex.Message,"操作停止",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            return;
+        } finally { SetBusy(false); }
+        await Execute("check");
+    }
+
     async Task Execute(string mode) {
         if (busy || paths.SelectedIndex < 0) return;
         var folder = Path.GetDirectoryName(paths.Text);
@@ -238,7 +335,7 @@ sealed class InstallerWindow : Form {
         status.ForeColor = ink;
         ready=false;
         resources.Text="";
-        status.Text = mode=="recover" ? "正在恢复备份…" : mode=="check" ? "正在检查游戏资源…" : mode=="install" ? "正在安装修罗斩·其一…" : "正在卸载修罗斩·其一…";
+        status.Text = mode=="recover" ? "正在恢复备份…" : mode=="check" ? "正在检查游戏资源…" : mode=="install" ? "正在安装《"+Setup.ModName+"》…" : "正在卸载《"+Setup.ModName+"》…";
         detail.Text = "";
         try {
             if (mode=="check" && File.Exists(Path.Combine(folder,@"Emma-backups\pending.xml")) &&

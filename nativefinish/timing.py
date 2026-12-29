@@ -1,4 +1,5 @@
 from pathlib import Path
+import subprocess, sys, tempfile
 import timeline as t
 src=Path("breathfx/updated.tae").read_bytes()
 t.b=bytearray(src)
@@ -22,4 +23,80 @@ for action, flags in [(3060,{23}), (3080,{23,73,122})]:
             t.s.pack_into('<Q',t.b,events+24*i,times)
             changed.append(flag)
     assert sorted(changed)==sorted(flags)
+# Shift both final combo windows; leave the fourth hit in place.
+gates={(0,122),(0,73),(0,23),(67,5025)}
+def gate(row):
+    return row[1],int.from_bytes(bytes.fromhex(row[4])[:4],'little')
+def replace_time(action,old,point):
+    events,_,times,_,count,_,size,_=t.anim(action)[1]
+    clock=list(t.read(f'{size}f',times))
+    clock[[round(v,3) for v in clock].index(old)]=point
+    ordered=sorted(clock)
+    assert len(set(clock))==size
+    # Preserve every other timestamp reference when the earlier time changes order.
+    remap={times+4*i:times+4*ordered.index(v) for i,v in enumerate(clock)}
+    for i in range(count):
+        for field in (events+24*i,events+24*i+8):
+            t.s.pack_into('<Q',t.b,field,remap[t.read('Q',field)[0]])
+    t.s.pack_into(f'<{size}f',t.b,times,*ordered)
+def move_final(action,old,point,end):
+    before=list(t.events(action))
+    assert sorted(gate(row) for row in before if row[2:4]==(old,end))==sorted(gates)
+    replace_time(action,old,point)
+    assert list(t.events(action))==[
+        (i,k,point if a==old and z==end else a,z,p) for i,k,a,z,p in before]
+move_final(3061,3.,2.719,3.1)
+move_final(3075,1.8,1.519,1.9)
+
+# Reserve the full 5.7 s reaction before permitting AI transitions.
+# Only flag 78 owns 5.033. The earlier times are shared with other events.
+def delay_reaction_inputs():
+    before=list(t.events(20160))
+    starts={73:.033,122:.033,23:5.,86:5.,79:5.,78:5.033}
+    inputs=[row for row in before if row[1]==0 and gate(row)[1] in starts]
+    assert len(inputs)==len(starts)
+    assert {gate(r)[1]:r[2:4] for r in inputs}=={k:(v,5.933) for k,v in starts.items()}
+    events=t.anim(20160)[1][0]
+    move,=[r for r in inputs if gate(r)==(0,78)]
+    replace_time(20160,5.033,5.7)
+    start=t.read('Q',events+24*move[0])[0]
+    for row in inputs:
+        t.s.pack_into('<Q',t.b,events+24*row[0],start)
+    assert list(t.events(20160))==[
+        (r[0],r[1],5.7,r[3],r[4]) if r in inputs else r for r in before]
+
+delay_reaction_inputs()
+
+# JumpTable 8 is the dodge window. Keep shared time references intact.
+def dodge(row):
+    return gate(row)==(0,8)
+
+for action in (5202,5203,3061):
+    before=list(t.events(action))
+    window,=[row for row in before if dodge(row)]
+    assert window[2:4]==(0.,.7)
+    replace_time(action,.7,.35)
+    assert list(t.events(action))==[
+        (i,k,a,.35 if i==window[0] else z,p) for i,k,a,z,p in before]
+
+assert not any(map(dodge,t.events(5201)))
+with tempfile.TemporaryDirectory() as folder:
+    temp=Path(folder)/'steps.tae'
+    temp.write_bytes(t.b)
+    subprocess.run([sys.executable,'-m','breathfx.add',str(temp),'5201','0',
+                    '0','10.5','8','0','-1','6','-o',str(temp)],check=True)
+    # Fixed ground dummy 203 provides actor translation and yaw. Height and
+    # the horizontal midpoint of 204/205 are supplied by the FXR.
+    # Event 96 flags: follow and restrict to this dummy.
+    subprocess.run([sys.executable,'-m','breathfx.add',str(temp),'20160','96',
+                    '5','95','300953','203','-1','65792','0','0','0','0',
+                    '-o',str(temp)],check=True)
+    t.b=temp.read_bytes()
+assert [(a,z,t.s.unpack('<ii',bytes.fromhex(p))) for _,k,a,z,p in t.events(20160)
+        if k==96]==[(.167,3.333,(600810,830)),(.167,3.167,(300953,203))]
+petal_event,=[i for i,k,_,_,p in t.events(20160) if k==96 and t.s.unpack('<ii',bytes.fromhex(p))[0]==300953]
+data,=t.read('Q',t.anim(20160)[1][0]+24*petal_event+16)
+assert t.read('iii4B',data+16)==(300953,203,-1,0,1,1,0)
+for action in (5201,5202,5203,3061):
+    assert [r[2:4] for r in t.events(action) if dodge(r)]==[(0.,.35)]
 Path("nativefinish/updated.tae").write_bytes(t.b)

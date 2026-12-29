@@ -203,7 +203,7 @@ partial class Setup {
         }
         var bytes=config.Bytes();
         if (Hash(bytes)!=observed[Ini]) Plan(Ini,bytes,previous);
-        if (startup && edits.Count>0) throw new Exception("加载器或配置已变化，请退出游戏并重新安装修罗斩·其一。");
+        if (startup && edits.Count>0) throw new Exception("加载器或配置已变化，请退出游戏并重新安装《" + ModName + "》。");
         return dir;
     }
 

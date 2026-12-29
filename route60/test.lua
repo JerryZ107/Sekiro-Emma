@@ -56,11 +56,7 @@ for i=1,4000 do
    assert(start[1]==GOAL_COMMON_EndureAttack and start[2]==0.3 and start[4]==TARGET_ENE_0 and start[5]==9999 and start[6]==0)
   end
   if want==5202 or want==5203 then
-   assert(queued and table.getn(actions)==2)
-   local step=actions[1]
-   local attack=actions[2]
-   assert(step[1]==2 and step[2]==0.3 and step[3]==want and step[4]==TARGET_ENE_0 and step[5]==9999)
-   assert(attack[1]==3 and attack[2]==5 and attack[3]==(roll<=3 and 3080 or 3027) and attack[4]==TARGET_ENE_0 and attack[5]==9999)
+   assert(not queued and table.getn(actions)==1)
    totals[want]=totals[want]+1
   elseif want==5201 then
    assert(not queued and table.getn(actions)==1 and actions[1][1]==GOAL_COMMON_SpinStep)
@@ -96,6 +92,19 @@ do
  ai.GetNumber=previous
  print("150 horizontal attack cases passed: 60/20/20, no side step or follow-up")
 end
+do
+ local saved=ai.GetNumber
+ function ai:GetNumber(n) if n==740038 then return 1 end return saved(self,n) end
+ effects={} inside=true guard=false count=0 ok=true roll=100
+ for k=1,10 do
+  pick=k actions={} clears=0
+  local r=new(ai,ai,50,0)
+  if k==7 or k==8 then assert(not r and clears==0 and table.getn(actions)==0)
+  else assert(r and clears==1) end
+ end
+ ai.GetNumber=saved
+end
+print("No repeat 3080 during sheath startup, other eight picks preserved")
 local stage,sp,hp,distance,ladder
 hp=1 distance=1
 function ai:GetHpRate() return hp end
@@ -104,43 +113,46 @@ function ai:GetDist() return distance end
 INTERUPT_ActivateSpecialEffect=1
 function ai:IsInterupt(id) return id==1 end
 function ai:GetSpecialEffectActivateInterruptType() return 5025 end
-function ai:GetNumber(n) if n==740090 then return stage end return 0 end
+function ai:GetNumber(n) if n==740090 then return stage elseif n>=740041 and n<=740050 then return n-740040 end return 0 end
 function ai:GetSpRate(t) assert(t==TARGET_SELF) return sp end
 function ai:IsLadderAct() return true end
 effects={9} ok=true inside=true count=0 guard=false
 for _,dir in ipairs({5,6}) do
- local counts={[3061]=0,[3080]=0,[3027]=0}
- for j=1,7 do
-  pick=dir roll=j actions={}
+ for _,v in ipairs({0,0.3999,0.4,0.4001,1}) do
+  local counts={[3061]=0,[3060]=0,[0]=0}
+  pick=dir roll=100 actions={} sp=1-v
   assert(new(ai,ai,50,0))
-  local id=actions[2][3]
+  assert(table.getn(actions)==1)
   stage=actions[1][3]
+  assert(stage==(dir==5 and 5203 or 5202))
+  sp=v
   for i=1,100 do
-   roll=i actions={}
+   roll=i actions={} clears=0
    local r=Goal.Interrupt(Goal,ai,ai)
-   local chosenId=id
-   if r then chosenId=actions[1][3] end
+   local chosenId=r and actions[1][3] or 0
+   assert(clears==(r and 1 or 0) and table.getn(actions)==clears)
    counts[chosenId]=counts[chosenId]+1
   end
+  assert(counts[0]==40 and counts[3061]==(v<0.4 and 20 or 40) and counts[3060]==(v<0.4 and 40 or 20))
  end
- assert(counts[3061]==350 and counts[3080]==150 and counts[3027]==200)
 end
 distance=4
-for _,s in ipairs({0,3061,3067,3080,5201,5202,5203,5204}) do
+for _,s in ipairs({0,3061,-2,3080,5201,5202,5203,5204}) do
  for _,v in ipairs({0,0.499,0.5,0.501,1}) do
   for i=1,100 do
-   roll=i stage=s sp=v actions={} clears=0
+   pick=math.ceil(i/10) roll=i stage=s sp=v actions={} clears=0
    local r=Goal.Interrupt(Goal,ai,ai)
    local target,follow=nil,nil
-   if s==3067 or s==3061 then
-    if i>80 then target=3080
-    elseif i>60 then target=3023 follow=3027
-    elseif i>40 then target=3019
-    elseif i>20 then target=3023 follow=3019 end
+   if s==3061 then
+    if pick==1 then target=3023 follow=3019
+    elseif pick==2 then target=3023 follow=3027
+    elseif pick==3 then target=3080
+    elseif pick==4 then target=3068
+    elseif pick==5 then target=3019 end
    end
    if s==3080 and v<1 and i<=(v<0.5 and 60 or 30) then target=3040 end
-   if s==5201 and i<=50 then target=i<=30 and 3061 or 3040 end
-   if (s==5202 or s==5203) and i<=50 then target=3061 end
+   if s==5201 and i<=60 then target=i<=30 and 3061 or 3060 end
+   if (s==5202 or s==5203) and i<=60 then target=i<=(v<0.4 and 20 or 40) and 3061 or 3060 end
    if follow then assert(table.getn(actions)==2 and actions[1][1]==4 and actions[2][1]==3 and actions[2][3]==follow)
    elseif target then assert(table.getn(actions)==1) end
    if target then assert(r and clears==1 and actions[1][3]==target)
@@ -190,21 +202,39 @@ for _,d in ipairs({0.99,1,1.01,4.49,4.5,6,30}) do
   end
  end
 end
-print("1400 step combinations, 4000 branches and retreat cases passed",checks)
-stage=3067
-local totals6={}
+print("1000 side step rolls, 4000 branches and retreat cases passed",checks)
+stage=3061
 local draws=0
-function ai:GetRandam_Int() draws=draws+1 return roll end
-for x=1,100 do
- roll=x actions={}
- Goal.Interrupt(Goal,ai,ai)
- local first=actions[1] and actions[1][3] or 3061
- if first==3023 then first=first*10000+actions[2][3] end
- totals6[first]=(totals6[first] or 0)+1
+function ai:GetRandam_Int(a,z) assert(a==1 and z==10) draws=draws+1 return roll end
+do
+ local oldNumber=ai.GetNumber
+ local order={2,1,4,5,3}
+ for moved=0,5 do
+  function ai:GetNumber(n)
+   local slot=n-740040
+   if slot>=1 and slot<=10 then return slot>=6 and slot<6+moved and order[slot-5] or slot end
+   return oldNumber(self,n)
+  end
+  local totals={}
+  for x=1,10 do
+   roll=x actions={}
+   Goal.Interrupt(Goal,ai,ai)
+   local first=actions[1] and actions[1][3] or 3061
+   if first==3023 then first=first*10000+actions[2][3] end
+   if x==5 or (x==9 and moved>=4) then
+    assert(first==3019 and table.getn(actions)==1 and actions[1][1]==GOAL_COMMON_ComboFinal)
+   end
+   totals[first]=(totals[first] or 0)+1
+  end
+  assert((totals[3061] or 0)==5-moved)
+  for i,id in ipairs({30233027,30233019,3068,3019,3080}) do assert(totals[id]==(i<=moved and 2 or 1)) end
+ end
+ ai.GetNumber=oldNumber
 end
-assert(draws==100)
-for _,id in ipairs({30233019,3019,3061,30233027,3080}) do assert(totals6[id]==20) end
-assert(not totals6[5201])
+stage=-2 actions={} clears=0
+assert(not Goal.Interrupt(Goal,ai,ai) and draws==60 and clears==0)
+print("Dance 3068 arc, all migration levels and forced continuation passed")
+function ai:GetRandam_Int() draws=draws+1 return roll end
 for _,id in ipairs({3015,3016,-1}) do
  stage=id actions={} clears=0
  Goal.Interrupt(Goal,ai,ai)
@@ -260,7 +290,7 @@ for _,d in ipairs({1,2,2.01,3,3.01}) do
  else assert(clears==0) end
 end
 inside=true distance=1
-print("five equal branches, 13500 native break/item/sheath checks, cooldown and breath defense passed")
+print("13500 native break/item/sheath checks, cooldown and breath defense passed")
 GOAL_COMMON_Wait=8
 local active=0
 function ai:GetNumber(n)
@@ -306,18 +336,23 @@ dofile("route60/logic.lua")
 local flags={}
 function ai:GetStringIndexedNumber(k) return flags[k] or 0 end
 function ai:SetStringIndexedNumber(k,v) flags[k]=v end
-function ai:GetNumber(n) if n==740094 then return breathing end return 0 end
+function ai:GetNumber(n) if n==740094 or n==740073 then return breathing end return 0 end
 function ai:GetRandam_Int() error("forced breath must not roll") end
 GOAL_COMMON_Wait=8
 event=1 hp=1 sp=1 distance=1 breathing=0
+effect=110015 actions={} clears=0
+assert(Logic.Interrupt(Logic,ai,ai) and clears==0 and table.getn(actions)==0)
 for j=1,5 do
  effect=110060 actions={} clears=0
  assert(Logic.Interrupt(Logic,ai,ai) and clears==1) checkBreath()
  assert(Logic.Interrupt(Logic,ai,ai) and clears==1)
  effect=5028
  assert(Goal.Interrupt(Goal,ai,ai) and clears==1)
- effect=110015 actions={}
- assert(Logic.Interrupt(Logic,ai,ai) and flags.EmmaDeathBreath==0 and actions[1][1]==8)
+ effect=110015 actions={} clears=0
+ assert(Logic.Interrupt(Logic,ai,ai) and flags.EmmaDeathBreath==0)
+ assert(flags.targetDeadFlag==0 and flags.TargetDeadFlag==0)
+ assert(Logic.Interrupt(Logic,ai,ai) and clears==1 and table.getn(actions)==1)
+ assert(actions[1][1]==GOAL_COMMON_EndureAttack and actions[1][2]==0.3 and actions[1][3]==3098 and actions[1][4]==TARGET_ENE_0)
  effect=5028 actions={} clears=0
  assert(Goal.Interrupt(Goal,ai,ai) and clears==1) checkBreath()
  breathing=1
@@ -379,7 +414,10 @@ for _,mark in ipairs({110125,109400}) do
 end
 print("Wolf collapse polling passed")
 
-for _,src in ipairs({3006,3011,3012,3021,3022,3015}) do
+for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013}) do
+ local upper=src==3015 or src==3016
+ local target=src==3006 and 3008 or (upper or src==3013) and 3017 or 3010
+ local chance=target==3017 and 50 or 60
  for r=1,100 do
   local available=src
   local draws=0
@@ -392,15 +430,78 @@ for _,src in ipairs({3006,3011,3012,3021,3022,3015}) do
   effects={} actions={} clears=0 distance=1 inside=false busy=true event=1 effect=5025
   Goal.Update(Goal,ai,ai)
   Goal.Update(Goal,ai,ai)
-  assert(draws==1 and clears==(r<=60 and 1 or 0) and table.getn(actions)==clears)
-  if r<=60 then assert(actions[1][3]==(src==3006 and 3008 or src==3015 and 3017 or 3010)) end
-  if src==3015 then
+  if upper then Goal.Interrupt(Goal,ai,ai) end
+  assert(draws==1 and clears==(r<=chance and 1 or 0) and table.getn(actions)==clears)
+  if r<=chance then assert(actions[1][3]==target) end
+  if upper then
    available=src draws=0 actions={} clears=0
    Goal.Interrupt(Goal,ai,ai)
    Goal.Update(Goal,ai,ai)
-   assert(draws==1 and clears==(r<=60 and 1 or 0))
-   if r<=60 then assert(actions[1][3]==3017) end
+   assert(draws==1 and clears==(r<=chance and 1 or 0))
+   if r<=chance then assert(actions[1][3]==3017) end
   end
  end
 end
-print("Six 60/40 routes and 3015 interrupt/update arbitration passed")
+print("Eight routes and 3015/3016 interrupt/update arbitration passed")
+
+event=INTERUPT_ParryTiming effects={} ladder=false
+for _,key in ipairs({0,740088,740092}) do
+ actions={} clears=0
+ function ai:GetNumber(n) if n==740037 or n==key then return 1 end return 0 end
+ function ai:GetRandam_Int() error("no generic parry draw during a committed attack") end
+ local r=Goal.Interrupt(Goal,ai,ai)
+ if key==0 then
+  assert(not r and not new(ai,ai,50,0) and clears==0 and table.getn(actions)==0)
+ else
+  assert(r and clears==1 and actions[1][3]==(key==740088 and 3019 or 3075))
+ end
+end
+print("3019 and 3075 counters outrank parry, committed attacks are preserved")
+-- With 5025 active, the old fallback cleared the current dance/draw and queued 3020.
+event=1 effect=5025 effects={[200004]=true} ladder=false busy=false
+for _,source in ipairs({0,8704}) do
+ function ai:GetNumber(k) if k==740090 then return source end return 0 end
+ actions={} clears=0
+ local result=Goal.Interrupt(Goal,ai,ai)
+ if source==0 then assert(not result and clears==0 and table.getn(actions)==0)
+ else assert(result and clears==1 and actions[1][3]==3020) end
+end
+print("Missing stage preserves action, stock 8704 still routes to 3020")
+
+-- Cooldown must suppress all direct breath requests without stalling combat.
+do
+ local blocked,spent,fallback=1,0,0
+ function ai:GetNumber(k)
+  if k==740073 then return blocked end
+  if k==740090 then return 3080 end
+  if k==740098 then return 1 end
+  assert(k~=743040 and k~=740081 and k~=740082 and k~=740083)
+  return 0
+ end
+ function ai:GetRandam_Int() return 1 end
+ function ai:GetTimer() return 0 end
+ function ai:SetTimer(k,v) if k==1 then assert(v==30) spent=spent+1 end end
+ function ai:SetNumber(k,v) assert(k==5 and v==1) fallback=fallback+1 end
+ inside=true ok=true hp=0.25 sp=0.25 distance=5 actions={} clears=0 flags={} busy=false ladder=false
+ event=1 effect=5025 effects={[200004]=true}
+ Goal.Interrupt(Goal,ai,ai)
+ effect=5028
+ Goal.Interrupt(Goal,ai,ai)
+ effect=110060
+ Logic.Interrupt(Logic,ai,ai)
+ assert(flags.EmmaDeathBreath==1 and clears==0 and table.getn(actions)==0)
+ effect=110015
+ Logic.Interrupt(Logic,ai,ai)
+ assert(actions[1][3]==3098)
+ actions={} event=2
+ Goal.Interrupt(Goal,ai,ai)
+ assert(actions[1][3]==3027)
+ actions={} event=0
+ assert(Goal.Update(Goal,ai,ai)==11 and table.getn(actions)==0)
+ Goal.Kengeki09(ai,ai,0)
+ assert(actions[1][3]==5201 and table.getn(actions)==1 and spent==0 and fallback==1)
+ actions={} blocked=0
+ Goal.Kengeki09(ai,ai,0)
+ assert(actions[1][3]==5201 and actions[2][3]==3040 and spent==1)
+end
+print("3040 cooldown: draw, throw, down, revive, item, retreat, Kengeki09 passed")

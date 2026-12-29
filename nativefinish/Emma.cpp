@@ -7,6 +7,7 @@
 #include "MinHook.h"
 
 #include <atomic>
+#include <random>
 static std::atomic<ULONGLONG> attackUntil{},guardUntil{},breathUntil{},sheathUntil{};
 static std::atomic<ULONGLONG> wolfStrike{};
 static void observeWolf(int id,ULONGLONG now){

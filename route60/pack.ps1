@@ -18,6 +18,6 @@ function Build-EmmaV5($source,$out,$changes) {
  }
  "Checked $out $($r.Files.Count) files"
 }
-Build-EmmaV5 ../thirds/ai.dcx ai.dcx @{'740000_battle.lua'='ai.lua'}
+Build-EmmaV5 ../thirds/ai.dcx ai.dcx @{'740000_battle.lua'='ai.lua';'740000_logic.lua'='logic.lua'}
 
 
