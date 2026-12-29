@@ -113,7 +113,7 @@ function ai:GetDist() return distance end
 INTERUPT_ActivateSpecialEffect=1
 function ai:IsInterupt(id) return id==1 end
 function ai:GetSpecialEffectActivateInterruptType() return 5025 end
-function ai:GetNumber(n) if n==740090 then return stage elseif n>=740041 and n<=740050 then return n-740040 end return 0 end
+function ai:GetNumber(n) if n==740090 then return stage elseif n==740040 then return 10 elseif n>=740041 and n<=740050 then return n-740040 end return 0 end
 function ai:GetSpRate(t) assert(t==TARGET_SELF) return sp end
 function ai:IsLadderAct() return true end
 effects={9} ok=true inside=true count=0 guard=false
@@ -137,7 +137,7 @@ for _,dir in ipairs({5,6}) do
  end
 end
 distance=4
-for _,s in ipairs({0,3061,-2,3080,5201,5202,5203,5204}) do
+for _,s in ipairs({0,3061,-2,3080,5201,5202,5203}) do
  for _,v in ipairs({0,0.499,0.5,0.501,1}) do
   for i=1,100 do
    pick=math.ceil(i/10) roll=i stage=s sp=v actions={} clears=0
@@ -145,10 +145,10 @@ for _,s in ipairs({0,3061,-2,3080,5201,5202,5203,5204}) do
    local target,follow=nil,nil
    if s==3061 then
     if pick==1 then target=3023 follow=3019
-    elseif pick==2 then target=3023 follow=3027
+    elseif pick==2 then target=3062
     elseif pick==3 then target=3080
-    elseif pick==4 then target=3068
-    elseif pick==5 then target=3019 end
+    elseif pick==4 then target=3017
+    elseif pick==5 or pick==6 then target=3019 end
    end
    if s==3080 and v<1 and i<=(v<0.5 and 60 or 30) then target=3040 end
    if s==5201 and i<=60 then target=i<=30 and 3061 or 3060 end
@@ -202,46 +202,42 @@ for _,d in ipairs({0.99,1,1.01,4.49,4.5,6,30}) do
   end
  end
 end
-print("1000 side step rolls, 4000 branches and retreat cases passed",checks)
+print("1000 side step rolls, 3500 branches and retreat cases passed",checks)
 stage=3061
 local draws=0
-function ai:GetRandam_Int(a,z) assert(a==1 and z==10) draws=draws+1 return roll end
 do
  local oldNumber=ai.GetNumber
- local order={2,1,4,5,3}
- for moved=0,5 do
+ local expected={30233019,3062,3080,3017,3019,3019,3061,3061,3061,3061}
+ for previous=0,10 do
+  local size=previous==0 and 10 or 9
+  function ai:GetRandam_Int(a,z) assert(a==1 and z==size) draws=draws+1 return roll end
   function ai:GetNumber(n)
-   local slot=n-740040
-   if slot>=1 and slot<=10 then return slot>=6 and slot<6+moved and order[slot-5] or slot end
+   if n==740040 then return size end
+   local rank=n-740040
+   if rank>=1 and rank<=size then return previous>0 and rank>=previous and rank+1 or rank end
    return oldNumber(self,n)
   end
-  local totals={}
-  for x=1,10 do
-   roll=x actions={}
+  local rank=0
+  for x=1,10 do if x~=previous then
+   rank=rank+1
+   roll=rank actions={}
    Goal.Interrupt(Goal,ai,ai)
    local first=actions[1] and actions[1][3] or 3061
    if first==3023 then first=first*10000+actions[2][3] end
-   if x==5 or (x==9 and moved>=4) then
+   assert(first==expected[x])
+   if x==5 or x==6 then
     assert(first==3019 and table.getn(actions)==1 and actions[1][1]==GOAL_COMMON_ComboFinal)
    end
-   totals[first]=(totals[first] or 0)+1
-  end
-  assert((totals[3061] or 0)==5-moved)
-  for i,id in ipairs({30233027,30233019,3068,3019,3080}) do assert(totals[id]==(i<=moved and 2 or 1)) end
+  end end
  end
  ai.GetNumber=oldNumber
 end
 stage=-2 actions={} clears=0
-assert(not Goal.Interrupt(Goal,ai,ai) and draws==60 and clears==0)
-print("Dance 3068 arc, all migration levels and forced continuation passed")
+assert(not Goal.Interrupt(Goal,ai,ai) and draws==100 and clears==0)
+print("Dance initial slots, all single exclusions and forced continuation passed")
 function ai:GetRandam_Int() draws=draws+1 return roll end
-for _,id in ipairs({3015,3016,-1}) do
- stage=id actions={} clears=0
- Goal.Interrupt(Goal,ai,ai)
- if id==-1 then assert(clears==0 and table.getn(actions)==0)
- elseif id==3015 then assert(actions[1][3]==3016 and actions[2][3]==3019)
- else assert(table.getn(actions)==1 and actions[1][3]==3019) end
-end
+stage=-1 actions={} clears=0
+assert(not Goal.Interrupt(Goal,ai,ai) and clears==0 and table.getn(actions)==0)
 
 INTERUPT_UseItem=2 INTERUPT_ParryTiming=3 INTERUPT_ShootImpact=4 INTERUPT_Damaged=5
 local event,effect,timers,busy,breathing,replan
@@ -292,9 +288,8 @@ end
 inside=true distance=1
 print("13500 native break/item/sheath checks, cooldown and breath defense passed")
 GOAL_COMMON_Wait=8
-local active=0
 function ai:GetNumber(n)
- if n==740094 then return breathing elseif n==740097 then return active end
+ if n==740094 then return breathing end
  return 0
 end
 distance=9 sp=0.3
@@ -304,14 +299,7 @@ for i=1,696 do
  assert(table.getn(actions)==1 and actions[1][1]==GOAL_COMMON_Wait)
 end
 breathing=0
-for _,id in ipairs({3015,3016}) do
- active=id actions={}
- Goal.Activate(Goal,ai,ai)
- if id==3015 then assert(actions[1][3]==3016 and actions[2][3]==3019)
- elseif id==3016 then assert(table.getn(actions)==1 and actions[1][3]==3019)
- end
-end
-print("696 active breath replans and uppercut continuations passed")
+print("696 active breath replans passed")
 
 
 local ready=0
@@ -414,10 +402,10 @@ for _,mark in ipairs({110125,109400}) do
 end
 print("Wolf collapse polling passed")
 
-for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013}) do
+for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013,3017,3010}) do
  local upper=src==3015 or src==3016
  local target=src==3006 and 3008 or (upper or src==3013) and 3017 or 3010
- local chance=target==3017 and 50 or 60
+ local chance=(upper or src==3013) and 50 or 60
  for r=1,100 do
   local available=src
   local draws=0
@@ -442,7 +430,7 @@ for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013}) do
   end
  end
 end
-print("Eight routes and 3015/3016 interrupt/update arbitration passed")
+print("Ten routes, 60% 3017/3010 -> 3010 and 3015/3016 interrupt/update arbitration passed")
 
 event=INTERUPT_ParryTiming effects={} ladder=false
 for _,key in ipairs({0,740088,740092}) do

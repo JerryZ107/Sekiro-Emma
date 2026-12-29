@@ -1,7 +1,84 @@
 #include <vector>
+#include <string>
+#include <filesystem>
+#include <fstream>
+static bool logged(const char* tag){
+ for(unsigned i=0;i<count;i++)if(strstr(lines[i],tag))return true;
+ return false;
+}
+static void rotationTest(const std::filesystem::path& dir){
+ namespace fs=std::filesystem;
+ const auto current=dir/L"EmmaCombat.csv",prior=dir/L"EmmaCombat.csv.1";
+ auto read=[](const fs::path& file){
+  std::ifstream in(file,std::ios::binary);
+  assert(in);
+  return std::string(std::istreambuf_iterator<char>(in),{});
+ };
+ // Leave too little room for another session header at startup.
+ fs::resize_file(current,logLimit-1);
+ openCombatLog((dir/L"sekiro.exe").c_str());
+ assert(logging && detailed && fs::file_size(prior)==logLimit-1);
+ std::string header=sessionHeader;
+ assert(read(current)==header);
+ for(int part=1;part<=2;++part){
+  const std::string tag="PART"+std::to_string(part);
+  record("%s",tag.c_str());drain();
+  // Force the next full flush to rotate without splitting records.
+  while(logBytes<logLimit-200000){
+   for(int i=0;i<512;i++)record("TEST,%0170d",i);
+   drain();
+   assert(logfile && fs::file_size(current)==logBytes && logBytes<=logLimit);
+  }
+  for(int i=0;i<4097;i++)record("NEXT,%0170d",i);
+  drain();
+  assert(logfile && fs::file_size(prior)<=logLimit && fs::file_size(current)==logBytes);
+  auto archive=read(prior),latest=read(current);
+  assert(archive.find(header)==0 && archive.find(tag)!=std::string::npos);
+  assert(latest.find(header)==0 && latest.find(tag)==std::string::npos);
+  assert(latest.find("# lost=1\r\n")!=std::string::npos && latest.back()=='\n');
+ }
+ closeCombatLog();
+ assert(fs::remove(prior));
+ // Oversize input from an older build must not be kept as an oversize backup.
+ fs::resize_file(current,logLimit+1);
+ openCombatLog((dir/L"sekiro.exe").c_str());
+ assert(logging && fs::file_size(current)==strlen(sessionHeader) && !fs::exists(prior));
+ closeCombatLog();
+ // A blocked rename must not allow unbounded writes or affect combat.
+ assert(fs::create_directory(prior));
+ fs::resize_file(current,logLimit);
+ openCombatLog((dir/L"sekiro.exe").c_str());
+ assert(!logging && !logfile && fs::file_size(current)==logLimit);
+ assert(fs::remove(prior));
+ puts("Combat log startup, two live rotations, header, overflow and locked backup passed");
+}
+static void logModeTest(){
+ namespace fs=std::filesystem;
+ const auto dir=fs::temp_directory_path()/(L"EmmaLog-"+std::to_wstring(GetCurrentProcessId()));
+ assert(fs::create_directory(dir));
+ wchar_t path[MAX_PATH];
+ wcscpy_s(path,(dir/L"sekiro.exe").c_str());
+ openCombatLog(path);
+ assert(logfile && !detailed);
+ closeCombatLog();
+ const auto flag=dir/L"EmmaDebug.flag";
+ FILE* f=_wfopen(flag.c_str(),L"w");assert(f);fclose(f);
+ openCombatLog(path);
+ assert(logfile && detailed);
+ closeCombatLog();
+ rotationTest(dir);
+ const auto current=dir/L"EmmaCombat.csv";
+ assert(fs::remove(current) && fs::create_directory(current));
+ openCombatLog(path);
+ assert(!logfile && !detailed);
+ record("IGNORED");assert(count==0);
+ assert(fs::remove(current) && fs::remove(flag) && fs::remove(dir));
+}
 static void traceTest(){
  QueryPerformanceFrequency(&freq);QueryPerformanceCounter(&startQ);
- logfile=fopen("sample.csv","w");assert(logfile);
+ logModeTest();
+ logfile=fopen("sample.csv","wb");assert(logfile);logging=true;
+ detailed=true;
  std::vector<unsigned char> player(0x2100),actor(0x2100),bag(0x100),ta(0x110),data(0x200),table(0x100),rows(72*5),payload(48*5),world(0x100);
  Ptr w=(Ptr)world.data();base=(Ptr)&w-0x3D7A1E0;
  *(Ptr*)(w+0x88)=(Ptr)player.data();
@@ -17,7 +94,7 @@ static void traceTest(){
   *(int*)(payload.data()+48*i+32)=sizes[i];
  }
  number0=[](Ptr,int){return 0.f;};
- tick0=[](int id,float a,float b,float,Ptr){int jt=8;Cursor c={id==5202?0u:1u,0,&jt,a,b,1,0};inspectEvent(&c);};
+ tick0=[](int id,float a,float b,float,Ptr){int jt[]={8,0,0};Cursor c={id==5202?0u:1u,0,jt,a,b,1,0};inspectEvent(&c);};
  set0=[](Ptr d,int v){*(int*)(d+0x130)=v;};
  for(int effect:{109974,110200,110212,110230,110294})number(1,760000+effect);
  number(1,740000);number(1,740106);number(1,755202);
@@ -44,39 +121,7 @@ static void traceTest(){
  vitals("frame",191000);assert(sampledHP==540 && previousHP==900);
  healReady=true;
  Ptr emma=(Ptr)actor.data(),wolf=(Ptr)player.data(),d=(Ptr)data.data();
- {
-  float phy[40]={},wp[40]={};
-  *(Ptr*)(bag.data()+0x68)=(Ptr)phy;
-  *(Ptr*)(pb.data()+0x68)=(Ptr)wp;
-  phy[32]=10;phy[33]=2;phy[34]=20;wp[32]=13;wp[34]=24;
-  unsigned initial=count;
-  petalPosition(emma,0,.15f);
-  petalPosition(emma,5.7f,5.8f);
-  assert(count==initial);
-  petalPosition(emma,.15f,5.f/30);
-  assert(strstr(lines[count-2],"PETAL_POS,") && strstr(lines[count-2],"centerEst=9.9277/4.0620/19.9695"));
-  assert(strstr(lines[count-1],"PETAL_WOLF,") && strstr(lines[count-1],"range=5.0000"));
-  phy[29]=1.570796327f;phy[32]=11;
-  petalPosition(emma,.15f,5.f/30);
-  assert(strstr(lines[count-2],"centerEst=10.9695/4.0620/20.0723"));
-  auto mid=petalAt(1.f/60);
-  assert(fabsf(mid.x-.073035f)<.00001f && fabsf(mid.z-.019085f)<.00001f);
-  assert(petalAt(6).seconds==3.f);
-  assert(fabsf(petalAt(3).x-.0535775f)<.000001f && fabsf(petalAt(3).z-.0826075f)<.000001f);
-  petalPosition(emma,3.15f,3.18f);
-  assert(strstr(lines[count-2],"PETAL_POS,t=3.1667;"));
-  unsigned atEnd=count;
-  petalPosition(emma,95.f/30,3.2f);
-  petalPosition(emma,5.65f,5.7f);
-  assert(count==atEnd);
-  int fx[]={300953,203};
-  Cursor cue={96,0,fx,5.f/30,95.f/30,1,0};
-  currentActor=2;currentAnim=20160;inspectEvent(&cue);
-  assert(strstr(lines[count-1],"PETAL_FX,fx=300953;dummy=203;begin=1"));
-  currentActor=0;currentAnim=-1;
-  *(Ptr*)(bag.data()+0x68)=0;*(Ptr*)(pb.data()+0x68)=0;
-  puts("Petal cue, movement, yaw, world estimate and Wolf range passed");
- }
+ currentActor=0;currentAnim=-1;
  *(int*)(d+0x148)=400;*(int*)(d+0x14c)=500;
  tick(20160,0,.15f,5.7f,emma);
  tick(20160,0,.2f,5.7f,wolf);
@@ -97,18 +142,30 @@ static void traceTest(){
  tick(20160,0,.25f,5.7f,emma);
  assert(!at<int>(d+0x130) && at<int>(d+0x148)==200);
  assert(at<int>(d+0x134)==1000 && at<int>(d+0x14c)==500);
- // Reproduce the last 09:09 breath: 28 + 27 extra SP between stages.
+ // Check both native FX boundaries, the separate sound cue, and extra SP.
+ currentActor=2;currentAnim=3040;
+ int cueParams[]={5,4066};
+ Cursor cue={128,0,cueParams,2.02f,2.03f,1,0};inspectEvent(&cue);
+ assert(strstr(lines[count-1],"BREATH_CUE,type=128;param0=5;param1=4066;begin=1"));
+ cue.type=96;cueParams[0]=4066;cueParams[1]=220;cue.begin=0;cue.finish=1;
+ inspectEvent(&cue);
+ assert(strstr(lines[count-1],"BREATH_CUE,type=96;param0=4066;param1=220;begin=0;end=1"));
+ currentActor=0;currentAnim=0;
  recovery={};chain={};pendingBreath={};
  *(int*)(d+0x130)=2267;*(int*)(d+0x134)=8971;
  int& sp=*(int*)(d+0x148);sp=1299;*(int*)(d+0x14c)=4218;
- tick(3040,0,.016f,3,emma);
- sp+=6;tick(3040,.016f,1,3,emma);assert(sp==1720);
+ tick(3040,0,.167f,3,emma);assert(sp==1299 && at<int>(d+0x130)==2267);
+ sp+=6;tick(3040,.167f,.168f,3,emma);assert(sp==1720 && at<int>(d+0x130)==2715);
  sp+=28;tick(41010,0,.016f,.033f,emma);
- tick(3040,1,2,3,emma);assert(sp==2142);
- sp+=27;tick(3040,2,89.f/30,3,emma);
- assert(sp==2774 && at<int>(d+0x130)==3612);
- sp+=2;tick(3040,89.f/30,3,3,emma);assert(sp==2774);
- sp+=6;tick(3000,0,.016f,3,emma);assert(sp==2780);
+ tick(3040,.168f,2.055f,3,emma);assert(sp==1720 && at<int>(d+0x130)==2715);
+ sp+=27;tick(3040,2.055f,2.056f,3,emma);
+ assert(sp==2563 && at<int>(d+0x130)==2715);
+ tick(3040,2.056f,2.215f,3,emma);
+ assert(sp==2563 && at<int>(d+0x130)==2715 && recovery.pulses==30);
+ tick(3040,2.215f,2.216f,3,emma);
+ assert(sp==2563 && at<int>(d+0x130)==3612 && !recovery.pulses);
+ sp+=2;tick(3040,2.216f,3,3,emma);assert(sp==2563);
+ sp+=6;tick(3000,0,.016f,3,emma);assert(sp==2569);
  breathUntil=0; // During cooldown normal plans and parries remain available.
  assert(number(1,740073)==1 && !number(1,740094));
  for(int key:{740081,740082,740083,740070,740071})assert(!number(1,key));
@@ -118,36 +175,86 @@ static void traceTest(){
  number(1,740086);assert(!pendingBreath.reason);
  // Damage, overlay regen, early exit and a new attempt with different posture.
  recovery={};sp=700;tick(3040,0,.1f,3,emma);
- sp-=160;tick(3040,.1f,.2f,3,emma);assert(sp==540);
+ sp-=160;tick(3040,.1f,.2f,3,emma);assert(sp==961);
  auto now=GetTickCount64();
  recovery.last=now-20;recovery.elapsed=1999;recovery.pulses=0;
- tick(41010,0,.016f,.033f,emma);assert(sp==582);
- sp+=7;tick(3040,.2f,.3f,3,emma);assert(sp==582);
+ tick(41010,0,.016f,.033f,emma);assert(sp==1045);
+ sp+=7;tick(3040,.2f,.3f,3,emma);assert(sp==1045);
  tick(3100,0,.01f,2,emma);sp+=30;
- tick(3040,0,.01f,3,emma);assert(sp==612 && !recovery.breathReadyAt);
+ tick(3040,0,.01f,3,emma);assert(sp==1075 && !recovery.breathReadyAt);
  breathUntil=0;assert(!number(1,740073));
+ assert(logged(",FRAME,") && logged(",WOLF,") && logged(",EVENT8,") && logged(",BREATH_CUE,"));
+ drain();detailed=false;
+ // Exercise identical combat callbacks in default mode and with no writable log.
+ for(bool writable:{true,false}){
+  if(!writable){drain();closeCombatLog();}
+  recovery={};chain={};pendingBreath={};breathUntil=0;
+  *(int*)(d+0x130)=600;*(int*)(d+0x134)=1000;
+  sp=100;*(int*)(d+0x14c)=500;
+  tick(3040,0,.168f,3,emma);
+  assert(at<int>(d+0x130)==650 && sp==150);
+  tick(20160,0,.17f,5.7f,emma);
+  assert(at<int>(d+0x130)==350 && sp==0);
+  tick(5202,0,.01f,1,emma);
+  tick(3068,0,.01f,1,emma);
+  tick(3061,.59f,.61f,4,emma);
+  wolfStrike=0;
+  tick(3001,0,.016f,1,wolf);
+  assert(wolfStrike.load() && number(1,740091)==1);
+  number(1,740000);number(1,740106);number(1,755202);
+  currentActor=2;currentAnim=3040;inspectEvent(&cue);currentActor=0;
+  setHP((Ptr)pd.data(),500);
+  if(writable){
+   assert(logged(",ACTION,id=20160") && logged(",REVIVE_COST,") && logged(",BREATH,") && logged(",CHOICE,") && logged(",SHORT,"));
+   for(auto tag:{",FRAME,",",WOLF,",",EVENT8,",",BREATH_CUE,",",ARC3068,",",WOLF_WRITE,",",WOLF_ATTACK,",",EMMA_ATTACK,",",WOLF_VITALS,",",PARRY,",",ROLL,"})assert(!logged(tag));
+  }else assert(!count && !lost);
+ }
+ puts("Default, debug and unavailable log modes preserve attack timing and combat effects");
  healReady=false;recovery={};chain={};
  puts("3040 posture pause, damage, overlay regen, cooldown and interruption passed");
  puts("20160 Emma-only cost, duplicate, replay, lower bounds and caps passed");
  currentActor=0;emmaData=0;
  puts("Emma judge 71, collapse, protection, zero and nonzero HP writes passed");
- drain();fclose(logfile);
+ assert(!logfile);
 }
 static void chainTest(){
  for(int id:{3006,3011,3012,3021,3022,3015,3016,3013,3008,3010,3017}){
-  for(int fps:{30,60,120}){
+  for(int fps:{30,60,90,120}){
    Chain v;
    int count=0;
+   int expectedFrame=fps;
+   if(id==3015)expectedFrame=4*fps/5;
+   if(id==3013)expectedFrame=55*fps/30;
+   if(id==3017)expectedFrame=13*fps/10;
+   if(id==3010)expectedFrame=3*fps/2;
    for(int i=0;i<2*fps;i++){
     v.frame(id,float(i)/fps,float(i+1)/fps,100+i);
     int result=v.takeFollow(100+i);
-    if(result){assert(result==id && i+1==(id==3015?fps*4/5:id==3013?55*fps/30:fps));++count;}
+    if(result){assert(result==id && i+1==expectedFrame);++count;}
     assert(!v.takeFollow(100+i));
    }
-   assert(count==int(id!=3008 && id!=3010 && id!=3017));
+   assert(count==int(id!=3008));
+   if(id==3017 || id==3010){
+    v.frame(9001,0,.02f,400);
+    for(int i=0;i<2*fps;i++){
+     v.frame(3010,float(i)/fps,float(i+1)/fps,500+i);
+     assert(!v.takeFollow(500+i));
+    }
+    v.frame(3015,0,.02f,800);
+    v.frame(id,0,.02f,900);
+    float point=float(expectedFrame)/fps;
+    v.frame(id,point-.02f,point+.01f,1000);
+    assert(v.takeFollow(1001)==id);
+   }
   }
  }
  Chain interrupted;
+ interrupted.frame(3017,1.28f,1.31f,50);
+ interrupted.frame(8010,0,.02f,51);
+ assert(!interrupted.takeFollow(52));
+ interrupted.frame(3010,1.49f,1.51f,60);
+ interrupted.frame(8010,0,.02f,61);
+ assert(!interrupted.takeFollow(62));
  interrupted.frame(3011,.98f,1.01f,100);
  interrupted.frame(8010,0,.02f,101);
  assert(!interrupted.takeFollow(102));
@@ -260,7 +367,7 @@ static void chainTest(){
     v.frame(3075,a,b,1500+n*1000/fps);
     assert(!v.route(1500+n*1000/fps,0,true));
     if(v.stage){
-     float target=draws ? 1.519f:29.f/30;
+     float target=draws ? 1.519f:23.f/30;
      assert(v.stage==3061 && a<=target+.0001f && b>=target-.0001f);
      draws++;v.stage=0;
     }
@@ -291,60 +398,90 @@ static void chainTest(){
  probe.frame(3061,.7f,.716f,3000);
  probe.frame(8010,0,.016f,3016);
  assert(!probe.route(3020,3020,true));
- probe.upper=-1;probe.upperUntil=7000;
- probe.frame(3075,1.8f,1.82f,4000);
- probe.frame(3015,0,.01f,4050);
- assert(probe.continuation(4060)==3015);
- puts("short dance opening, cutoff, interruption, single route and both branches passed");
+ puts("short dance opening, cutoff, interruption and single route passed");
  Chain c;
- for(int fps:{30,60,120})for(int dance:{3061,3075}){
+ for(int previous=1;previous<=10;previous++){
+  for(int rank=1;rank<=9;rank++){
+   chain={};
+   assert(number(1,740040)==10 && number(1,740040+previous)==previous);
+   chain.frame(3061,0,.01f,100);
+   chain.frame(3061,1.95f,59.f/30,200,200);
+   assert(chain.read(200)==3061 && number(1,740040)==9);
+   int slot=rank+(rank>=previous);
+   assert(number(1,740040+rank)==slot && !chain.read(200));
+   chain.frame(3061,2.39f,2.42f,600,600);
+   chain.frame(3061,2.71f,2.73f,900);
+   assert(chain.read(900)==-2 && chain.lastSlot==slot);
+   chain.frame(3061,3.09f,3.12f,1300);
+   chain.frame(8604,0,.016f,1316);
+   chain.frame(3075,0,.01f,2000);
+   assert(chain.lastSlot==slot && number(1,740040)==9);
+   assert(number(1,740040+previous-(previous>slot))==(previous==7?2:previous));
+   assert(chain.lastSlot==previous);
+  }
+ }
+ chain={};
+ for(int dance:{3061,3075}){
+  Chain v;
+  const int shifted[]={2,4,1,3};
+  float end=dance==3061?3.1f:1.9f;
+  for(int n=0;n<=6;n++){
+   assert(v.deflects==(std::min)(n,4));
+   for(int previous=0;previous<=10;previous++){
+    for(int rank=1;rank<=(previous?9:10);rank++){
+     chain=v;chain.lastSlot=previous;
+     int slot=rank+(previous && rank>=previous);
+     int expected=slot>=7 && slot<7+n?shifted[slot-7]:slot;
+     assert(number(1,740040+rank)==expected && chain.lastSlot==slot);
+    }
+   }
+   auto now=1000+n*5000;
+   v.frame(dance,0,.01f,now);
+   v.frame(dance,end-.01f,end+.01f,now+3100);
+   v.frame(n%2?8604:8605,0,.016f,now+3116);
+   v.frame(dance,end+.01f,end+.03f,now+3120);
+   v.frame(8604,0,.016f,now+3130);
+  }
+  v={};assert(!v.deflects && !v.lastSlot);
+ }
+ chain={};
+ puts("Ordered 7/8/9/10 migration, physical exclusions, duplicate deflect and cap passed");
+ for(int fps:{30,60,90,120})for(int dance:{3061,3075}){
   float offset=dance==3075?1.2f:0.f;
   Chain v;
-  for(int k=0;k<7;k++){
-   int totals[11]={};
-   assert(v.moved==(std::min)(k,5));
-   for(int j=1;j<=10;j++){
-    int route=v.resolve(j);
-    if(j>=6 && j<6+v.moved)assert(route>=1 && route<=5);
-    else assert(route==j);
-    ++totals[route];
-   }
-   for(int j=1;j<=5;j++)assert(totals[j]>=1 && totals[j]<=2);
-   if(v.moved==5)assert(totals[5]==2);
-   v.frame(dance,0,.01f,100);
-   v.frame(dance,3.09f-offset,3.12f-offset,500);
-   v.frame(8604,0,.016f,516);
-   v.frame(dance,3.12f-offset,3.14f-offset,520);
-   v.frame(8605,0,.016f,530);
-  }
   for(int mask=0;mask<4;mask++){
    int decisions=0;
    for(int i=0;i<fps*4;i++){
     float a=float(i)/fps,b=float(i+1)/fps;
     auto now=1000+i*1000/fps;
     float t=b+offset;
-    bool attack=((mask&1) && t>=2.01f && t<2.05f) || ((mask&2) && t>=2.4f && t<2.45f);
+    bool attack=((mask&1) && t>=1.9f && t<2.17f) || ((mask&2) && t>=2.4f && t<2.45f);
     v.frame(dance,a,b,now,attack?now:999);
     if(v.stage){
-     float point=decisions?2.719f:65.f/30;
+     float point=decisions?2.719f:59.f/30;
      assert(a+offset<=point+.0001f && t>=point-.0001f);
-     assert(v.stage==((mask&(1<<decisions))?-2:3061));
+     assert(v.stage==((decisions && (mask&2))?-2:3061));
      v.stage=0;decisions++;
     }
    }
    assert(decisions==2);
   }
-  v={};assert(v.moved==0);
+  v={};assert(!v.lastSlot);
   v.frame(dance,2.f-offset,2.03f-offset,100);
-  assert(v.parryDance(115));
+  assert(!v.parryDance(115) && !v.keepAttack(115));
   v.frame(dance,2.15f-offset,2.18f-offset,250);
-  assert(v.read(251)==-2 && !v.parryDance(251));
+  assert(!v.read(251));
+  v.frame(dance,2.38f-offset,2.4f-offset,500);
+  assert(v.parryDance(515) && v.keepAttack(515)==3061);
+  v.frame(dance,2.71f-offset,2.73f-offset,800);
+  assert(v.read(801)==-2 && !v.parryDance(801));
  }
- puts("Dance slots, duplicate deflect, both counter windows and reset passed");
- c.frame(3061,2.15f,2.17f,10);assert(c.read(11)==3061);
- c.frame(3061,2.27f,2.3f,20);c.frame(8604,0,.016f,36);assert(!c.moved);
- c.frame(3061,3.09f,3.11f,100);c.frame(8601,0,.016f,116);assert(!c.moved);
- c.frame(3061,3.09f,3.11f,200);c.frame(8604,0,.016f,216);assert(c.moved==1);
+ puts("Dance one-draw exclusion, immediate third decision and fourth counter passed");
+ c.frame(3061,1.95f,1.966f,10);assert(!c.read(11));
+ c.frame(3061,1.966f,59.f/30,20,20);assert(c.read(21)==3061);
+ c.frame(3061,2.27f,2.3f,30);c.frame(8604,0,.016f,46);assert(!c.settled);
+ c.frame(3061,3.09f,3.11f,100);c.frame(8601,0,.016f,116);assert(!c.settled);
+ c.frame(3061,3.09f,3.11f,200);c.frame(8604,0,.016f,216);assert(c.settled);
  c.frame(5202,0,.016f,500);c.frame(3061,0,.016f,800);
  c.frame(3061,2.70f,2.718f,2999);assert(!c.read(2999));
  c.frame(3061,2.718f,2.719f,3000);assert(c.read(3005)==3061 && !c.read(3200));
@@ -353,22 +490,22 @@ static void chainTest(){
  c.frame(3080,1.66f,1.68f,9500);assert(c.read(9501)==3080);
  FILE* f=fopen("../../../EmmaCombat.csv","r");
  if(f){
-  char line[512];int id,hits=0,armed=0;long long us;float a,b;
+  char line[512];int id;long long us;float a,b;
   c={}; Recovery replay;int blocks=0,stages[4]={},starts=0,costs=0;
   while(fgets(line,sizeof line,f)){
    if(line[0]=='#'){c={};replay={};stages[1]=stages[2]=stages[3]=0;}
    if(sscanf(line,"%lld,%*d,FRAME,id=%d;a=%f;b=%f",&us,&id,&a,&b)!=4)continue;
-   int was=c.moved;c.frame(id,a,b,us/1000);
+   c.frame(id,a,b,us/1000);
    if(c.lastBlocked){blocks++;c.lastBlocked=false;}
+   int before=(a<.001f || b+.001f<replay.previous)?0:replay.paid;
    auto gain=replay.advance(id,a,b,us/1000,8971,1000);
    if(id==20160 && a<.001f && b>a)++starts;
    if(gain.hp<0)++costs;
-   if(id==3040 && gain.hp>=448)++stages[replay.paid];
-   hits+=c.moved>was;armed+=was && id==3061 && a<.001f;
+   if(id==3040 && b>a)for(int j=before+1;j<=replay.paid;++j)++stages[j];
   }
   printf("20160 replay starts=%d costs=%d\n",starts,costs);
   printf("Guarded finals=%d, latest session stages=%d/%d/%d\n",blocks,stages[1],stages[2],stages[3]);
-  fclose(f);printf("Replay deflects=%d next dances=%d\n",hits,armed);
+  fclose(f);
  }
 }
 static void recoveryTest(){
@@ -387,51 +524,66 @@ static void recoveryTest(){
  overlap.advance(3040,0,3,3000,1000,500);
  for(int i=1;i<=9;++i)overlap.advance(41040,0,.01f,3000+200*i,1000,500);
  auto net=overlap.advance(20160,0,.2f,5000,1000,500);
- assert(net.hp==-290 && net.sp==-295 && overlap.pulses==1);
+ assert(net.hp==-290 && net.sp==-290 && overlap.pulses==1);
  puts("20160 petal timing at 30/60/90/120 fps and concurrent regen passed");
- for(int fps:{30,60,90,120}){
+ {
   Recovery v;
-  assert(v.advance(3040,0,1,1000,1000,500).sp==50);
-  assert(v.advance(3040,1,2,2000,1000,500).sp==50);
-  assert(!v.advance(3040,2,2.96f,2960,1000,500).hp && v.pulses==15);
-  assert(!v.advance(8010,0,.02f,3000,1000,500).hp && v.pulses==15);
-  assert(!v.cooling(3000));
+  auto first=v.advance(3040,0,.168f,168,1000,500);
+  assert(first.hp==50 && first.sp==50);
+  auto second=v.advance(3040,.168f,2.056f,2056,1000,500);
+  assert(!second.hp && second.sp==100);
+  auto interrupted=v.advance(3040,2.056f,2.215f,2215,1000,500);
+  assert(!interrupted.hp && !interrupted.sp && v.pulses==30);
+  assert(!v.advance(8010,0,.02f,3000,1000,500).hp && v.pulses==30 && !v.cooling(3000));
+  auto restart=v.advance(3040,0,2.1f,5100,1000,500);
+  assert(restart.hp==50 && restart.sp==150);
+  auto finish=v.advance(3040,2.1f,2.216f,5216,1000,500);
+  assert(finish.hp==100 && !finish.sp && !v.pulses && v.cooling(5216));
+  for(int j=1;j<=30;++j){
+   for(int i=1;i<10;++i){
+    auto idle=v.advance(3000,0,.01f,5216+(j-1)*2000+200*i,1000,500);
+    assert(!idle.hp && !idle.sp);
+   }
+   auto pulse=v.advance(3000,0,.01f,5216+2000*j,1000,500);
+   assert(pulse.hp==10 && pulse.sp==10 && v.pulses==j);
+  }
  }
- puts("No bonus or regen on interrupted finish passed");
+ puts("3040 native cues, interruption, restart and 60s regen passed");
  for(int fps:{30,60,90,120}){
   Recovery r;int hp=0,sp=0;
   for(int i=1;i<=fps*3;i++){
    float a=float(i-1)/fps,b=float(i)/fps;
    auto x=r.advance(3040,a,b,i*1000/fps,8971,1377);
    hp+=x.hp;sp+=x.sp;
-   bool finished=i*30>=89*fps;
-   int early=(std::min)(2,i/fps);
-   assert(hp==8971*(finished?15:early*5)/100 && sp==1377*10*early/100+(finished?1377*15/100:0));
-   if(finished)assert(x.sp==(i*30==89*fps?1377*15/100:0));
-   if(i*30==89*fps)assert(x.hp==448);
-   assert(!r.advance(3040,a,b,i*1000/fps,8971,1377).hp);
-   if(!finished)assert(r.pulses==15);
+   bool first=i*1000>=168*fps,second=i*1000>=2056*fps,finished=i*1000>=2216*fps;
+   assert(hp==(first?8971*5/100:0)+(finished?8971*10/100:0));
+   assert(sp==(first?1377*10/100:0)+(second?1377*20/100:0));
+   auto duplicate=r.advance(3040,a,b,i*1000/fps,8971,1377);
+   assert(!duplicate.hp && !duplicate.sp);
+   assert(r.pulses==(finished?0:30));
   }
-  assert(!r.pulses);
   assert(r.cooling(3000) && r.cooling(3999) && !r.cooling(4000));
-  for(int i=1;i<=3200;i++){
+  int origin=((2216*fps+999)/1000)*1000/fps;
+  for(int i=1;i<=6400;i++){
    auto x=r.advance(3000,0,.01f,3000+10*i,8971,1377);
-   int elapsed=3000+10*i-int((89*fps+29)/30*1000/fps);
-   assert((x.hp>0)==(elapsed%2000<10 && elapsed/2000<=15));
+   int elapsed=3000+10*i-origin;
+   assert((x.hp>0)==(elapsed%2000<10 && elapsed/2000<=30));
    assert((x.hp>0)==(x.sp>0));
-   assert(!r.advance(41010,0,.01f,3000+10*i,8971,1377).hp);
+   auto overlay=r.advance(41010,0,.01f,3000+10*i,8971,1377);
+   assert(!overlay.hp && !overlay.sp);
    hp+=x.hp;sp+=x.sp;
   }
-  assert(hp==2*(8971*15/100) && sp==1377*20/100+2*(1377*15/100));
+  assert(r.pulses==30 && hp==8971*5/100+8971*10/100+8971*30/100);
+  assert(sp==1377*10/100+1377*20/100+1377*60/100);
  }
  Recovery r;
  assert(r.advance(3040,0,1,1000,1000,500).hp==50);
- assert(!r.advance(8010,0,.1f,1100,1000,500).hp && r.pulses==15);
+ assert(!r.advance(8010,0,.1f,1100,1000,500).hp && r.pulses==30);
  r.advance(3040,0,2.99999f,4200,1000,500);
  assert(!r.pulses && r.paid==3);
  Recovery skipped;
  auto total=skipped.advance(3040,0,3,3000,1000,500);
- assert(total.hp==150 && total.sp==175);
+ assert(total.hp==150 && total.sp==150);
  assert(!skipped.advance(3040,2.97f,3,3016,1000,500).sp);
  for(int i=1;i<=10;i++)r.advance(3040,(i-1)*.1f,i*.1f,4200+i*100,1000,500);
  assert(r.paid==1 && r.elapsed==1000 && !r.pulses);
@@ -446,7 +598,7 @@ static void recoveryTest(){
   Chain v;
   float t=dance==3061?3.1f:1.9f;
   v.frame(dance,t-.01f,t+.01f,1000);v.frame(id,0,.016f,1017);
-  assert(v.lastBlocked==(id>=8704) && v.moved==(id<8704));
+  assert(v.lastBlocked==(id>=8704) && v.settled && !v.lastSlot && v.deflects==(id<8704));
   Chain w;w.frame(dance,t-.8f,t-.7f,1000);w.frame(id,0,.016f,1017);assert(!w.lastBlocked);
  }
  chain={};breathUntil=0;pendingBreath={};
@@ -454,14 +606,12 @@ static void recoveryTest(){
  pendingBreath.frame(1);number(1,740071);assert(number(1,740084)==0);
  number(1,740072);assert(number(1,740070)==1);assert(number(1,740070)==0);
  pendingBreath.frame(1);forceBreath(5,GetTickCount64(),false);assert(number(1,740084)==5);
- puts("3 stages, HP/SP, 15 ticks, interrupts, collapse and guarded final hit passed");
+ puts("3 stages, HP/SP, 30 ticks, interrupts, collapse and guarded final hit passed");
  for(int id:{5201,5202,5203}){
   Chain state;state.frame(id,0,.01f,100);
   state.frame(id,.49f,.61f,200);assert(state.read(220)==id);
  }
- Chain forced;forced.reserveUntil=600;forced.frame(5201,0,.01f,100);
- forced.frame(5201,.59f,.61f,700);assert(forced.read(710)==5204);
- puts("15 ticks, overwrite, pause, HP cap, death and step reservations passed");
+ puts("30 ticks, overwrite, pause, HP cap, death and step routes passed");
 }
 static void sixTest(){
  Retreat r;
@@ -484,19 +634,7 @@ static void sixTest(){
  Chain c;
  c.frame(3015,.79f,.81f,10);assert(c.read(15)==-1);
  c.frame(3016,.99f,1.01f,570);assert(c.read(580)==-1);
- c.upper=-1;c.upperUntil=5500;
- c.frame(3061,3.01f,3.03f,800);
- c.frame(3015,0,.0167f,810);
- c.frame(3015,.78333f,.80000f,1610);
- assert(c.read(1620)==3015);
- c.frame(3015,1.f,1.01666f,1826);
- assert(c.continuation(1826)==3015);
- c.frame(3016,0,.01667f,1830);
- c.frame(3016,.99f,1.01f,2830);
- assert(c.read(2840)==3016 && c.continuation(2840)==3016);
- c.frame(3019,0,.0167f,2850);assert(!c.continuation(2851));
- c.upper=-1;c.frame(3015,0,.01f,2900);c.frame(8010,0,.01f,3000);
- assert(!c.continuation(3001));
- puts("dance-only continuation, interruption and normal uppercut isolation passed");
+ assert(c.takeFollow(580)==3016 && !c.takeFollow(581));
+ puts("Ordinary uppercut follow-up and single consumption passed");
 }
 

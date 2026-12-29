@@ -24,7 +24,7 @@ sealed class InstallerWindow : Form {
     readonly Button changes;
     readonly Label resources = new Label();
     bool busy, ready;
-    internal const string Release = "1.2.11";
+    internal const string Release = "1.2.23";
 
     public InstallerWindow(string executable) {
         setup = executable;
@@ -81,7 +81,7 @@ sealed class InstallerWindow : Form {
             ForeColor=Color.FromArgb(90,98,93), Bounds=new Rectangle(30,455,626,26) });
         remove.ForeColor=red;
         changes.Click += delegate {
-            MessageBox.Show(this,Setup.ModName+"  v"+Release+"\n\n防反与连招\n左右滑步、翩跹与收刀十字斩可作为防反起手。收刀期间遇到玩家出刀，优先快速十字斩。\n\n翩跹 3061 / 3075\n第三、四刀前遇到反击优先续招。每次末刀被完美弹反，一条不同的变招获得 10% 权重，最多五次。第五条变招直接使用 3068，快步过半沿圆弧切入，保持原出刀时间。\n\n吐纳 3040\n三秒内分三段恢复生命，每段恢复最大生命值的 5%，同步恢复 10%、10%、15% 躯干。完成后每两秒恢复 1% 生命和躯干，持续 30 秒。生命和躯干均高于 90% 时，常规移动判定固定为 1，继续原逻辑。\n\n回生反应 20160\n花瓣出现时扣除最大生命值的 30% 和最大架势值的 60%。生命最低保留 1 点，架势最低为 0。\n\n安装器\n支持多目录管理、独立卸载、魄术链载、按动作合并与中断恢复。\nMod Engine © Katalash", "改动公告");
+            MessageBox.Show(this,Setup.ModName+"  v"+Release+"\n\n防反与连招\n左右滑步、翩跹与收刀十字斩可作为防反起手。收刀期间遇到玩家出刀，优先快速十字斩。\n\n翩跹 3061 / 3075\n第二刀结束立即抽签，第四刀前遇到反击仍优先续刀。1 号为 3023 接十字斩，2 号横云，3 号后撤收刀，4 号一文字，5、6 号直接十字斩，7～10 号初始续刀。每次末刀被完美弹反，依次将 7、8、9、10 号改为横云、一文字、3023 接十字斩、后撤收刀。上一签只排除一次。\n\n一文字两连\n3017 起手在 1.3 秒、3010 起手在 1.5 秒，各有 60% 概率追击。第二刀统一使用 3010，最多两连。\n\n吐纳 3040\n仅保留原生特效。0.168 秒恢复 5% 生命和 10% 架势，2.056 秒恢复 20% 架势，2.216 秒恢复 10% 生命并刷新缓回。此后每 2 秒恢复 1% 生命和 2% 架势，持续 60 秒。生命和躯干均高于 90% 时，常规移动判定固定为 1，继续原逻辑。\n\n回生反应 20160\n花瓣出现时扣除最大生命值的 30% 和最大架势值的 60%。生命最低保留 1 点，架势最低为 0。\n\n安装器\n支持多目录管理、独立卸载、魄术链载、按动作合并与中断恢复。\nMod Engine © Katalash", "改动公告");
         };
         scan.Click += async delegate { await Discover(); };
         install.Click += async delegate { await Execute("install"); };

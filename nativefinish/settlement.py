@@ -41,16 +41,16 @@ def timeline(session, paper):
                 yield f'{(t-b)/1000:+9.3f} ms {k} {d}'
 
 if __name__=='__main__':
+    if __package__:
+        from .combat_log import latest_session
+    else:
+        from combat_log import latest_session
     root=Path(__file__).resolve().parents[3]
-    with (root/'EmmaCombat.csv').open('rb') as f:
-        end=f.seek(0,2)
-        buf=b''
-        while end and b'# session ' not in buf:
-            n=min(end,1024*1024)
-            end-=n
-            f.seek(end)
-            buf=f.read(n)+buf
-    session=buf.rsplit(b'# session ',1)[-1].decode(errors='replace')
+    data=latest_session(root/'EmmaCombat.csv')
+    if not data:
+        print('No combat session recorded yet.')
+        raise SystemExit(0)
+    session=data.removeprefix(b'# session ').decode(errors='replace')
     paper=(line for name in ('battle_instinct.log.1','battle_instinct.log') if (root/name).exists()
            for line in (root/name).read_text(encoding='utf8',errors='replace').splitlines())
     for line in timeline(session,paper): print(line)

@@ -1,6 +1,7 @@
 static bool isSheath(int id){return id==3060 || id==3080;}
 struct Chain {
  int followSource=0;
+ bool ichimonjiSpent=false;
  ULONGLONG followUntil=0;
  int takeFollow(ULONGLONG now){
   int id=now<=followUntil?followSource:0;
@@ -24,35 +25,22 @@ struct Chain {
   switched=true;
   return true;
  }
- // Arm only from the dance variant. Ordinary 3015/3016 never own this chain.
- int upper=0;
- ULONGLONG upperUntil=0;
- int continuation(ULONGLONG now)const{
-  return now<=upperUntil && (upper==3015||upper==3016)?upper:0;
- }
- void upperFrame(int id,float a,float b,ULONGLONG now){
-  if(!upper)return;
-  if(now>upperUntil){upper=0;return;}
-  if(id==3061 && upper==-1)return;
-  if(id==3015 && upper==-1)upper=3015;
-  if(id==3016 && upper==3015)upper=3016;
-  if(id!=upper){upper=0;return;}
-  float point=id==3015?24.f/30:1.f;
-  if(a<point && b>=point){stage=id;expires=now+150;}
- }
  bool lastBlocked=false,collapsed=false;
- // Slots 1..5 stay fixed. Each deflect gives one of them a second slot in 6..10.
- int moved=0, routes[5]={1,2,3,4,5};
- int resolve(int slot)const{return slot>=6 && slot<6+moved?routes[slot-6]:slot;}
- void migrate(){
-  if(moved==5)return;
-  static std::mt19937 rng(static_cast<unsigned>(GetTickCount64()));
-  int i=std::uniform_int_distribution<int>(moved,4)(rng);
-  std::swap(routes[moved],routes[i]);
-  ++moved;
-  record("DANCE,moved=%d;route=%d",moved,routes[moved-1]);
+ // Exclude only the last actual draw, across cuts and separate dances.
+ int lastSlot=0,deflects=0;
+ int resolve(int slot)const{
+  // Keep physical slot identity for exclusion even when two slots share a route.
+  constexpr int routes[]={2,4,1,3};
+  return slot>=7 && slot<7+deflects?routes[slot-7]:slot;
  }
- int window=0;
+ int drawSize()const{return lastSlot?9:10;}
+ int draw(int rank){
+  if(rank<1 || rank>drawSize())return 0;
+  lastSlot=rank+(lastSlot && rank>=lastSlot);
+  stage=0;
+  return lastSlot;
+ }
+ bool window=false;
  ULONGLONG since=0,latest=0;
  bool counter=false,settled=false;
  bool parryDance(ULONGLONG now){
@@ -61,28 +49,35 @@ struct Chain {
   return true;
  }
  void danceFrame(float a,float b,ULONGLONG now,ULONGLONG strike){
-  for(int cut:{3,4}){
-   float start=(cut==3?59.f:71.f)/30, end=cut==3?65.f/30:2.719f;
-   if(b<start || a>=end)continue;
-   if(window!=cut){window=cut;since=now;counter=false;}
-   latest=now;
-   if(strike && strike>=since && strike<=now)counter=true;
-   if(b>=end){
-    stage=counter?-2:3061;
-    expires=now+150;
-    record("DANCE,cut=%d;counter=%d",cut,int(counter));
-    window=0;
-   }
+  if(a<59.f/30 && b>=59.f/30){
+   stage=3061;expires=now+150;
+   record("DANCE,cut=3;counter=0");
+  }
+  if(b<71.f/30 || a>=2.719f)return;
+  if(!window){window=true;since=now;counter=false;}
+  latest=now;
+  if(strike && strike>=since && strike<=now)counter=true;
+  if(b>=2.719f){
+   stage=counter?-2:3061;
+   expires=now+150;
+   record("DANCE,cut=4;counter=%d",int(counter));
+   window=false;
   }
  }
- bool fixedStep=false;
- ULONGLONG reserveUntil=0;
  int stage=0;
  ULONGLONG hit=0,expires=0;
  void frame(int id,float a,float b,ULONGLONG now,ULONGLONG strike=0) {
   if(id>=40000 || b<=a)return;
   if(id<9000 || id>=10000){
    if(followSource!=id || a<.001f)followSource=0;
+   // Both openers spend the same follow-up at their own combo flag 23.
+   if(id!=3017 && id!=3010)ichimonjiSpent=false;
+   else {
+    float point=id==3017?1.3f:1.5f;
+    if(!ichimonjiSpent && a<point && b>=point){
+     ichimonjiSpent=true;followSource=id;followUntil=now+120;
+    }
+   }
    if(id==3006 || id==3011 || id==3012 || id==3021 || id==3022 ||
       id==3015 || id==3016 || id==3013){
     // 3013 opens combo input only after the grab attempt.
@@ -116,15 +111,19 @@ struct Chain {
    source=0;opening=0;slashChosen=false;
   }
   if(id==3061 || id==3075){
-   if(a<.001f){window=0;hit=0;settled=false;}
-  }else if(id<9000 || id>=10000)window=0;
+   if(a<.001f){window=false;hit=0;settled=false;}
+  }else if(id<9000 || id>=10000)window=false;
   if(id==3075){
    // Map the short clip to the full dance clock for both late decisions.
    if(a<.001f){stage=0;record("SHORT,started=1");}
    id=3061;a+=1.2f;b+=1.2f;
   }
   if((id==8604||id==8605) && a<.035f && hit && now-hit<=100){
-   settled=true;hit=0;migrate();
+   settled=true;hit=0;
+   if(deflects<4){
+    ++deflects;
+    record("DANCE,moved=%d;slot=%d;route=%d",deflects,6+deflects,resolve(6+deflects));
+   }
    record("COUNTER,last_deflected=1");
   }
   if((id==8704||id==8705) && a<.035f && hit && now-hit<=120){
@@ -132,11 +131,7 @@ struct Chain {
    record("COUNTER,last_blocked=1");
   }
   if(id!=3061 && id<9000)hit=0;
-  if(a<.001f){
-   stage=0;
-   fixedStep=id==5201 && reserveUntil && now<=reserveUntil;
-   if(id==5201)reserveUntil=0;
-  }
+  if(a<.001f)stage=0;
   // The new event must not trigger vanilla 5025 -> 3020 on ordinary uppercuts.
   if(id==3015 || id==3016){
    float point=id==3015?.8f:1.f;
@@ -146,14 +141,13 @@ struct Chain {
   if((id==8704 || id==8705) && a<1.234f && b>=32.f/30.f-.00001f){
    stage=8704;expires=now+150;
   }
-  upperFrame(id,a,b,now);
   if(id==3061){
    if(!settled && a<3.2f && b>=3.0999f)hit=now;
    danceFrame(a,b,now,strike);
   }
   if(id>=5201 && id<=5203){
    float point=id==5201?.6f:.5f;
-   if(a<point && b>=point){stage=fixedStep?5204:id;expires=now+200;}
+   if(a<point && b>=point){stage=id;expires=now+200;}
   }
   // Keep the original 5025 breath decisions independent of the draw window.
   if(isSheath(id)){
@@ -169,11 +163,12 @@ struct Chain {
 static Chain chain;
 static SRWLOCK chainLock=SRWLOCK_INIT;
 
-// Pay posture alongside HP on each FX frame. Native 300200 is outside the clip.
+// Follow the native 4065 start and 4066 start/end, in animation seconds.
 struct VitalDelta { int hp=0,sp=0; };
 struct Recovery {
  ULONGLONG last=0,elapsed=0;
- int pulses=15,paid=0;
+ static constexpr int pulseCount=30;
+ int pulses=pulseCount,paid=0;
  float previous=0;
  bool reactionPaid=false;
  ULONGLONG breathReadyAt=0;
@@ -192,11 +187,11 @@ struct Recovery {
    if(posture>=0 && sp>posture){
     // Never overwrite a hit that arrived after the read.
     int seen=InterlockedCompareExchange(current,posture,sp);
-    if(seen==sp){blockedSp+=sp-posture;sp=posture;}
+    if(seen==sp){if(detailed)blockedSp+=sp-posture;sp=posture;}
     else {if(seen<0 || seen>cap){posture=-1;return;}sp=seen;}
    }
    posture=sp;postureCap=cap;
-   if(delta || b>=3.f){
+   if(detailed && (delta || b>=3.f)){
     record("BREATH_SP,frame=%.5f;before=%d;blocked=%d",b,sp,blockedSp);
     blockedSp=0;
    }
@@ -222,15 +217,18 @@ struct Recovery {
   }
   if(id==3040){
    if(a<.001f || b+.001f<previous){paid=0;posture=-1;blockedSp=0;}
-   // The last reward is at 89/30 s. Cool down through the end of the
-   // three-second clip, including when playback skips the exact last frame.
+   // Regen starts on reward 3. The cooldown still extends past clip exit.
    if(paid==3 && previous<3.f && b>=3.f)breathReadyAt=now+1000;
    previous=b;
-   while(paid<3 && b+.00002f>=(paid==2?89.f/30:paid+1.f)){
-    ++paid;
-    gain.hp+=part(hpCap,5,paid);
-    gain.sp+=paid==3?part(spCap,15,1):part(spCap,10,paid);
-    record("BREATH,stage=%d;hp=%d;sp=%d",paid,gain.hp,gain.sp);
+   struct Reward { float at; int hp,sp; };
+   static constexpr Reward rewards[]={{.168f,5,10},{2.056f,0,20},{2.216f,10,0}};
+   while(paid<3 && b+.00002f>=rewards[paid].at){
+    const auto& reward=rewards[paid++];
+    int hp=part(hpCap,reward.hp,1),sp=part(spCap,reward.sp,1);
+    gain.hp+=hp;
+    gain.sp+=sp;
+    if(detailed && paid==2)record("BREATH_POSTURE,frame=%.5f;sp=%d",b,sp);
+    record("BREATH,stage=%d;hp=%d;sp=%d;frame=%.5f",paid,hp,sp,b);
     if(paid==3){
      breathReadyAt=now+1000+ULONGLONG(std::ceil((std::max)(0.f,3.f-b)*1000.f));
      record("BREATH_COOLDOWN,frame=%.5f;ready=%llu",b,breathReadyAt);
@@ -238,13 +236,13 @@ struct Recovery {
     }
    }
   }
-  if(pulses==15 || now<=last)return gain;
+  if(pulses==pulseCount || now<=last)return gain;
   auto dt=now-last;last=now;
   if(dt>250)return gain;
   elapsed+=dt;
   if(elapsed<2000)return gain;
   elapsed-=2000;++pulses;
-  int hp=part(hpCap,1,pulses),sp=part(spCap,1,pulses);
+  int hp=part(hpCap,1,pulses),sp=part(spCap,2,pulses);
   record("REGEN,pulse=%d;hp=%d;sp=%d",pulses,hp,sp);
   gain.hp+=hp;gain.sp+=sp;
   return gain;

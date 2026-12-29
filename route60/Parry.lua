@@ -131,7 +131,7 @@ function Interrupt(self,ai,goal)
         local finish=nil
         -- The interrupt and Update share a single consumable decision.
         local source=0
-        if stage==-1 or stage==3015 or stage==3016 then source=ai:GetNumber(740099) end
+        if stage==-1 then source=ai:GetNumber(740099) end
         if (source==3015 or source==3016) and ai:GetRandam_Int(1,100)<=50 then
             ai:GetNumber(740079)
             goal:ClearSubGoal()
@@ -158,16 +158,14 @@ function Interrupt(self,ai,goal)
             end
         elseif stage==-2 then return false
         elseif stage==3061 then
-            local slot=ai:GetRandam_Int(1,10)
-            local r=ai:GetNumber(740040+slot)
+            local rank=ai:GetRandam_Int(1,ai:GetNumber(740040))
+            local r=ai:GetNumber(740040+rank)
             if r==1 then nextId=3023 finish=3019
-            elseif r==2 then nextId=3023 finish=3027
+            elseif r==2 then nextId=3062
             elseif r==3 then nextId=3080
-            elseif r==4 then nextId=3068 -- Same arc as Kengeki10.
-            elseif r==5 then nextId=3019
+            elseif r==4 then nextId=3017
+            elseif r==5 or r==6 then nextId=3019
             else return false end
-        elseif stage==3015 then nextId=3016 finish=3019
-        elseif stage==3016 then nextId=3019
         elseif stage==5201 then
             local r=ai:GetRandam_Int(1,100)
             if r<=30 then nextId=3061
@@ -177,9 +175,6 @@ function Interrupt(self,ai,goal)
             local r=ai:GetRandam_Int(1,100)
             if r<=danceChance then nextId=3061
             elseif r<=60 then nextId=3060 end
-        elseif stage==5204 then
-            -- Legacy reserved step.
-            return false
         elseif stage==8704 then
             return native(self,ai,goal)
         else
@@ -219,7 +214,7 @@ end
 
 function Activate(self,ai,goal)
     local function native(self,ai,goal) end
-    -- Replanning must not restart 3040 or replace a committed uppercut.
+    -- Replanning must not restart 3040.
     if ai:GetNumber(740094)==1 then
         goal:AddSubGoal(GOAL_COMMON_Wait,0.1,TARGET_SELF,0,0,0)
         return
@@ -230,17 +225,6 @@ function Activate(self,ai,goal)
         ai:AddObserveSpecialEffectAttribute(TARGET_SELF,5028)
         ai:GetNumber(743040)
         goal:AddSubGoal(GOAL_COMMON_AttackTunableSpin,5,3040,pending==1 and TARGET_SELF or TARGET_ENE_0,9999,0,0,0,0)
-        return
-    end
-    local upper=ai:GetNumber(740097)
-    if upper==3015 or upper==3016 then
-        ai:AddObserveSpecialEffectAttribute(TARGET_SELF,5025)
-        if upper==3015 then
-            ai:GetNumber(743016)
-            goal:AddSubGoal(GOAL_COMMON_ComboRepeat,5,3016,TARGET_ENE_0,9999,0)
-        end
-        ai:GetNumber(743019)
-        goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3019,TARGET_ENE_0,9999,0,0)
         return
     end
     return native(self,ai,goal)
@@ -265,7 +249,7 @@ function Update(self,ai,goal)
     local source=ai:GetNumber(740099)
     local follow=nil
     if source==3006 then follow=3008
-    elseif source==3011 or source==3012 or source==3021 or source==3022 then follow=3010
+    elseif source==3011 or source==3012 or source==3021 or source==3022 or source==3017 or source==3010 then follow=3010
     elseif source==3015 or source==3016 or source==3013 then follow=3017 end
     if follow then
         local chance=follow==3017 and 50 or 60
@@ -295,7 +279,7 @@ function Update(self,ai,goal)
     end
     if ai:GetDist(TARGET_ENE_0)>1 and not ai:IsLadderAct(TARGET_SELF)
        and not ai:IsStartAttack() and ai:GetNumber(740073)~=1
-       and ai:GetNumber(740095)~=1 and ai:GetNumber(740097)==0
+       and ai:GetNumber(740095)~=1
        and ai:GetNumber(740098)==1 then
         local hp,sp=ai:GetHpRate(TARGET_SELF),ai:GetSpRate(TARGET_SELF)
         local sides=(hp<0.5 or sp<0.5) and 5 or 4

@@ -1,15 +1,16 @@
 from pathlib import Path
 import subprocess, sys, tempfile
 import timeline as t
-src=Path("breathfx/updated.tae").read_bytes()
+# Start before the three extra 300020 cues were appended.
+src=Path("thirds/updated.tae").read_bytes()
 t.b=bytearray(src)
 ev=list(t.events(3040))
 assert ev[0][1]==401 and ev[0][4].startswith("a8940400")
-assert ev[32][1:4]==(96,2.967,3.133)
 # Keep both native recovery events outside the 3s clip. The DLL pays all stages.
 assert ev[0][2:4]==(5.464,5.816)
 assert not any(k==401 and a<3 for _,k,a,z,p in ev)
-assert [(a,z) for _,k,a,z,p in ev if k==96 and p.startswith("f4930400")]==[(1.,1.167),(2.,2.167),(2.967,3.133)]
+assert [(t.s.unpack('<ii',bytes.fromhex(p))[0],a,z) for _,k,a,z,p in ev if k==96]==[
+    (4065,.168,2.136),(4066,2.056,2.216)]
 # Open combo input as soon as the sheath starts. Reuse time zero, never
 # rewrite a shared timestamp (the same times also control unrelated events).
 for action, flags in [(3060,{23}), (3080,{23,73,122})]:
@@ -47,6 +48,23 @@ def move_final(action,old,point,end):
         (i,k,point if a==old and z==end else a,z,p) for i,k,a,z,p in before]
 move_final(3061,3.,2.719,3.1)
 move_final(3075,1.8,1.519,1.9)
+
+def route_after_second(action,old,second_end,third_hit):
+    before=list(t.events(action))
+    hits=[r for r in before if r[1]==1]
+    assert len(hits)==4 and hits[1][3]==second_end and hits[2][2]==third_hit
+    inputs=[r for r in before if r[2:4]==(old,third_hit) and gate(r) in gates]
+    assert sorted(map(gate,inputs))==sorted(gates)
+    events=t.anim(action)[1][0]
+    # Reuse the exact end of hit 2, including its sub-millisecond fraction.
+    start,=t.read('Q',events+24*hits[1][0]+8)
+    for row in inputs:
+        t.s.pack_into('<Q',t.b,events+24*row[0],start)
+    assert list(t.events(action))==[
+        (r[0],r[1],second_end,r[3],r[4]) if r in inputs else r for r in before]
+
+route_after_second(3061,2.167,1.967,2.267)
+route_after_second(3075,.967,.767,1.067)
 
 # Reserve the full 5.7 s reaction before permitting AI transitions.
 # Only flag 78 owns 5.033. The earlier times are shared with other events.
@@ -99,4 +117,9 @@ data,=t.read('Q',t.anim(20160)[1][0]+24*petal_event+16)
 assert t.read('iii4B',data+16)==(300953,203,-1,0,1,1,0)
 for action in (5201,5202,5203,3061):
     assert [r[2:4] for r in t.events(action) if dodge(r)]==[(0.,.35)]
+assert list(t.events(3040))==ev
+# The DLL uses unrounded animation thresholds.
+for index,points in [(11,(.168,2.136)),(18,(2.056,2.216))]:
+    refs=t.read('2Q',t.anim(3040)[1][0]+24*index)
+    assert all(abs(t.read('f',ref)[0]-point)<1e-6 for ref,point in zip(refs,points))
 Path("nativefinish/updated.tae").write_bytes(t.b)

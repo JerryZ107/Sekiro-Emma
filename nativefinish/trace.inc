@@ -3,11 +3,15 @@
 #include <cstdarg>
 #include <cstring>
 #include <cstddef>
+// Set once before installing hooks. Skip sampling as well as formatting in key mode.
+static bool detailed=false;
+#include "combat_log.inc"
 static LARGE_INTEGER freq,startQ;
 static SRWLOCK qlock=SRWLOCK_INIT;
 static char lines[4096][224],pending[4096][224];
 static unsigned count=0,lost=0;
 static void record(const char *fmt,...){
+ if(!logging.load(std::memory_order_relaxed))return;
  LARGE_INTEGER t;QueryPerformanceCounter(&t);
  long long us=(t.QuadPart-startQ.QuadPart)*1000000LL/freq.QuadPart;
  AcquireSRWLockExclusive(&qlock);
@@ -23,18 +27,24 @@ static void drain(){
  unsigned n=count,drop=lost;count=lost=0;
  memcpy(pending,lines,n*sizeof(lines[0]));
  ReleaseSRWLockExclusive(&qlock);
- if(logfile && (n||drop)){
-  for(unsigned i=0;i<n;i++)fprintf(logfile,"%s\n",pending[i]);
-  if(drop)fprintf(logfile,"# lost=%u\n",drop);
-  fflush(logfile);
- }
+ if(!logfile || (!n&&!drop))return;
+ // Rotate between batches, outside the combat lock. Count actual bytes in binary mode.
+ char loss[48]={};
+ if(drop)sprintf_s(loss,"# lost=%u\r\n",drop);
+ size_t bytes=strlen(loss);
+ for(unsigned i=0;i<n;i++)bytes+=strlen(pending[i])+2;
+ static_assert(sizeof(pending)+4096+sizeof(loss)+sizeof(sessionHeader)<logLimit);
+ if(logBytes+bytes>logLimit && !rotateCombatLog())return;
+ for(unsigned i=0;i<n;i++)fprintf(logfile,"%s\r\n",pending[i]);
+ if(drop)fputs(loss,logfile);
+ if(fflush(logfile) || ferror(logfile))closeCombatLog();
+ else logBytes+=bytes;
 }
 #include "chain.inc"
 #include "pending.inc"
 using Ptr=uintptr_t;
 template<class T> static T at(Ptr a){return *(const T*)a;}
 #include "retreat.inc"
-#include "petals.inc"
 static std::atomic<Ptr> emmaData{0},activeTable{0};
 static std::atomic<int> previousHP{-1};
 static thread_local int currentActor=0,currentAnim=-1;
@@ -74,7 +84,7 @@ static int identify(Ptr chr,int id,Ptr &data,int &hp,int &maxhp){
   if(table!=activeTable.load()||data!=emmaData.load()){
    if(!fingerprint(table))return 0;
    AcquireSRWLockExclusive(&chainLock);chain={};recovery={};retreat={};pendingBreath={};ReleaseSRWLockExclusive(&chainLock);
-   wolfStrike=attackUntil=guardUntil=breathUntil=sheathUntil=0;activeTable=table;emmaData=data;previousHP=-1;
+   wolfStrike=breathUntil=sheathUntil=0;activeTable=table;emmaData=data;previousHP=-1;
    record("EMMA,table=%d;events3061=%d",at<int>(table+0x68),at<int>(lookup(table,3061)+32));
   }
   hp=at<int>(data+0x130);maxhp=at<int>(data+0x134);
@@ -112,15 +122,14 @@ static Tick tick0;
 static std::atomic<bool> tickSeen{false};
 static std::atomic<ULONGLONG> wolfWindup{};
 static void tick(int id,float a,float b,float duration,Ptr chr){
- if(!tickSeen.exchange(true))record("TICK_FIRST,id=%d",id);
+ if(detailed && !tickSeen.exchange(true))record("TICK_FIRST,id=%d",id);
  Ptr data=0;int hp=-1,maximum=-1;
  int who=identify(chr,id,data,hp,maximum);
  int parent=currentActor,oldAnim=currentAnim;bool old8=saw8;
  currentActor=who;currentAnim=id;saw8=false;
  if(who==1 && b>a && emmaData.load()){
   auto now=GetTickCount64();
-  vitals("frame",id);
-  observeWolf(id,now);
+  if(detailed)vitals("frame",id);
   if(a<.001f && id>=50300000 && id<50400000)wolfWindup=now;
   if(a<.001f && ((id>=50300000&&id<=50300111)||(id>=50301000&&id<=50302111)||
        (id>=50313000&&id<=50315100)))wolfStrike=now;
@@ -136,7 +145,7 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
     sheathUntil=isSheath(id)?now+80:0;
    }
    if(b>a)sampleRetreat(chr,now);
-   if(id==3068 && b>a && (a<.001f || (a<14.f/30 && b>=14.f/30)
+   if(detailed && id==3068 && b>a && (a<.001f || (a<14.f/30 && b>=14.f/30)
        || (a<23.f/30 && b>=23.f/30) || (a<.9f && b>=.9f))){
     record("ARC3068,frame=%.4f;range=%.3f",b,retreat.last && now-retreat.last<80?retreat.range:-1.f);
    }
@@ -147,19 +156,20 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
    if(healReady.load())recovery.pausePosture(id,a,b,(volatile LONG*)(data+0x148),spCap,amount.sp);
   }
   ReleaseSRWLockExclusive(&chainLock);
+  if(!detailed && a<.001f && b>a && ((id>=3000 && id<4000) || (id>=5201 && id<=5203) || id==20160))
+   record("ACTION,id=%d",id);
   health(hp,maximum,"frame");
   applyPulse(data,amount);
  }
  tick0(id,a,b,duration,chr);
- if(who==2 && id==20160)petalPosition(chr,a,b);
- if(who==2)record("FRAME,id=%d;a=%.5f;b=%.5f;dur=%.4f;hp=%d;event8=%d",id,a,b,duration,hp,int(saw8));
- if(who==1 && emmaData.load() && (a<0.04f||id>=3000))record("WOLF,id=%d;a=%.4f;b=%.4f",id,a,b);
+ if(detailed && who==2)record("FRAME,id=%d;a=%.5f;b=%.5f;dur=%.4f;hp=%d;event8=%d",id,a,b,duration,hp,int(saw8));
+ if(detailed && who==1 && emmaData.load() && (a<0.04f||id>=3000))record("WOLF,id=%d;a=%.4f;b=%.4f",id,a,b);
  currentActor=parent;currentAnim=oldAnim;saw8=old8;
 }
 static void setHP(Ptr data,int value){
- bool wolf=data && emmaData.load() && data==playerModule();
+ bool wolf=detailed && data && emmaData.load() && data==playerModule();
  bool match=data && data==emmaData.load();
- int before=(match||wolf)?at<int>(data+0x130):0;
+ int before=detailed && (match||wolf)?at<int>(data+0x130):0;
  set0(data,value);
  if(wolf && data==playerModule()){
   int after=at<int>(data+0x130);
@@ -167,7 +177,7 @@ static void setHP(Ptr data,int value){
  }
  if(match){
   int now=at<int>(data+0x130);
-  if(before!=now)record("HP_WRITE,old=%d;new=%d;requested=%d",before,now,value);
+  if(detailed && before!=now)record("HP_WRITE,old=%d;new=%d;requested=%d",before,now,value);
   health(now,at<int>(data+0x134),"setter");
  }
 }
@@ -247,44 +257,35 @@ static float number(Ptr ai,int key){
   return ready?1.f:0.f;
  }
 
- if(key==740096 || key==740097){
-  AcquireSRWLockExclusive(&chainLock);
-  auto now=GetTickCount64();
-  if(key==740096){chain.upper=-1;chain.upperUntil=now+4800;}
-  int result=chain.continuation(now);
-  ReleaseSRWLockExclusive(&chainLock);
-  return float(result);
- }
  if(key==740093){
   auto now=GetTickCount64();
-  attackUntil=now+65;
   AcquireSRWLockExclusive(&chainLock);
   bool keep=chain.parryDance(now);
   ReleaseSRWLockExclusive(&chainLock);
   return keep?1.f:0.f;
  }
- if(key>=740041 && key<=740050){
-  int slot=key-740040;
+ if(key==740040){
   AcquireSRWLockShared(&chainLock);
-  int route=chain.resolve(slot);
+  int size=chain.drawSize();
   ReleaseSRWLockShared(&chainLock);
-  record("DANCE,slot=%d;route=%d",slot,route);
+  return float(size);
+ }
+ if(key>=740041 && key<=740050){
+  AcquireSRWLockExclusive(&chainLock);
+  int previous=chain.lastSlot;
+  int slot=chain.draw(key-740040);
+  int route=chain.resolve(slot);
+  ReleaseSRWLockExclusive(&chainLock);
+  record("DANCE,slot=%d;previous=%d;route=%d",slot,previous,route);
   return float(route);
  }
  if(key==740094)return GetTickCount64()<=breathUntil.load()?1.f:0.f;
  if(key==740095)return GetTickCount64()<=sheathUntil.load()?1.f:0.f;
- if(key==745201){
-  AcquireSRWLockExclusive(&chainLock);
-  chain.reserveUntil=GetTickCount64()+600;
-  ReleaseSRWLockExclusive(&chainLock);
-  record("QUEUED,id=5201;follow=3040");
-  return 0.f;
- }
  if(key==740099 || key==740079){
   AcquireSRWLockExclusive(&chainLock);
   int id=0;
   if(key==740099)id=chain.takeFollow(GetTickCount64());
-  else {chain.upper=0;chain.stage=-1;chain.expires=GetTickCount64()+300;}
+  else {chain.stage=-1;chain.expires=GetTickCount64()+300;}
   ReleaseSRWLockExclusive(&chainLock);
   if(id)record("FOLLOW,source=%d",id);
   return float(id);
@@ -293,7 +294,7 @@ static float number(Ptr ai,int key){
   AcquireSRWLockShared(&chainLock);
   int keep=chain.keepAttack(GetTickCount64());
   ReleaseSRWLockShared(&chainLock);
-  if(keep)record("ATTACK,keep=%d",keep);
+  if(detailed && keep)record("ATTACK,keep=%d",keep);
   return keep?1.f:0.f;
  }
  if(key==740038){
@@ -301,40 +302,44 @@ static float number(Ptr ai,int key){
   int source=chain.source;
   bool keep=isSheath(source) && GetTickCount64()<chain.sheathStartupUntil;
   ReleaseSRWLockShared(&chainLock);
-  if(keep)record("SHEATH,prevent_restart=%d",source);
+  if(detailed && keep)record("SHEATH,prevent_restart=%d",source);
   return keep?1.f:0.f;
  }
  if(key==740090){
   AcquireSRWLockShared(&chainLock);
   int stage=chain.read(GetTickCount64());
   ReleaseSRWLockShared(&chainLock);
-  record("BRANCH,stage=%d",stage);
+  if(detailed)record("BRANCH,stage=%d",stage);
   return float(stage);
  }
  if(key>=740000&&key<=755211){
   if(key>=750000)record("CHOICE,id=%d",key-750000);
-  else if(key>=740101&&key<=740110)record("ROLL,value=%d",key-740100);
   else if(key>=743000&&key<744000)record("QUEUED,id=%d",key-740000);
-  else if(key==740000)record("PARRY,check=1");
-  else record("SKIP,reason=%d",key-740000);
+  else if(detailed){
+   if(key>=740101&&key<=740110)record("ROLL,value=%d",key-740100);
+   else if(key==740000)record("PARRY,check=1");
+   else record("SKIP,reason=%d",key-740000);
+  }
  }
  return number0(ai,key);
 }
 static void inspectEvent(Cursor* c){
  __try{
   if(!c||!currentActor)return;
-  if(currentActor==2 && currentAnim==20160 && c->type==96 && c->params &&
-     at<int>((Ptr)c->params)==300953 && (c->begin||c->finish)){
-   record("PETAL_FX,fx=300953;dummy=%d;begin=%d;end=%d;from=%.4f;to=%.4f",
-          at<int>((Ptr)c->params+4),int(c->begin),int(c->finish),c->from,c->to);
+  // Attack timing drives real counter decisions even with all logging disabled.
+  if(currentActor==1 && c->type==1 && c->begin && !c->finish)wolfStrike=GetTickCount64();
+  if(!detailed)return;
+  if(currentActor==2 && currentAnim==3040 && c->params && (c->begin||c->finish) &&
+     (c->type==96 || c->type==128 || c->type==131)){
+   record("BREATH_CUE,type=%u;param0=%d;param1=%d;begin=%d;end=%d;from=%.5f;to=%.5f",
+          c->type,at<int>((Ptr)c->params),at<int>((Ptr)c->params+4),
+          int(c->begin),int(c->finish),c->from,c->to);
   }
   if(emmaData.load())settlementEvent(c);
   if(currentActor==2 && c->type==0 && c->params && *(int*)c->params==8){
    saw8=true;
    record("EVENT8,id=%d;a=%.5f;b=%.5f;begin=%d;end=%d",currentAnim,c->from,c->to,int(c->begin),int(c->finish));
   }
-  if(currentActor==1 && c->type==1 && c->begin && !c->finish)wolfStrike=GetTickCount64();
-  if(currentActor==1 && c->type==1 && !c->finish)attackUntil=GetTickCount64()+65;
   if(currentActor==1 && emmaData.load() && c->type==1 && (c->begin||c->finish))
    record("WOLF_ATTACK,id=%d;t=%.4f;begin=%d;end=%d",currentAnim,c->to,int(c->begin),int(c->finish));
  }__except(EXCEPTION_EXECUTE_HANDLER){}

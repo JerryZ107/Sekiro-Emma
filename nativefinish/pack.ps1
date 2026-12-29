@@ -18,8 +18,8 @@ function Build-EmmaV5($source,$out,$changes) {
  }
  "Checked $out $($r.Files.Count) files"
 }
-$src='../breathfx/ani.dcx'
+$src='../thirds/ani.dcx'
 $orig=[SoulsFormats.BND4]::Read("$pwd/$src")
 $tae=@($orig.Files | Where-Object { [IO.Path]::GetFileName($_.Name) -eq 'c7400.tae' })
-if($tae.Count -ne 1 -or ![Linq.Enumerable]::SequenceEqual[byte]($tae[0].Bytes,[IO.File]::ReadAllBytes("$pwd/../breathfx/updated.tae"))){throw 'baseline'}
+if($tae.Count -ne 1 -or ![Linq.Enumerable]::SequenceEqual[byte]($tae[0].Bytes,[IO.File]::ReadAllBytes("$pwd/../thirds/updated.tae"))){throw 'baseline'}
 Build-EmmaV5 $src ani.dcx @{'c7400.tae'='updated.tae';'a000_003075.hkx'='../instant/instant.hkx'}

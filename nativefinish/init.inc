@@ -20,16 +20,9 @@ static DWORD WINAPI init(void*){
  if(!checkResources())return 0;
 #endif
  QueryPerformanceFrequency(&freq); QueryPerformanceCounter(&startQ);
- wchar_t path[MAX_PATH]={};
- if(GetModuleFileNameW(nullptr,path,MAX_PATH)>=MAX_PATH-24)return 0;
- auto sep=wcsrchr(path,L'\\');if(!sep)return 0;
- wcscpy_s(sep+1,24,L"EmmaCombat.csv");logfile=_wfsopen(path,L"a",_SH_DENYNO);
- if(!logfile)return 0;
- SYSTEMTIME time;GetLocalTime(&time);
  base=(Ptr)GetModuleHandleW(nullptr);
- fprintf(logfile,"# session %04u-%02u-%02u %02u:%02u:%02u.%03u pid=%lu base=%p\nus,thread,event,details\n",time.wYear,time.wMonth,time.wDay,time.wHour,time.wMinute,time.wSecond,time.wMilliseconds,GetCurrentProcessId(),(void*)base);
- fflush(logfile);
- for(int i=0;i<8;++i)speeds[i]={float(i+1),float(i+1),{0,0}};
+ wchar_t path[MAX_PATH]={};
+ if(GetModuleFileNameW(nullptr,path,MAX_PATH)<MAX_PATH)openCombatLog(path);
  // The loader can run before the game has finished mapping its executable code.
  Sleep(3000);
  for(int attempt=0;attempt<120;attempt++){
@@ -57,5 +50,6 @@ static DWORD WINAPI init(void*){
   install("dispatch1",0x654a8c,s1,(void*)normal,(void**)&normal0);
   install("dispatch2",0xb4fd9c,s2,(void*)extra,(void**)&extra0);
  }
- for(;;){drain();Sleep(120);}
+ while(logfile){drain();Sleep(120);}
+ return 0;
 }
