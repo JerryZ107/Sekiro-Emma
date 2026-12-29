@@ -46,7 +46,7 @@ public static class Petals {
         var entry=pkg.Files.SingleOrDefault(f=>String.Equals(Path.GetFileName(f.Name),Name,StringComparison.OrdinalIgnoreCase));
         bool matches=entry!=null && entry.Bytes.SequenceEqual(effect);
         if(entry!=null && !matches) {
-            // Upgrade only the known 1.1.22 through 1.2.1 effects.
+            // Upgrade only the known 1.1.22 through 1.2.2 effects.
             using(var sha=System.Security.Cryptography.SHA256.Create()) {
                 string hash=BitConverter.ToString(sha.ComputeHash(entry.Bytes)).Replace("-","");
                 if(hash!="3E28338B5717E20A33CD894248104F5123F934918BD8FF35EBE2FB69F6F17745" &&
@@ -58,7 +58,8 @@ public static class Petals {
                    hash!="ABB1EC9A46CDC707CF583D2DAAD207D08119DBE201B398CCC81FFBAFF008D648" &&
                    hash!="1B061767D8DF9F07EB066C5B647C823501427D46AFD083AD677416622BEE1776" &&
                    hash!="D0A3039324C3AC1CE06C53DB6377420D87368FDB871A5A486D8685A794C2FFF5" &&
-                   hash!="42D976B8AC946C87C141F8D7D81C249F4E33DDE078AB356D0545E6425C8E535B")
+                   hash!="42D976B8AC946C87C141F8D7D81C249F4E33DDE078AB356D0545E6425C8E535B" &&
+                   hash!="C4C78513E781F916B6494F94871A7ED0327F1DFB2DE63B7B36098C6BCCAD06F7")
                     throw new InvalidDataException("公共特效编号 300953 已被其他修改使用");
             }
         }

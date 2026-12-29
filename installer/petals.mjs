@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { BasicNode, NodeAttributes, StaticNodeTransform, OneTimeEmitter, PointEmitterShape,
-  ParticleAttributes, PointSprite } from '../../苇名一心/blade/package/dist/fxr.js'
+import { Action, BasicNode, NodeAttributes, StaticNodeTransform, OneTimeEmitter, PointEmitterShape,
+  ParticleAcceleration, ParticleAttributes, PointSprite, RandomDeltaProperty } from '../../苇名一心/blade/package/dist/fxr.js'
 import { AttachMode, FXR, Game, InitialDirection, Keyframe, LinearProperty, NodeTranslation } from '../../苇名一心/blade/package/dist/fxr.js'
 
 // FXR.read starts at byte zero even when a Node Buffer shares an allocation.
@@ -20,7 +20,7 @@ assert.equal(petals[0].nodes.length, 0)
 copy.root.nodes.splice(0, copy.root.nodes.length, visuals)
 visuals.nodes.splice(0, visuals.nodes.length, emitter)
 emitter.nodes.splice(0, emitter.nodes.length, ...petals)
-// The source follows the torso path. Airborne petals follow only Emma's base.
+// Only the source follows the torso path.
 const rain = petals[0].configs[0]
 assert.equal(visuals.configs[0].emitterShape.direction, InitialDirection.Up)
 assert.equal(rain.emitterShape.direction, InitialDirection.Down)
@@ -63,9 +63,16 @@ visuals.configs[0].nodeMovement = new NodeTranslation({
 })
 emitter.configs[0].nodeAttributes.attachment = AttachMode.Parent
 rain.nodeAttributes.attachment = AttachMode.Parent
-// Dummy 203 is fixed at the actor origin. Follow its translation directly
-// throughout particle life, ignoring yaw and the emitter's torso animation.
-rain.particleAttributes.attachment = AttachMode.DummyPolyTranslation
+// Sample the emitter position once at birth. Bias the launch towards the
+// rim of an upward cone, then let world gravity bend the path downwards.
+// Keep the mesh's random spin, but remove random turns and external forces.
+rain.particleAttributes.attachment = AttachMode.None
+rain.emitterShape.direction = InitialDirection.Up
+rain.directionSpread.angle.value = 80
+rain.directionSpread.distribution = -.5
+rain.particleModifier.speed = RandomDeltaProperty(.375, .09375, 591464068)
+rain.particleMovement = new ParticleAcceleration({gravity: .5625})
+rain.particleForceMovement = new Action()
 // A point at the exact centre of the spawn box, plus a separate reference
 // above the character origin. Neither point drifts with the falling petals.
 function marker(attachment, offset, color) {
@@ -104,7 +111,23 @@ assert.equal(path.keyframes.length, torsoXZ.length)
 assert.ok(path.keyframes.every(key => key.value[1] === 0))
 assert.equal(parent.configs[0].nodeAttributes.attachment, AttachMode.Parent)
 assert.equal(leaf.nodeAttributes.attachment, AttachMode.Parent)
-assert.equal(leaf.particleAttributes.attachment, AttachMode.DummyPolyTranslation)
+assert.equal(leaf.particleAttributes.attachment, AttachMode.None)
+assert.equal(leaf.emitterShape.direction, InitialDirection.Up)
+assert.ok(leaf.particleMovement instanceof ParticleAcceleration)
+assert.equal(leaf.particleMovement.acceleration.value, 0)
+assert.equal(leaf.particleForceMovement.toJSON(), null)
+// Check the highest and lowest trajectories after serialization. Even the
+// steepest launch should crest within a second and fall before fading out.
+const speed = leaf.particleModifier.speed.toJSON()
+const spread = leaf.directionSpread.angle.value * Math.PI / 180
+const gravity = leaf.particleMovement.gravity.value
+const life = leaf.particleAttributes.duration.value
+const fastest = speed.value + speed.modifiers[0].max
+const slowest = speed.value - speed.modifiers[0].max
+const drop = vy => gravity * life ** 2 / 2 - vy * life
+assert.ok(fastest / gravity < 1)
+assert.ok(drop(fastest) > 1 && drop(slowest * Math.cos(spread)) < 2.6)
+assert.ok(slowest * Math.sin(spread) * life > .75)
 assert.deepEqual(anchor.configs[0].nodeTransform.offset.map(x=>x+0), [0,wolfHeight,0])
 assert.deepEqual(parent.configs[0].nodeTransform.offset.map(x=>x+0), [0,0,1])
 assert.deepEqual(leaf.nodeTransform.offset.map(x=>x+0), [0,0,1])
