@@ -150,7 +150,7 @@ for _,s in ipairs({0,3061,-2,3080,5201,5202,5203}) do
     elseif pick==4 then target=3017
     elseif pick==5 or pick==6 then target=3019 end
    end
-   if s==3080 and v<1 and i<=(v<0.5 and 60 or 30) then target=3040 end
+   if s==3080 and i<=(v<0.5 and 80 or 50) then target=3040 end
    if s==5201 and i<=60 then target=i<=30 and 3061 or 3060 end
    if (s==5202 or s==5203) and i<=60 then target=i<=(v<0.4 and 20 or 40) and 3061 or 3060 end
    if follow then assert(table.getn(actions)==2 and actions[1][1]==4 and actions[2][1]==3 and actions[2][3]==follow)
@@ -171,38 +171,39 @@ local function checkBreath()
 end
 GOAL_RESULT_Continue=10
 function Update_Default_NoSubGoal() return 11 end
-local moving,attacking
-function ai:IsStartAttack() return attacking end
-function ai:GetNumber(n) if n==740098 then return moving elseif n==740090 then return stage end return 0 end
-local sides,drawCount,checks
-checks=0
+local drawCount
+function ai:IsStartAttack() return false end
 function ai:GetRandam_Int(a,z)
- assert(a==1 and z==sides and roll<=z)
+ assert(a==1 and z==100 and roll<=z)
  drawCount=drawCount+1
  return roll
 end
-for _,d in ipairs({0.99,1,1.01,4.49,4.5,6,30}) do
- for _,h in ipairs({0,0.499,0.5,0.9,0.9001,0.999,1}) do
-  for _,v in ipairs({0,0.499,0.5,0.9,0.9001,0.999,1}) do
-   sides=math.min(h,v)<0.5 and 5 or 4
-   for l=0,3 do
-    for i=1,sides do
-     actions={} clears=0 distance=d hp=h sp=v ladder=l==1 roll=i moving=l==2 and 0 or 1 attacking=l==3
-     drawCount=0
-     local result=Goal.Update(Goal,ai,ai)
-     local eligible=d>1 and l==0
-     local random=eligible and math.min(h,v)<=0.9
-     assert(drawCount==(random and 1 or 0))
-     if random and i>1 then
-      assert(result==10 and clears==1) checkBreath()
-     else assert(result==11 and clears==0 and table.getn(actions)==0) end
-     checks=checks+1
-    end
+do
+ local oldNumber=ai.GetNumber
+ ladder=false
+ for _,d in ipairs({1,2,2.001,3.999,4,6}) do
+  function ai:GetNumber(k)
+   assert(k~=740098 and k~=740083)
+   if k==740073 then return sp>=0.8 and 1 or 0 end
+   if k>=740111 and k<=740113 then
+    assert(k==(d<=2 and 740111 or (d<4 and 740112 or 740113)))
+    return d<=2 and 0 or (d<4 and 60 or 80)
+   end
+   return oldNumber(self,k)
+  end
+  for _,v in ipairs({0,0.499,0.5,0.799,0.8,1}) do
+   local chance=(d<=2 or v>=0.8) and 0 or (v<0.5 and 80 or (d<4 and 40 or 30))
+   for i=1,100 do
+    sp=v distance=d roll=i actions={} clears=0 drawCount=0
+    local result=Goal.Update(Goal,ai,ai)
+    assert(drawCount==(chance>0 and 1 or 0))
+    if i<=chance then assert(result==10) checkBreath()
+    else assert(result==11 and clears==0) end
    end
   end
  end
+ ai.GetNumber=oldNumber
 end
-print("1000 side step rolls, 3500 branches and retreat cases passed",checks)
 stage=3061
 local draws=0
 do
@@ -260,7 +261,8 @@ for _,kind in ipairs({"break","item","sheath"}) do
      hp=h sp=v distance=d roll=i actions={} timers=0 replan=false
      local r=Goal.Interrupt(Goal,ai,ai)
      local want=kind=="break"
-     if kind~="break" then want=math.min(h,v)<1 and i<=(math.min(h,v)<0.5 and 60 or 30) and (kind~="sheath" or d>2) end
+     if kind=="item" then want=i<=(v<0.5 and 100 or 50) end
+     if kind=="sheath" then want=d>2 and i<=(v<0.5 and 80 or 50) end
      if want then assert(r) checkBreath()
 
      elseif kind=="item" then assert(r and actions[1][3]==3027)
@@ -356,7 +358,7 @@ function ai:GetNumber(n)
  if n==740094 then return breathing end
  return 0
 end
-for reason=1,5 do
+for _,reason in ipairs({1,2,4,5}) do
  pending=-1 actions={} clears=0
  assert(Goal.Update(Goal,ai,ai)==10 and clears==0)
  pending=reason
@@ -404,7 +406,7 @@ print("Wolf collapse polling passed")
 
 for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013,3017,3010}) do
  local upper=src==3015 or src==3016
- local target=src==3006 and 3008 or (upper or src==3013) and 3017 or 3010
+ local target=src==3006 and 3008 or (upper or src==3013) and 3017 or (src==3017 or src==3010) and 3097 or 3010
  local chance=(upper or src==3013) and 50 or 60
  for r=1,100 do
   local available=src
@@ -430,7 +432,7 @@ for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013,3017,3010}) do
   end
  end
 end
-print("Ten routes, 60% 3017/3010 -> 3010 and 3015/3016 interrupt/update arbitration passed")
+print("Ten routes, 60% 3017/3010 -> 3097 (3010 at 0.5s) and 3015/3016 interrupt/update arbitration passed")
 
 event=INTERUPT_ParryTiming effects={} ladder=false
 for _,key in ipairs({0,740088,740092}) do
@@ -462,7 +464,7 @@ do
  function ai:GetNumber(k)
   if k==740073 then return blocked end
   if k==740090 then return 3080 end
-  if k==740098 then return 1 end
+  assert(k~=740098 and (k<740111 or k>740113))
   assert(k~=743040 and k~=740081 and k~=740082 and k~=740083)
   return 0
  end
@@ -492,4 +494,4 @@ do
  Goal.Kengeki09(ai,ai,0)
  assert(actions[1][3]==5201 and actions[2][3]==3040 and spent==1)
 end
-print("3040 cooldown: draw, throw, down, revive, item, retreat, Kengeki09 passed")
+print("3040 cooldown: draw, throw, down, revive, item, standoff, Kengeki09 passed")

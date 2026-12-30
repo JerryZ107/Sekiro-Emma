@@ -83,7 +83,7 @@ static int identify(Ptr chr,int id,Ptr &data,int &hp,int &maxhp){
   if(!data)return 0;
   if(table!=activeTable.load()||data!=emmaData.load()){
    if(!fingerprint(table))return 0;
-   AcquireSRWLockExclusive(&chainLock);chain={};recovery={};retreat={};pendingBreath={};ReleaseSRWLockExclusive(&chainLock);
+   AcquireSRWLockExclusive(&chainLock);chain={};recovery={};postureBlocked=true;standoff={};pendingBreath={};ReleaseSRWLockExclusive(&chainLock);
    wolfStrike=breathUntil=sheathUntil=0;activeTable=table;emmaData=data;previousHP=-1;
    record("EMMA,table=%d;events3061=%d",at<int>(table+0x68),at<int>(lookup(table,3061)+32));
   }
@@ -137,21 +137,22 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
  if(who==2){
   AcquireSRWLockExclusive(&chainLock);
   VitalDelta amount;
-  if(hp<=0){chain={};recovery={};retreat={};pendingBreath={};breathUntil=0;}
+  if(hp<=0){chain={};recovery={};postureBlocked=true;standoff={};pendingBreath={};breathUntil=0;}
   else {
    auto now=GetTickCount64();
    if(b>a && id<40000){
     if(id==3040){breathUntil=now+120;pendingBreath.frame(now);}
     sheathUntil=isSheath(id)?now+80:0;
    }
-   if(b>a)sampleRetreat(chr,now);
+   int spCap=(std::max)(0,at<int>(data+0x14c));
+   updateBreathPosture(at<int>(data+0x148),spCap);
+   if(postureBlocked || now<=breathUntil.load())standoff={};
    if(detailed && id==3068 && b>a && (a<.001f || (a<14.f/30 && b>=14.f/30)
        || (a<23.f/30 && b>=23.f/30) || (a<.9f && b>=.9f))){
-    record("ARC3068,frame=%.4f;range=%.3f",b,retreat.last && now-retreat.last<80?retreat.range:-1.f);
+    record("ARC3068,frame=%.4f;range=%.3f",b,debugRange(chr));
    }
    chain.frame(id,a,b,now,wolfStrike.load());
    if(chain.lastBlocked){chain.lastBlocked=false;forceBreath(5,now,false);}
-   int spCap=(std::max)(0,at<int>(data+0x14c));
    amount=recovery.advance(id,a,b,now,maximum,spCap);
    if(healReady.load())recovery.pausePosture(id,a,b,(volatile LONG*)(data+0x148),spCap,amount.sp);
   }
@@ -214,10 +215,10 @@ static float number(Ptr ai,int key){
   AcquireSRWLockExclusive(&chainLock);
   auto now=GetTickCount64();
   int result=0;
-  if(key<=740083){
+  if(key<=740082){
    if(!breathBlocked(now))pendingBreath.request(key-740080,now);
   }else if(key==740086)pendingBreath={};
-  else if(!breathBlocked(now))result=pendingBreath.check(now,key==740085);
+  else if(key!=740083 && !breathBlocked(now))result=pendingBreath.check(now,key==740085);
   ReleaseSRWLockExclusive(&chainLock);
   return float(result);
  }
@@ -246,17 +247,14 @@ static float number(Ptr ai,int key){
   if(selected)record("SHORT,requested=1;parry=%d",int(key==740092));
   return selected?1.f:0.f;
  }
- if(key==740098){
-  static std::atomic<bool> first{true};
-  if(first.exchange(false))record("RETREAT,update=1");
+ if(key>=740111 && key<=740113){
   AcquireSRWLockExclusive(&chainLock);
-  bool ready=retreat.take(GetTickCount64());
-  float d=retreat.range;
+  auto now=GetTickCount64();
+  int chance=breathBlocked(now)?0:standoff.poll(key-740111,now,(std::max)(wolfStrike.load(),wolfWindup.load()));
   ReleaseSRWLockExclusive(&chainLock);
-  if(ready)record("RETREAT,range=%.3f",d);
-  return ready?1.f:0.f;
+  return float(chance);
  }
-
+ if(key==740098)return 0.f; // Older AI packs must not trigger retreat breaths.
  if(key==740093){
   auto now=GetTickCount64();
   AcquireSRWLockExclusive(&chainLock);

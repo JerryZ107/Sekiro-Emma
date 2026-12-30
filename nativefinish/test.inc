@@ -237,7 +237,7 @@ static void chainTest(){
    if(id==3017 || id==3010){
     v.frame(9001,0,.02f,400);
     for(int i=0;i<2*fps;i++){
-     v.frame(3010,float(i)/fps,float(i+1)/fps,500+i);
+     v.frame(3010,.5f+float(i)/fps,.5f+float(i+1)/fps,500+i);
      assert(!v.takeFollow(500+i));
     }
     v.frame(3015,0,.02f,800);
@@ -343,7 +343,7 @@ static void chainTest(){
   assert(v.read(1001)==8704 && v.read(1300)==0);
  }
  puts("3060/3080 boundaries, stale attacks, single slash and breath priority passed");
- for(int reason:{1,2,3,4,5}){
+ for(int reason:{1,2,4,5}){
   PendingBreath p;
   p.request(reason,100);
   assert(p.check(120,false)==-1 && p.check(280,false)==reason);
@@ -601,7 +601,7 @@ static void recoveryTest(){
   assert(v.lastBlocked==(id>=8704) && v.settled && !v.lastSlot && v.deflects==(id<8704));
   Chain w;w.frame(dance,t-.8f,t-.7f,1000);w.frame(id,0,.016f,1017);assert(!w.lastBlocked);
  }
- chain={};breathUntil=0;pendingBreath={};
+ chain={};breathUntil=0;pendingBreath={};updateBreathPosture(79,100);
  number(1,740071);assert(number(1,740084)==4);
  pendingBreath.frame(1);number(1,740071);assert(number(1,740084)==0);
  number(1,740072);assert(number(1,740070)==1);assert(number(1,740070)==0);
@@ -614,23 +614,31 @@ static void recoveryTest(){
  puts("30 ticks, overwrite, pause, HP cap, death and step routes passed");
 }
 static void sixTest(){
- Retreat r;
- for(int n=0;n<40;n++){
-  r.sample(3,0,-n*.1f,0,0,0,1000+n*40);
-  assert(!r.take(1000+n*40));
+ Standoff idle;
+ assert(!idle.poll(1,1000,0) && !idle.poll(1,1999,0));
+ assert(idle.poll(1,2000,0)==60 && idle.poll(1,3000,0)==60);
+ assert(!idle.poll(2,3700,3500) && !idle.poll(2,4199,3500));
+ assert(idle.poll(2,4200,3500)==80 && idle.poll(2,4900,3500)==80);
+ assert(!idle.poll(0,5600,0) && !idle.poll(2,6000,0));
+ assert(idle.poll(2,6700,0)==80);
+ recovery={};breathUntil=0;chain={};pendingBreath={};
+ for(int sp:{799,800,801,1000}){
+  updateBreathPosture(799,1000);
+  number(1,740081);assert(pendingBreath.reason==1);
+  updateBreathPosture(sp,1000);
+  assert(number(1,740073)==(sp>=800?1.f:0.f));
+  assert(number(1,740085)==(sp<800?1.f:0.f));
+  if(sp>=800){
+   assert(!pendingBreath.reason);
+   number(1,740072);assert(!number(1,740070));
+   number(1,740082);forceBreath(5,GetTickCount64(),false);
+   assert(!pendingBreath.reason && !number(1,740084));
+   updateBreathPosture(799,1000);assert(!number(1,740085));
+  }
+  pendingBreath={};
  }
- r={};
- for(int n=0;n<40;n++){
-  r.sample(3+n*.08f,0,0,0,1,0,3000+n*40);
-  assert(r.take(3000+n*40)==(n==1));
- }
- for(int n=0;n<10;n++)r.sample(6.12f,0,0,0,0,0,4600+n*40);
- r.sample(6.2f,0,0,0,1,0,5000);assert(r.take(5000));
- r={};r.sample(3,0,0,0,0,0,1000);
- r.sample(3.3f,0,0,0,0,0,1040);assert(!r.take(1040));
- r.sample(3.5f,0,.3f,0,1,0,1080);assert(!r.take(1080));
- r.sample(3.5f,0,0,0,1,0,1120);assert(!r.take(1120));
- puts("Emma retreat, forced motion, pursuit, continuous retreat and restart passed");
+ number(1,740083);assert(!pendingBreath.reason && !number(1,740098));
+ puts("3040 posture threshold, pending cancellation and retired retreat passed");
  Chain c;
  c.frame(3015,.79f,.81f,10);assert(c.read(15)==-1);
  c.frame(3016,.99f,1.01f,570);assert(c.read(580)==-1);

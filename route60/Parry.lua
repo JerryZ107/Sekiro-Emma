@@ -151,10 +151,8 @@ function Interrupt(self,ai,goal)
                 return true
             end
             if ai:GetDist(TARGET_ENE_0)>2 and ai:GetNumber(740073)~=1 then
-                local remain=ai:GetHpRate(TARGET_SELF)
-                local sp=ai:GetSpRate(TARGET_SELF)
-                if sp<remain then remain=sp end
-                if remain<1 and ai:GetRandam_Int(1,100)<=(remain<0.5 and 60 or 30) then ai:GetNumber(740089) nextId=3040 end
+                local chance=ai:GetSpRate(TARGET_SELF)<0.5 and 80 or 50
+                if ai:GetRandam_Int(1,100)<=chance then ai:GetNumber(740089) nextId=3040 end
             end
         elseif stage==-2 then return false
         elseif stage==3061 then
@@ -196,11 +194,8 @@ function Interrupt(self,ai,goal)
        and not ai:IsInterupt(INTERUPT_ShootImpact) and not ai:IsInterupt(INTERUPT_Damaged)
        and ai:GetNumber(740073)~=1 and ai:GetNumber(740095)~=1 then
         if Interupt_Use_Item(ai) and ai:IsFinishTimer(4) then
-            local hp,sp=ai:GetHpRate(TARGET_SELF),ai:GetSpRate(TARGET_SELF)
-            local chance=0
-            if hp<0.5 or sp<0.5 then chance=60
-            elseif hp<1 or sp<1 then chance=30 end
-            if chance>0 and ai:GetRandam_Int(1,100)<=chance then
+            local chance=ai:GetSpRate(TARGET_SELF)<0.5 and 100 or 50
+            if ai:GetRandam_Int(1,100)<=chance then
                 ai:SetTimer(4,10)
                 goal:ClearSubGoal()
                 ai:GetNumber(743040)
@@ -246,10 +241,10 @@ function Update(self,ai,goal)
     elseif pending<0 then
         return GOAL_RESULT_Continue
     end
-    local source=ai:GetNumber(740099)
-    local follow=nil
+    local source,follow=ai:GetNumber(740099),nil
     if source==3006 then follow=3008
-    elseif source==3011 or source==3012 or source==3021 or source==3022 or source==3017 or source==3010 then follow=3010
+    elseif source==3011 or source==3012 or source==3021 or source==3022 then follow=3010
+    elseif source==3017 or source==3010 then follow=3097
     elseif source==3015 or source==3016 or source==3013 then follow=3017 end
     if follow then
         local chance=follow==3017 and 50 or 60
@@ -277,15 +272,15 @@ function Update(self,ai,goal)
             return GOAL_RESULT_Continue
         end
     end
-    if ai:GetDist(TARGET_ENE_0)>1 and not ai:IsLadderAct(TARGET_SELF)
+    if not ai:IsLadderAct(TARGET_SELF)
        and not ai:IsStartAttack() and ai:GetNumber(740073)~=1
-       and ai:GetNumber(740095)~=1
-       and ai:GetNumber(740098)==1 then
-        local hp,sp=ai:GetHpRate(TARGET_SELF),ai:GetSpRate(TARGET_SELF)
-        local sides=(hp<0.5 or sp<0.5) and 5 or 4
-        local roll=hp>0.9 and sp>0.9 and 1 or ai:GetRandam_Int(1,sides)
-        if roll~=1 then
-            ai:GetNumber(740083)
+       and ai:GetNumber(740095)~=1 then
+        local d=ai:GetDist(TARGET_ENE_0)
+        -- Native polling controls timing. Only Lua selects the posture-based odds.
+        local due=ai:GetNumber(d<=2 and 740111 or (d<4 and 740112 or 740113))>0
+        local low=ai:GetSpRate(TARGET_SELF)<0.5
+        local chance=low and 80 or (d<4 and 40 or 30)
+        if due and ai:GetRandam_Int(1,100)<=chance then
             goal:ClearSubGoal()
             ai:GetNumber(743040)
             goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3040,TARGET_ENE_0,9999,0,0)
@@ -295,7 +290,7 @@ function Update(self,ai,goal)
     return Update_Default_NoSubGoal(self,ai,goal)
 end
 
--- 740073 covers live playback and cooldown. 740094 only means live playback.
+-- 740073 covers posture, live playback and cooldown. 740094 only means live playback.
 function LogicInterrupt(self,ai,goal)
     local function native(self,ai,goal) end
     if ai:IsInterupt(INTERUPT_ActivateSpecialEffect) then

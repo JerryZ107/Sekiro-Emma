@@ -12,8 +12,8 @@ using SoulsFormats;
 
 [assembly: AssemblyTitle(Setup.ModName + " 安装器")]
 [assembly: AssemblyProduct(Setup.ModName)]
-[assembly: AssemblyFileVersion("1.2.23.0")]
-[assembly: AssemblyInformationalVersion("1.2.23")]
+[assembly: AssemblyFileVersion("1.2.24.0")]
+[assembly: AssemblyInformationalVersion("1.2.24")]
 partial class Setup {
     internal const string ModName = "杀死一只知更鸟";
     const string Dll = "dinput8_Emma.dll";
@@ -197,6 +197,7 @@ partial class Setup {
     }
 
     static bool PreviousClip(string name,byte[] data) {
+        if (name=="c9997.hkx") return Hash(data)=="22112D777D3AEAFF27DE0DB05FD1EBC6A22CC8A78593739A12C24B4E90A5DC03";
         if (name=="a000_003026.hkx") return Hash(data)=="CEBFB41C320208A0F7236FADEBD62B9B65734D86E06F84AC6AC4CEC646D0AF64" ||
             Hash(data)=="42EB3D0DE59A3EF7C77ACFAC3D121807C74C739309B0B4FE2E0DF991AED7ED21";
         return name=="a000_003075.hkx" && (Hash(data)=="4C7EBE094F5DB3049B38BF3C796E7E85DA969D52F36DFB69C4B0B8CC6128DB5F" ||
@@ -210,7 +211,8 @@ partial class Setup {
             Hash(data)=="B67915342B7141BE8EDAA179321896CAAFACBC0E1146668C217BCD179EDAF3CD";
         if (name!=Scripts[0]) return false;
         var digest=Hash(data);
-        return digest=="BAEE579ED988C161D5B2794A03C11C0D50E61AC646D90E1CE1C1973A3E1C2FC0" ||
+        return digest=="F106A0226FB5533341534EA4523A5FC7285CA250CCBB24B3173C9099E5C9B44F" ||
+            digest=="BAEE579ED988C161D5B2794A03C11C0D50E61AC646D90E1CE1C1973A3E1C2FC0" ||
             digest=="80B0BCC64D6948AEB938B7BF986CE71D7707075819137522D29ADC3B09AAC592" ||
             digest=="2A64E9C73CF3E95C0DA8348BF887FA8F7D10B570AF96BD2D6CD8EEE195522F87" ||
             digest=="011C5AAB71582217FE17E13B9B37B1866DCC644030FB7FEB641DDACCF67AC72D" ||

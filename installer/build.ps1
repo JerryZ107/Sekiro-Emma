@@ -72,6 +72,8 @@ Push-Location ..
 try {
     python behavior.py --revive installer/payload/c9997.hkx.new
     if ($LASTEXITCODE) { throw 'Reaction graph build failed' }
+    python installer/test-ichimonji.py installer/payload/c9997.hkx.new
+    if ($LASTEXITCODE) { throw 'Ichimonji graph verification failed' }
 } finally { Pop-Location }
 $known=Get-ChildItem ../*/dinput8_Emma.dll,../route60/backup/dinput8_Emma.dll -File | Get-FileHash | Select-Object -ExpandProperty Hash | Sort-Object -Unique
 [IO.File]::WriteAllText("$pwd/payload/known-dlls",($known -join "`n"),[Text.Encoding]::ASCII)
