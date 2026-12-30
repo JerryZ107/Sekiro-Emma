@@ -12,8 +12,8 @@ using SoulsFormats;
 
 [assembly: AssemblyTitle(Setup.ModName + " 安装器")]
 [assembly: AssemblyProduct(Setup.ModName)]
-[assembly: AssemblyFileVersion("1.2.24.0")]
-[assembly: AssemblyInformationalVersion("1.2.24")]
+[assembly: AssemblyFileVersion("1.2.25.0")]
+[assembly: AssemblyInformationalVersion("1.2.25")]
 partial class Setup {
     internal const string ModName = "杀死一只知更鸟";
     const string Dll = "dinput8_Emma.dll";

@@ -132,7 +132,8 @@ function Interrupt(self,ai,goal)
         -- The interrupt and Update share a single consumable decision.
         local source=0
         if stage==-1 then source=ai:GetNumber(740099) end
-        if (source==3015 or source==3016) and ai:GetRandam_Int(1,100)<=50 then
+        local ichimonjiLimit=3.6 -- 120% of the vanilla 3 m approach distance
+        if (source==3015 or source==3016) and ai:GetDist(TARGET_ENE_0)<=ichimonjiLimit and ai:GetRandam_Int(1,100)<=50 then
             ai:GetNumber(740079)
             goal:ClearSubGoal()
             ai:GetNumber(743017)
@@ -161,7 +162,9 @@ function Interrupt(self,ai,goal)
             if r==1 then nextId=3023 finish=3019
             elseif r==2 then nextId=3062
             elseif r==3 then nextId=3080
-            elseif r==4 then nextId=3017
+            elseif r==4 then
+                if ai:GetDist(TARGET_ENE_0)>ichimonjiLimit then return false end
+                nextId=3017
             elseif r==5 or r==6 then nextId=3019
             else return false end
         elseif stage==5201 then
@@ -247,6 +250,10 @@ function Update(self,ai,goal)
     elseif source==3017 or source==3010 then follow=3097
     elseif source==3015 or source==3016 or source==3013 then follow=3017 end
     if follow then
+        -- 3097 starts 3010 at 0.5 s. Consume the decision even out of range.
+        if (follow==3010 or follow==3017 or follow==3097) and ai:GetDist(TARGET_ENE_0)>3.6 then
+            return Update_Default_NoSubGoal(self,ai,goal)
+        end
         local chance=follow==3017 and 50 or 60
         if ai:GetRandam_Int(1,100)<=chance then
             if source==3015 or source==3016 then ai:GetNumber(740079) end

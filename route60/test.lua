@@ -147,7 +147,7 @@ for _,s in ipairs({0,3061,-2,3080,5201,5202,5203}) do
     if pick==1 then target=3023 follow=3019
     elseif pick==2 then target=3062
     elseif pick==3 then target=3080
-    elseif pick==4 then target=3017
+    elseif pick==4 then target=nil -- 4 m
     elseif pick==5 or pick==6 then target=3019 end
    end
    if s==3080 and i<=(v<0.5 and 80 or 50) then target=3040 end
@@ -204,7 +204,7 @@ do
  end
  ai.GetNumber=oldNumber
 end
-stage=3061
+stage=3061 distance=3.6
 local draws=0
 do
  local oldNumber=ai.GetNumber
@@ -417,7 +417,7 @@ for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013,3017,3010}) do
    return 0
   end
   function ai:GetRandam_Int(a,b) assert(a==1 and b==100) draws=draws+1 return r end
-  effects={} actions={} clears=0 distance=1 inside=false busy=true event=1 effect=5025
+  effects={} actions={} clears=0 distance=3.6 inside=false busy=true event=1 effect=5025
   Goal.Update(Goal,ai,ai)
   Goal.Update(Goal,ai,ai)
   if upper then Goal.Interrupt(Goal,ai,ai) end
@@ -429,6 +429,17 @@ for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013,3017,3010}) do
    Goal.Update(Goal,ai,ai)
    assert(draws==1 and clears==(r<=chance and 1 or 0))
    if r<=chance then assert(actions[1][3]==3017) end
+  end
+  if r==1 then
+   for order=1,(upper and 2 or 1) do
+    available=src draws=0 actions={} clears=0 distance=3.601
+    if order==2 then assert(not Goal.Interrupt(Goal,ai,ai))
+    else Goal.Update(Goal,ai,ai) end
+    distance=1
+    Goal.Update(Goal,ai,ai)
+    local expected=src==3006 and 1 or 0
+    assert(available==0 and draws==expected and clears==expected and table.getn(actions)==expected)
+   end
   end
  end
 end
