@@ -1,5 +1,6 @@
 -- Only replace the original EndureAttack decisions. Preserve other branches.
 function Parry(ai, goal, rate, back)
+    if ai:GetNumber(740075)>0 then return false end
     if ai:GetNumber(740037)==1 then return false end
     local dist = ai:GetDist(TARGET_ENE_0)
     ai:GetNumber(740000)
@@ -83,6 +84,7 @@ end
 
 function Interrupt(self,ai,goal)
     local function native(self,ai,goal) end
+    if ai:GetNumber(740075)>0 or ai:GetStringIndexedNumber("EmmaDeathBreath")==2 then return false end
     if ai:IsInterupt(INTERUPT_ActivateSpecialEffect) and Interupt_PC_Break(ai) then
         if ai:GetNumber(740070)==1 then
             goal:ClearSubGoal()
@@ -132,7 +134,7 @@ function Interrupt(self,ai,goal)
         -- The interrupt and Update share a single consumable decision.
         local source=0
         if stage==-1 then source=ai:GetNumber(740099) end
-        local ichimonjiLimit=3.6 -- 120% of the vanilla 3 m approach distance
+        local ichimonjiLimit=3 -- 100% of the vanilla 3 m approach distance
         if (source==3015 or source==3016) and ai:GetDist(TARGET_ENE_0)<=ichimonjiLimit and ai:GetRandam_Int(1,100)<=50 then
             ai:GetNumber(740079)
             goal:ClearSubGoal()
@@ -160,7 +162,7 @@ function Interrupt(self,ai,goal)
             local rank=ai:GetRandam_Int(1,ai:GetNumber(740040))
             local r=ai:GetNumber(740040+rank)
             if r==1 then nextId=3023 finish=3019
-            elseif r==2 then nextId=3062
+            elseif r==2 then nextId=3096 -- 3062 at 0.5 s, dance branch only
             elseif r==3 then nextId=3080
             elseif r==4 then
                 if ai:GetDist(TARGET_ENE_0)>ichimonjiLimit then return false end
@@ -212,9 +214,20 @@ end
 
 function Activate(self,ai,goal)
     local function native(self,ai,goal) end
+    -- Act28 right walk (405003). Replan without approaching or rolling direction.
+    if ai:GetStringIndexedNumber("EmmaDeathBreath")==2 then
+        goal:AddSubGoal(GOAL_COMMON_SidewayMove,1.5,TARGET_ENE_0,1,40,true,true,-1)
+        return
+    end
     -- Replanning must not restart 3040.
     if ai:GetNumber(740094)==1 then
         goal:AddSubGoal(GOAL_COMMON_Wait,0.1,TARGET_SELF,0,0,0)
+        return
+    end
+    -- Only the battle goal can arm the opener. Replan until the first live frame.
+    if ai:GetNumber(740074)==1 then
+        ai:GetNumber(743040)
+        goal:AddSubGoal(GOAL_COMMON_AttackTunableSpin,5,3040,TARGET_SELF,9999,0,0,0,0)
         return
     end
     local pending=ai:GetNumber(740085)
@@ -229,6 +242,21 @@ function Activate(self,ai,goal)
 end
 
 function Update(self,ai,goal)
+    if ai:GetNumber(740075)>0 then return Update_Default_NoSubGoal(self,ai,goal) end
+    -- Death (110060) can precede revival standby (110010).
+    if ai:GetStringIndexedNumber("EmmaDeathBreath")==2 then
+        if ai:HasSpecialEffectId(TARGET_ENE_0,110010) then
+            ai:SetStringIndexedNumber("EmmaDeathBreath",1)
+            if ai:GetNumber(740073)~=1 then
+                ai:GetNumber(740081)
+                goal:ClearSubGoal()
+                ai:GetNumber(743040)
+                goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3040,TARGET_ENE_0,9999,0,0)
+                return GOAL_RESULT_Continue
+            end
+        end
+        return Update_Default_NoSubGoal(self,ai,goal)
+    end
     -- Poll also covers collapse variants without a native AI interrupt.
     if ai:HasSpecialEffectId(TARGET_ENE_0,110125) or ai:HasSpecialEffectId(TARGET_ENE_0,109400) then
         ai:GetNumber(740071)
@@ -251,7 +279,7 @@ function Update(self,ai,goal)
     elseif source==3015 or source==3016 or source==3013 then follow=3017 end
     if follow then
         -- 3097 starts 3010 at 0.5 s. Consume the decision even out of range.
-        if (follow==3010 or follow==3017 or follow==3097) and ai:GetDist(TARGET_ENE_0)>3.6 then
+        if (follow==3010 or follow==3017 or follow==3097) and ai:GetDist(TARGET_ENE_0)>3 then
             return Update_Default_NoSubGoal(self,ai,goal)
         end
         local chance=follow==3017 and 50 or 60
@@ -303,10 +331,15 @@ function LogicInterrupt(self,ai,goal)
     if ai:IsInterupt(INTERUPT_ActivateSpecialEffect) then
         local effect=ai:GetSpecialEffectActivateInterruptType(0)
         if effect==110060 then
-            if ai:GetStringIndexedNumber("EmmaDeathBreath")~=1 then
-                ai:SetStringIndexedNumber("EmmaDeathBreath",1)
+            if ai:GetStringIndexedNumber("EmmaDeathBreath")==0 then
+                local standby=ai:HasSpecialEffectId(TARGET_ENE_0,110010)
+                ai:SetStringIndexedNumber("EmmaDeathBreath",standby and 1 or 2)
                 ai:SetStringIndexedNumber("targetDeadFlag",1)
-                if ai:GetNumber(740073)~=1 then
+                if not standby then
+                    ai:GetNumber(740086)
+                    goal:ClearSubGoal()
+                    goal:AddSubGoal(GOAL_COMMON_SidewayMove,1.5,TARGET_ENE_0,1,40,true,true,-1)
+                elseif ai:GetNumber(740073)~=1 then
                     ai:GetNumber(740081)
                     goal:ClearSubGoal()
                     ai:GetNumber(743040)
@@ -315,16 +348,18 @@ function LogicInterrupt(self,ai,goal)
             end
             return true
         elseif effect==110015 then
-            -- A repeated revive notification must not replace the reaction with Wait.
-            if ai:GetStringIndexedNumber("EmmaDeathBreath")~=1 then return true end
+            -- Consume the down flag before rolling so duplicate notifications cannot reroll.
+            if ai:GetStringIndexedNumber("EmmaDeathBreath")==0 then return true end
             ai:GetNumber(740086)
             ai:SetStringIndexedNumber("EmmaDeathBreath",0)
             ai:SetStringIndexedNumber("targetDeadFlag",0)
             ai:SetStringIndexedNumber("TargetDeadFlag",0)
             goal:ClearSubGoal()
-            -- Emma's local Attack3098 state fires the native reaction on entry.
-            goal:AddSubGoal(GOAL_COMMON_EndureAttack,0.3,3098,TARGET_ENE_0,9999,0)
-            ai:GetNumber(760160)
+            if ai:GetRandam_Int(1,3)==1 then
+                -- Emma's local Attack3098 state fires the native reaction on entry.
+                goal:AddSubGoal(GOAL_COMMON_EndureAttack,0.3,3098,TARGET_ENE_0,9999,0)
+                ai:GetNumber(760160)
+            end
             return true
         end
     end

@@ -32,6 +32,8 @@ Assert-CombatEntry script/aicommon.luabnd.dcx 740000_battle.lua route60/ai.lua
 Assert-CombatEntry script/aicommon.luabnd.dcx 740000_logic.lua route60/logic.lua
 Assert-CombatEntry sfx/sfxbnd_commoneffects.ffxbnd.dcx f000300953.fxr installer/payload/f000300953.fxr.new
 Assert-CombatEntry chr/c7400.behbnd.dcx c9997.hkx installer/payload/c9997.hkx.new
+Assert-CombatEntry chr/c7400.anibnd.dcx a000_003006.hkx installer/payload/a000_003006.hkx.new
+Assert-CombatEntry chr/c7400.anibnd.dcx a000_003066.hkx installer/payload/a000_003066.hkx.new
 if ($ExactTimeline) {
     Assert-CombatEntry chr/c7400.anibnd.dcx c7400.tae nativefinish/updated.tae
 }

@@ -11,6 +11,10 @@ TARGET_SELF=1 TARGET_ENE_0=2 COMMON_SP_EFFECT_PC_ATTACK_RUSH=9
 AI_DIR_TYPE_B=1 AI_DIR_TYPE_L=2 AI_DIR_TYPE_R=3
 GOAL_COMMON_SpinStep=1 GOAL_COMMON_EndureAttack=2 GOAL_COMMON_ComboFinal=3
 local ai={}
+local flags={}
+function ai:GetStringIndexedNumber(k) return flags[k] or 0 end
+function ai:SetStringIndexedNumber(k,v) flags[k]=v end
+
 local chosen,queued,actions
 GOAL_COMMON_ComboRepeat=4
 function ai:GetNumber(n) if n>=743000 and n<744000 then queued=true end if n>=750000 then chosen=n-750000 end return 0 end
@@ -145,7 +149,7 @@ for _,s in ipairs({0,3061,-2,3080,5201,5202,5203}) do
    local target,follow=nil,nil
    if s==3061 then
     if pick==1 then target=3023 follow=3019
-    elseif pick==2 then target=3062
+    elseif pick==2 then target=3096
     elseif pick==3 then target=3080
     elseif pick==4 then target=nil -- 4 m
     elseif pick==5 or pick==6 then target=3019 end
@@ -204,11 +208,11 @@ do
  end
  ai.GetNumber=oldNumber
 end
-stage=3061 distance=3.6
+stage=3061 distance=3
 local draws=0
 do
  local oldNumber=ai.GetNumber
- local expected={30233019,3062,3080,3017,3019,3019,3061,3061,3061,3061}
+ local expected={30233019,3096,3080,3017,3019,3019,3061,3061,3061,3061}
  for previous=0,10 do
   local size=previous==0 and 10 or 9
   function ai:GetRandam_Int(a,z) assert(a==1 and z==size) draws=draws+1 return roll end
@@ -323,17 +327,44 @@ print("3075 Update and ParryTiming routes passed")
 Logic={}
 function RegisterTableLogic() end
 dofile("route60/logic.lua")
-local flags={}
-function ai:GetStringIndexedNumber(k) return flags[k] or 0 end
-function ai:SetStringIndexedNumber(k,v) flags[k]=v end
-function ai:GetNumber(n) if n==740094 or n==740073 then return breathing end return 0 end
-function ai:GetRandam_Int() error("forced breath must not roll") end
+local reviveRolls,breathResets,reviveRequests=0,0,0
+function ai:GetNumber(n)
+ if n==740094 or n==740073 then return breathing end
+ if n==740086 then breathResets=breathResets+1 end
+ if n==760160 then reviveRequests=reviveRequests+1 end
+ return 0
+end
+function ai:GetRandam_Int(a,b)
+ assert(effect==110015 and a==1 and b==3)
+ reviveRolls=reviveRolls+1
+ return roll
+end
 GOAL_COMMON_Wait=8
 event=1 hp=1 sp=1 distance=1 breathing=0
+GOAL_COMMON_SidewayMove=15
+effect=110060 actions={} clears=0 effects={[110060]=true}
+assert(Logic.Interrupt(Logic,ai,ai) and clears==1 and breathResets==1)
+assert(Logic.Interrupt(Logic,ai,ai) and clears==1 and breathResets==1)
+assert(actions[1][1]==15 and actions[1][3]==TARGET_ENE_0 and actions[1][4]==1)
+effect=5028
+Goal.Interrupt(Goal,ai,ai)
+for i=1,100 do assert(Goal.Update(Goal,ai,ai)==11) end
+assert(table.getn(actions)==1 and clears==1)
+actions={}
+Goal.Activate(Goal,ai,ai)
+assert(actions[1][1]==15 and actions[1][4]==1)
+actions={} effects={[110010]=true}
+assert(Goal.Update(Goal,ai,ai)==10 and flags.EmmaDeathBreath==1)
+checkBreath()
+flags={} breathResets=0
+print("Death circles right across replans, delayed revival standby enables breath")
 effect=110015 actions={} clears=0
 assert(Logic.Interrupt(Logic,ai,ai) and clears==0 and table.getn(actions)==0)
-for j=1,5 do
- effect=110060 actions={} clears=0
+assert(reviveRolls==0 and breathResets==0 and reviveRequests==0)
+for _,result in ipairs({1,2,3,3,2,1}) do
+ roll=result
+ reviveRolls,breathResets,reviveRequests=0,0,0
+ effect=110060 actions={} clears=0 effects={[110010]=true}
  assert(Logic.Interrupt(Logic,ai,ai) and clears==1) checkBreath()
  assert(Logic.Interrupt(Logic,ai,ai) and clears==1)
  effect=5028
@@ -341,15 +372,19 @@ for j=1,5 do
  effect=110015 actions={} clears=0
  assert(Logic.Interrupt(Logic,ai,ai) and flags.EmmaDeathBreath==0)
  assert(flags.targetDeadFlag==0 and flags.TargetDeadFlag==0)
- assert(Logic.Interrupt(Logic,ai,ai) and clears==1 and table.getn(actions)==1)
- assert(actions[1][1]==GOAL_COMMON_EndureAttack and actions[1][2]==0.3 and actions[1][3]==3098 and actions[1][4]==TARGET_ENE_0)
+ assert(Logic.Interrupt(Logic,ai,ai) and clears==1)
+ assert(reviveRolls==1 and breathResets==1)
+ assert(reviveRequests==(result==1 and 1 or 0) and table.getn(actions)==reviveRequests)
+ if result==1 then
+  assert(actions[1][1]==GOAL_COMMON_EndureAttack and actions[1][2]==0.3 and actions[1][3]==3098 and actions[1][4]==TARGET_ENE_0)
+ end
  effect=5028 actions={} clears=0
  assert(Goal.Interrupt(Goal,ai,ai) and clears==1) checkBreath()
  breathing=1
  assert(Goal.Interrupt(Goal,ai,ai) and clears==1)
  breathing=0
 end
-print("death, resurrection, grab-only and no random roll passed")
+print("down and grab breath, one roll per revive, only 1 of 1..3 queues 3098 passed")
 GOAL_COMMON_AttackTunableSpin=12
 function ai:AddObserveSpecialEffectAttribute(t,x) assert(t==TARGET_SELF and (x==5025 or x==5028)) end
 local pending=0
@@ -417,7 +452,7 @@ for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013,3017,3010}) do
    return 0
   end
   function ai:GetRandam_Int(a,b) assert(a==1 and b==100) draws=draws+1 return r end
-  effects={} actions={} clears=0 distance=3.6 inside=false busy=true event=1 effect=5025
+  effects={} actions={} clears=0 distance=3 inside=false busy=true event=1 effect=5025
   Goal.Update(Goal,ai,ai)
   Goal.Update(Goal,ai,ai)
   if upper then Goal.Interrupt(Goal,ai,ai) end
@@ -432,7 +467,7 @@ for _,src in ipairs({3006,3011,3012,3021,3022,3015,3016,3013,3017,3010}) do
   end
   if r==1 then
    for order=1,(upper and 2 or 1) do
-    available=src draws=0 actions={} clears=0 distance=3.601
+    available=src draws=0 actions={} clears=0 distance=3.001
     if order==2 then assert(not Goal.Interrupt(Goal,ai,ai))
     else Goal.Update(Goal,ai,ai) end
     distance=1
@@ -488,7 +523,7 @@ do
  Goal.Interrupt(Goal,ai,ai)
  effect=5028
  Goal.Interrupt(Goal,ai,ai)
- effect=110060
+ effect=110060 effects[110010]=true
  Logic.Interrupt(Logic,ai,ai)
  assert(flags.EmmaDeathBreath==1 and clears==0 and table.getn(actions)==0)
  effect=110015
@@ -506,3 +541,18 @@ do
  assert(actions[1][3]==5201 and actions[2][3]==3040 and spent==1)
 end
 print("3040 cooldown: draw, throw, down, revive, item, standoff, Kengeki09 passed")
+
+do
+ flags={} actions={} clears=0
+ function ai:GetNumber(k)
+  if k==740074 or k==740075 or k==740073 then return 1 end
+  return 0
+ end
+ Goal.Activate(Goal,ai,ai)
+ assert(table.getn(actions)==1 and actions[1][1]==12 and actions[1][3]==3040 and actions[1][4]==TARGET_SELF)
+ assert(not Goal.Parry(ai,ai,100,false))
+ assert(not Goal.Interrupt(Goal,ai,ai))
+ Goal.Update(Goal,ai,ai)
+ assert(clears==0 and table.getn(actions)==1)
+end
+print("Opening 3040 at full posture and interruption guards passed")

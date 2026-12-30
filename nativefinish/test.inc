@@ -154,6 +154,49 @@ static void traceTest(){
  recovery={};chain={};pendingBreath={};
  *(int*)(d+0x130)=2267;*(int*)(d+0x134)=8971;
  int& sp=*(int*)(d+0x148);sp=1299;*(int*)(d+0x14c)=4218;
+ // Full posture still allows exactly one opener. Test with logging off.
+ auto savedTick=tick0;
+ detailed=false;
+ tick0=[](int id,float a,float b,float,Ptr){
+  if(id!=3040)return;
+  int guard[]={73,0},sound[]={5,4066},flash[]={4066,220},start[]={4065,220};
+  Cursor c={0,0,guard,a,b,1,0};
+  inspectEvent(&c);assert(c.type==0 && *(const int*)c.params==24 && guard[0]==73);
+  c={96,0,start,a,b,1,0};inspectEvent(&c);assert(c.params==start && c.type==96);
+  c={128,0,sound,a,b,1,0};inspectEvent(&c);assert(c.type==401 && *(const int*)c.params==3070);
+  c={96,0,flash,a,b,1,0};inspectEvent(&c);assert(c.type==0 && *(const int*)c.params==0);
+ };
+ sp=4218;
+ assert(number(1,740074)==1 && number(1,740074)==1);
+ tick(3040,0,.2f,3,emma);
+ assert(!number(1,740074) && number(1,740075)==1);
+ sp-=300;
+ tick(41010,0,.01f,1,emma);
+ tick(3040,.2f,2.216f,3,emma);
+ sp+=10;tick(3040,2.216f,3,3,emma);
+ assert(sp==3928 && at<int>(d+0x130)==2267 && recovery.pulses==30 && !recovery.paid);
+ tick(3000,0,.01f,1,emma);
+ assert(!number(1,740074) && !number(1,740075));
+ assert(opener.started && !opener.pulses);
+ tick0=savedTick;
+ opener.elapsed=999;opener.last=GetTickCount64()-1;
+ tick(3000,.01f,.02f,1,emma);
+ assert(sp==4012 && opener.pulses==1 && at<int>(d+0x130)==2267);
+ OpeningBreath timed;
+ assert(!timed.advance(true,0,2.055f,50,4218) && !timed.started);
+ assert(!timed.advance(true,2.055f,2.056f,100,4218) && timed.started);
+ int total=0;
+ for(int i=1;i<=610;i++){
+  auto time=5100+i*100;
+  if(i==1)assert(!timed.advance(false,0,.1f,5100,4218));
+  total+=timed.advance(false,0,.1f,time,4218);
+  assert(!timed.advance(false,0,.1f,time,4218));
+  int ticks=(std::min)(60,i/10);
+  assert(timed.pulses==ticks && total==4218*2*ticks/100);
+ }
+ opener={};
+ puts("Persimmon: 60 one-second ticks at 2%, pause, overlay, rounding and expiry passed");
+ detailed=true;sp=1299;
  tick(3040,0,.167f,3,emma);assert(sp==1299 && at<int>(d+0x130)==2267);
  sp+=6;tick(3040,.167f,.168f,3,emma);assert(sp==1720 && at<int>(d+0x130)==2715);
  sp+=28;tick(41010,0,.016f,.033f,emma);
@@ -223,6 +266,7 @@ static void chainTest(){
    Chain v;
    int count=0;
    int expectedFrame=fps;
+   if(id==3006)expectedFrame=2*fps/3;
    if(id==3015)expectedFrame=4*fps/5;
    if(id==3013)expectedFrame=55*fps/30;
    if(id==3017)expectedFrame=13*fps/10;
@@ -258,7 +302,8 @@ static void chainTest(){
  interrupted.frame(3011,.98f,1.01f,100);
  interrupted.frame(8010,0,.02f,101);
  assert(!interrupted.takeFollow(102));
- interrupted.frame(3006,.98f,1.01f,110);
+ interrupted.frame(3006,.65f,.68f,110);
+ assert(interrupted.followSource==3006);
  assert(!interrupted.takeFollow(231));
  puts("follow timing and cancellation passed");
  for(int id:{3060,3080}){

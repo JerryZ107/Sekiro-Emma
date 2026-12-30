@@ -81,7 +81,7 @@ struct Chain {
    if(id==3006 || id==3011 || id==3012 || id==3021 || id==3022 ||
       id==3015 || id==3016 || id==3013){
     // 3013 opens combo input only after the grab attempt.
-    float point=id==3015?.8f:id==3013?55.f/30:1.f;
+    float point=id==3006?20.f/30:id==3015?.8f:id==3013?55.f/30:1.f;
     if(a<point && b>=point){followSource=id;followUntil=now+120;}
    }
   }

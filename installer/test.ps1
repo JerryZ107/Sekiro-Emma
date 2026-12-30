@@ -2,6 +2,8 @@ param([string]$PreviousAi,[string]$SetupPath="$PSScriptRoot/Emma-Setup.exe")
 $ErrorActionPreference='Stop'
 $setup=$SetupPath
 $repo=(Resolve-Path "$PSScriptRoot/..").Path
+. "$PSScriptRoot/stock-animation.ps1"
+$stockAnimation=Get-StockAnimation
 $env:PATH="$repo;$env:PATH"
 Add-Type -Path 'D:/game/mod/sekiro-bi-fork/tools.must-gitignore/Yabber 1.3.1/lib/SoulsFormats.dll'
 $box=Join-Path ([IO.Path]::GetTempPath()) ("Emma-"+[guid]::NewGuid().ToString("N"))
@@ -175,7 +177,7 @@ try {
         }
         throw "Missing action $id"
     }
-    Copy-Item "$repo/chr/c7400.anibnd.dcx" $ani
+    Copy-Item $stockAnimation $ani
     Set-ActionByte $ani 505403 211
     RunSetup install
     $installed=[SoulsFormats.BND4]::Read($ani)
@@ -186,7 +188,9 @@ try {
     $mergedTae=([SoulsFormats.BND4]::Read($expectedMerged).Files | Where-Object Name -like '*\c7400.tae').Bytes
     Assert ([Linq.Enumerable]::SequenceEqual[byte]($tae,$mergedTae)) 'TAE merge'
     $arc=($installed.Files | Where-Object Name -like '*\a000_003068.hkx').Bytes
-    $stock=([SoulsFormats.BND4]::Read("$repo/chr/c7400.anibnd.dcx").Files | Where-Object Name -like '*\a000_003068.hkx').Bytes
+    $stock=([SoulsFormats.BND4]::Read($stockAnimation).Files | Where-Object Name -like '*\a000_003068.hkx').Bytes
+    $fast=($installed.Files | Where-Object Name -like '*\a000_003006.hkx').Bytes
+    Assert ([BitConverter]::ToInt32($fast,312) -eq 84) '3006 compressed opening'
     $at=47856
     $copy=[byte[]]$arc.Clone()
     for ($i=15;$i -lt 95;$i++) {
@@ -207,7 +211,7 @@ try {
     Set-ActionByte $ani 505403 212
     RunSetup uninstall
     $expected="$box/expected.dcx"
-    Copy-Item "$repo/chr/c7400.anibnd.dcx" $expected
+    Copy-Item $stockAnimation $expected
     Set-ActionByte $expected 505403 212
     $expectedTae=([SoulsFormats.BND4]::Read($expected).Files | Where-Object Name -like '*\c7400.tae').Bytes
     $actualTae=([SoulsFormats.BND4]::Read($ani).Files | Where-Object Name -like '*\c7400.tae').Bytes
@@ -215,6 +219,9 @@ try {
     $stock26=([SoulsFormats.BND4]::Read($expected).Files | Where-Object Name -like '*\a000_003026.hkx').Bytes
     $restored26=([SoulsFormats.BND4]::Read($ani).Files | Where-Object Name -like '*\a000_003026.hkx').Bytes
     Assert ([Linq.Enumerable]::SequenceEqual[byte]($stock26,$restored26)) 'restore 3026 on uninstall'
+    $stock06=([SoulsFormats.BND4]::Read($expected).Files | Where-Object Name -like '*\a000_003006.hkx').Bytes
+    $restored06=([SoulsFormats.BND4]::Read($ani).Files | Where-Object Name -like '*\a000_003006.hkx').Bytes
+    Assert ([Linq.Enumerable]::SequenceEqual[byte]($stock06,$restored06)) 'restore 3006 on uninstall'
     Set-ActionByte $ani 3026 219
     RunSetup check
     ChangeEntry $ani a000_003068.hkx
@@ -225,7 +232,7 @@ try {
     RunSetup check 1
     Assert ((Get-Content "$box/error.log" -Raw).Contains('3040')) 'action conflict detail'
     Copy-Item "$repo/original.dcx" $ai
-    Copy-Item "$repo/chr/c7400.anibnd.dcx" $ani
+    Copy-Item $stockAnimation $ani
     ChangeEntry $ai goal_list.lua
     $first=Hash $ai
     $second=Hash $ani

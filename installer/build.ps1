@@ -61,7 +61,8 @@ foreach ($map in 'm11_01_00_00.luabnd.dcx','m11_02_00_00.luabnd.dcx') {
     }
     $stock.Write("$pwd/payload/$map.base",[SoulsFormats.DCX+Type]::SekiroDFLT)
 }
-Bundle ani ../chr/c7400.anibnd.dcx ../nativefinish/ani.dcx @('c7400.tae','a000_003068.hkx','a000_003040.hkx','a000_003075.hkx')
+. "$PSScriptRoot/stock-animation.ps1"
+Bundle ani (Get-StockAnimation) ../nativefinish/ani.dcx @('c7400.tae','a000_003006.hkx','a000_003066.hkx','a000_003068.hkx','a000_003040.hkx','a000_003075.hkx')
 # The project-root behavior bundle is a retired experiment. Verify the unpacked stock graph.
 $beh=[SoulsFormats.BND4]::Read((Resolve-Path ../../../chr/c7400.behbnd.dcx).Path)
 $graph=@($beh.Files | Where-Object Name -like '*\Behaviors\c9997.hkx')

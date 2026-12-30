@@ -48,7 +48,8 @@ template<class T> static T at(Ptr a){return *(const T*)a;}
 static std::atomic<Ptr> emmaData{0},activeTable{0};
 static std::atomic<int> previousHP{-1};
 static thread_local int currentActor=0,currentAnim=-1;
-static thread_local bool saw8=false;
+static thread_local bool saw8=false,openingFrame=false;
+#include "opening.inc"
 static Ptr lookup(Ptr table,int id){
  int l=0,r=at<int>(table+0x68)-1;
  Ptr rows=at<Ptr>(table+0x70);
@@ -83,7 +84,7 @@ static int identify(Ptr chr,int id,Ptr &data,int &hp,int &maxhp){
   if(!data)return 0;
   if(table!=activeTable.load()||data!=emmaData.load()){
    if(!fingerprint(table))return 0;
-   AcquireSRWLockExclusive(&chainLock);chain={};recovery={};postureBlocked=true;standoff={};pendingBreath={};ReleaseSRWLockExclusive(&chainLock);
+   AcquireSRWLockExclusive(&chainLock);if(!opener.pending)opener={};chain={};recovery={};postureBlocked=true;standoff={};pendingBreath={};ReleaseSRWLockExclusive(&chainLock);
    wolfStrike=breathUntil=sheathUntil=0;activeTable=table;emmaData=data;previousHP=-1;
    record("EMMA,table=%d;events3061=%d",at<int>(table+0x68),at<int>(lookup(table,3061)+32));
   }
@@ -126,6 +127,7 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
  Ptr data=0;int hp=-1,maximum=-1;
  int who=identify(chr,id,data,hp,maximum);
  int parent=currentActor,oldAnim=currentAnim;bool old8=saw8;
+ bool parentOpening=openingFrame;openingFrame=false;
  currentActor=who;currentAnim=id;saw8=false;
  if(who==1 && b>a && emmaData.load()){
   auto now=GetTickCount64();
@@ -137,9 +139,10 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
  if(who==2){
   AcquireSRWLockExclusive(&chainLock);
   VitalDelta amount;
-  if(hp<=0){chain={};recovery={};postureBlocked=true;standoff={};pendingBreath={};breathUntil=0;}
+  if(hp<=0){opener={};chain={};recovery={};postureBlocked=true;standoff={};pendingBreath={};breathUntil=0;}
   else {
    auto now=GetTickCount64();
+   openingFrame=opener.frame(id,a,b,now);
    if(b>a && id<40000){
     if(id==3040){breathUntil=now+120;pendingBreath.frame(now);}
     sheathUntil=isSheath(id)?now+80:0;
@@ -153,8 +156,9 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
    }
    chain.frame(id,a,b,now,wolfStrike.load());
    if(chain.lastBlocked){chain.lastBlocked=false;forceBreath(5,now,false);}
-   amount=recovery.advance(id,a,b,now,maximum,spCap);
-   if(healReady.load())recovery.pausePosture(id,a,b,(volatile LONG*)(data+0x148),spCap,amount.sp);
+   if(!openingFrame)amount=recovery.advance(id,a,b,now,maximum,spCap);
+   amount.sp+=opener.advance(openingFrame,a,b,now,spCap);
+   if(!openingFrame && healReady.load())recovery.pausePosture(id,a,b,(volatile LONG*)(data+0x148),spCap,amount.sp);
   }
   ReleaseSRWLockExclusive(&chainLock);
   if(!detailed && a<.001f && b>a && ((id>=3000 && id<4000) || (id>=5201 && id<=5203) || id==20160))
@@ -165,7 +169,7 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
  tick0(id,a,b,duration,chr);
  if(detailed && who==2)record("FRAME,id=%d;a=%.5f;b=%.5f;dur=%.4f;hp=%d;event8=%d",id,a,b,duration,hp,int(saw8));
  if(detailed && who==1 && emmaData.load() && (a<0.04f||id>=3000))record("WOLF,id=%d;a=%.4f;b=%.4f",id,a,b);
- currentActor=parent;currentAnim=oldAnim;saw8=old8;
+ openingFrame=parentOpening;currentActor=parent;currentAnim=oldAnim;saw8=old8;
 }
 static void setHP(Ptr data,int value){
  bool wolf=detailed && data && emmaData.load() && data==playerModule();
@@ -185,6 +189,13 @@ static void setHP(Ptr data,int value){
 using GetNum=float(*)(Ptr,int);
 static GetNum number0;
 static float number(Ptr ai,int key){
+ if(key==740074 || key==740075){
+  AcquireSRWLockExclusive(&chainLock);
+  auto now=GetTickCount64();
+  bool result=key==740074?opener.request(now):opener.busy(now);
+  ReleaseSRWLockExclusive(&chainLock);
+  return result?1.f:0.f;
+ }
  if(key==760160){
   record("REVIVE,queued=3098;event=W_SpecialPoisonReaction;target=20160");
   return 0.f;
@@ -324,6 +335,7 @@ static float number(Ptr ai,int key){
 static void inspectEvent(Cursor* c){
  __try{
   if(!c||!currentActor)return;
+  if(openingFrame && currentActor==2 && currentAnim==3040)openingEvent(c);
   // Attack timing drives real counter decisions even with all logging disabled.
   if(currentActor==1 && c->type==1 && c->begin && !c->finish)wolfStrike=GetTickCount64();
   if(!detailed)return;

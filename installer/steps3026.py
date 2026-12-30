@@ -150,10 +150,11 @@ def rebuild(source, raw, size, root):
     index = items(source)
     old = index[14][2]
     delta = len(raw)-old
-    total = delta + EXTRA*16
+    old_count = index[180][2]
+    total = delta + (len(root)-old_count)*16
     out = bytearray(source)
     o = DATA+index[180][1]
-    out[o:o+95*16] = root.astype('<f4').tobytes()
+    out[o:o+old_count*16] = root.astype('<f4').tobytes()
     out[DATA+START:DATA+START+old] = raw
     def fix(offset,fmt,value):
         st.pack_into(fmt,out,offset,value)

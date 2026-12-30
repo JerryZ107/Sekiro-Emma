@@ -7,7 +7,7 @@ function Build-EmmaV5($source,$out,$changes) {
  foreach($k in $changes.Keys){
   $m=@($pkg.Files | Where-Object { [IO.Path]::GetFileName($_.Name) -eq $k })
   if($m.Count -ne 1){throw "missing $k"}
-  $m[0].Bytes=[IO.File]::ReadAllBytes("$pwd/"+$changes[$k])
+  $m[0].Bytes=[IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $changes[$k]).Path)
  }
  $pkg.Write("$pwd/$out")
  $r=[SoulsFormats.BND4]::Read("$pwd/$out")
@@ -22,4 +22,25 @@ $src='../thirds/ani.dcx'
 $orig=[SoulsFormats.BND4]::Read("$pwd/$src")
 $tae=@($orig.Files | Where-Object { [IO.Path]::GetFileName($_.Name) -eq 'c7400.tae' })
 if($tae.Count -ne 1 -or ![Linq.Enumerable]::SequenceEqual[byte]($tae[0].Bytes,[IO.File]::ReadAllBytes("$pwd/../thirds/updated.tae"))){throw 'baseline'}
-Build-EmmaV5 $src ani.dcx @{'c7400.tae'='updated.tae';'a000_003075.hkx'='../instant/instant.hkx'}
+$changes=@{'c7400.tae'='updated.tae';'a000_003075.hkx'='../instant/instant.hkx'}
+$temp=[IO.Directory]::CreateTempSubdirectory('emma-clips-').FullName
+try {
+ foreach ($id in 3006,3066) {
+  $name="a000_00$id.hkx"
+  $clip=@($orig.Files | Where-Object Name -like "*\$name")
+  if ($clip.Count -ne 1) { throw "Missing $id" }
+  [IO.File]::WriteAllBytes("$temp/source.hkx",$clip[0].Bytes)
+  Push-Location ..
+  try {
+   python -m nativefinish.retime3006 "$temp/source.hkx" "$temp/$name" $id
+   if ($LASTEXITCODE) { throw "$id resampling failed" }
+  } finally { Pop-Location }
+  $changes[$name]="$temp/$name"
+ }
+ Build-EmmaV5 $src ani.dcx $changes
+} finally {
+ foreach ($leaf in 'source.hkx','a000_003006.hkx','a000_003066.hkx') {
+  Remove-Item -LiteralPath "$temp/$leaf" -ErrorAction SilentlyContinue
+ }
+ Remove-Item -LiteralPath $temp
+}

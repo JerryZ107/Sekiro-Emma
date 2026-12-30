@@ -12,8 +12,8 @@ using SoulsFormats;
 
 [assembly: AssemblyTitle(Setup.ModName + " 安装器")]
 [assembly: AssemblyProduct(Setup.ModName)]
-[assembly: AssemblyFileVersion("1.2.25.0")]
-[assembly: AssemblyInformationalVersion("1.2.25")]
+[assembly: AssemblyFileVersion("1.2.34.0")]
+[assembly: AssemblyInformationalVersion("1.2.34")]
 partial class Setup {
     internal const string ModName = "杀死一只知更鸟";
     const string Dll = "dinput8_Emma.dll";
@@ -34,7 +34,7 @@ partial class Setup {
     static readonly string[] Graphs = { "c9997.hkx" };
     static bool IsBehavior(string path) { return path.EndsWith(@"\"+Beh,StringComparison.OrdinalIgnoreCase); }
     static readonly string[] Scripts = { "740000_battle.lua", "740000_logic.lua" };
-    static readonly string[] Motions = { "c7400.tae", "a000_003026.hkx", "a000_003068.hkx", "a000_003040.hkx", "a000_003075.hkx" };
+    static readonly string[] Motions = { "c7400.tae", "a000_003006.hkx", "a000_003066.hkx", "a000_003026.hkx", "a000_003068.hkx", "a000_003040.hkx", "a000_003075.hkx" };
     static readonly string Self = Assembly.GetExecutingAssembly().Location;
     static readonly StringComparer Paths = StringComparer.OrdinalIgnoreCase;
     static readonly Dictionary<string,string> observed = new Dictionary<string,string>(Paths);

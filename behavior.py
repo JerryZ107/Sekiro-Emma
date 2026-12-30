@@ -50,34 +50,39 @@ if revive:
   row=trans[(68+j)*72:(69+j)*72]
   assert s.unpack_from('<ii',row,48)==(451+j,84)
   trans.extend(patch(row,{48:event,52:102}))
- # Alternate entry to 3010. Keep animId (including TAE), speed, and root
- # motion binding. Only this clip generator starts at the later local time.
- assert 101 not in [s.unpack_from('<I',data(i,128),112)[0] for i in s.unpack('<39Q',states)]
- assert not {485,486}.intersection(s.unpack_from('<I',trans,j+48)[0] for j in range(0,len(trans),72))
- assert s.unpack_from('<QQI',data(2489,128),96)==(2731,2732,11)
- base=data(2731,280)
- assert s.unpack_from('<Q',base,152)==(3054,) and s.unpack_from('<I',base,172)==(3010,)
- assert s.unpack('<Q',data(3054,8))==(3056,)
- fast=data(3056,352)
- assert data(s.unpack_from('<Q',fast,152)[0],12)==b'a000_003010\0'
- # Embedded Havok type metadata: startTime at 180, playbackSpeed at 184.
+ # Dedicated follow-ups share the original animation, TAE and playback speed.
  fields=b[316364:321360].split(b'\0')
  assert fields[304:306]==[b'startTime',b'playbackSpeed']
  assert bytes.fromhex('81302080b45581312080b855') in b[321368:325880]
- assert s.unpack_from('<4f',fast,172)==(0.,0.,0.,1.)
- s.pack_into('<f',fast,180,.5)
- clip=put(I[3056][0],1,fast,{7:[72,152]})
- children=put(I[3054][0],1,s.pack('<Q',clip),{60:[0]})
- gen=put(I[2731][0],1,patch(base,{64:0x1370026,72:string(b'Attack3097_CMSG'),152:children}),{7:[72],229:[152]})
- state=put(I[2489][0],1,patch(data(2489,128),{96:gen,104:string(b'Attack3097'),112:101}),{48:[96],7:[104]})
- states.extend(s.pack('<Q',state))
- for j,event in enumerate((485,486)):
-  key=s.unpack_from('<Q',D,I[25][1]+event*8)[0]
-  assert data(key,I[key][2]-1)==(b'W_Attack3097',b'W_Event3097')[j]
-  row=trans[(8+17*j)*72:(9+17*j)*72]
-  assert s.unpack_from('<ii',row,48)==((17,94)[j],11)
-  trans.extend(patch(row,{48:event,52:101}))
- put(I[2477][0],40,states,{138:range(0,len(states),8)},2477)
+ def follow(source,anim,attack,target,node_id,first_event,rows):
+  base_gen,_,old_state=s.unpack_from('<QQI',data(source,128),96)
+  base=data(base_gen,280)
+  assert s.unpack_from('<I',base,172)==(anim,)
+  group,=s.unpack_from('<Q',base,152)
+  assert I[group][2]==1
+  original,=s.unpack('<Q',data(group,8))
+  fast=data(original,352)
+  assert data(s.unpack_from('<Q',fast,152)[0],12)==b'a000_%06d\0'%anim
+  assert s.unpack_from('<4f',fast,172)==(0.,0.,0.,1.)
+  s.pack_into('<f',fast,180,.5)
+  clip=put(I[original][0],1,fast,{7:[72,152]})
+  children=put(I[group][0],1,s.pack('<Q',clip),{60:[0]})
+  label=b'Attack%d'%attack
+  gen=put(I[base_gen][0],1,patch(base,{64:node_id,72:string(label+b'_CMSG'),152:children}),{7:[72],229:[152]})
+  assert all(s.unpack_from('<I',data(i,128),112)[0]!=target for i, in s.iter_unpack('<Q',states))
+  state=put(I[source][0],1,patch(data(source,128),{96:gen,104:string(label),112:target}),{48:[96],7:[104]})
+  states.extend(s.pack('<Q',state))
+  for j,idx in enumerate(rows):
+   event=first_event+j
+   key=s.unpack_from('<Q',D,I[25][1]+event*8)[0]
+   assert data(key,I[key][2]-1)==(b'W_Attack%d',b'W_Event%d')[j]%attack
+   assert all(s.unpack_from('<I',trans,k+48)[0]!=event for k in range(0,len(trans),72))
+   row=trans[idx*72:(idx+1)*72]
+   assert s.unpack_from('<i',row,52)==(old_state,)
+   trans.extend(patch(row,{48:event,52:target}))
+ follow(2489,3010,3097,101,0x1370026,485,(8,25))
+ follow(2509,3062,3096,100,0x1370027,483,(56,57))
+ put(I[2477][0],len(states)//8,states,{138:range(0,len(states),8)},2477)
  put(I[2712][0],len(trans)//72,trans,{155:range(32,len(trans),72)},2712)
 else:
  for side in range(2):

@@ -1,6 +1,7 @@
 from pathlib import Path
 import subprocess, sys, tempfile
 import timeline as t
+from nativefinish import retime3006
 # Start before the three extra 300020 cues were appended.
 src=Path("thirds/updated.tae").read_bytes()
 t.b=bytearray(src)
@@ -122,4 +123,13 @@ assert list(t.events(3040))==ev
 for index,points in [(11,(.168,2.136)),(18,(2.056,2.216))]:
     refs=t.read('2Q',t.anim(3040)[1][0]+24*index)
     assert all(abs(t.read('f',ref)[0]-point)<1e-6 for ref,point in zip(refs,points))
+t.b = bytearray(t.b)
+for action in (3006, 3066):
+    retime3006.timeline(t, action)
+# 3027 pursuit: only widen the active range of the native root motion event.
+index, = [i for i,k,_,_,_ in t.events(3027) if k == 760]
+event, = t.read('Q', t.anim(3027)[1][0] + 24*index + 16)
+params = event + 16
+assert t.read('i5f', params) == (1, 5., 4., 9., 0., 1.5)
+t.s.pack_into('<2f', t.b, params + 8, .5, 12.)
 Path("nativefinish/updated.tae").write_bytes(t.b)
