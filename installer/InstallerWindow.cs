@@ -24,7 +24,7 @@ sealed class InstallerWindow : Form {
     readonly Button changes;
     readonly Label resources = new Label();
     bool busy, ready;
-    internal const string Release = "1.2.34";
+    internal const string Release = "1.2.35";
 
     public InstallerWindow(string executable) {
         setup = executable;

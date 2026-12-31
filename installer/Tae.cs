@@ -98,10 +98,11 @@ partial class Setup {
         }
     }
 
-    static byte[] PatchActions(byte[] current, XElement old, XElement next, bool undo, bool matchingOnly=false) {
+    static byte[] PatchActions(byte[] current, XElement old, XElement next, bool undo, bool matchingOnly=false, string source=null) {
         var baseline = new Timeline(Data("c7400.tae.old"));
         var desired = new Timeline(Data("c7400.tae.new"));
         var live = new Timeline(current);
+        var backups=new Dictionary<string,Timeline>();
         bool changed=false;
         foreach (var pair in desired.blocks) {
             long id=pair.Key;
@@ -146,10 +147,27 @@ partial class Setup {
                 (id==3060 && Hash(block)=="4123E144A5ACD9ADABD4913B06EF2CE71345139B8A1C7E7F661D80ADEDF31C98") ||
                 (id==3080 && Hash(block)=="D48CF30894B59F5D484F2AF49010B91BC70BBF0041FB7E850AF14B7478578426");
             if (matchingOnly && !patched && !previousAction) continue;
-            if (!patched && !previousAction && !block.SequenceEqual(original) && (prior==null || Hash(block)!=(string)prior.Attribute("hash")))
-                throw new Exception("c7400.tae 动作冲突 " + id);
-            if (!undo && (!patched || ours))
-                next.Add(new XElement("action",new XAttribute("id",id),new XAttribute("hash",Hash(pair.Value))));
+            bool retained=prior!=null && Hash(block)==Field(prior,"hash");
+            if (undo) {
+                if (!patched && !previousAction && !block.SequenceEqual(original) && !retained)
+                    throw new Exception("c7400.tae 动作冲突 " + id);
+                var saved=prior==null ? null : Field(prior,"source");
+                if (saved!=null) {
+                    Timeline timeline;
+                    if (!backups.TryGetValue(saved,out timeline)) {
+                        timeline=new Timeline(Find(SoulsFormats.BND4.Read(Restore(saved)),"c7400.tae").Bytes);
+                        backups.Add(saved,timeline);
+                    }
+                    original=timeline.blocks[id];
+                }
+            } else if (!patched || ours) {
+                // A later mod can replace just one action while leaving our other actions intact.
+                var action=new XElement("action",new XAttribute("id",id),new XAttribute("hash",Hash(pair.Value)));
+                if (retained) action.SetAttributeValue("source",Field(prior,"source"));
+                else if (!patched && !previousAction && !block.SequenceEqual(original))
+                    action.SetAttributeValue("source",source);
+                next.Add(action);
+            }
             if (undo ? !block.SequenceEqual(original) : !patched) {
                 live.blocks[id]=undo ? original : pair.Value;
                 changed=true;

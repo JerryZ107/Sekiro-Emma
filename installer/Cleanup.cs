@@ -70,14 +70,16 @@ partial class Setup {
         if (changed) edits[path]=Pack(package);
     }
 
+    static bool KnownEmmaDll(byte[] bytes) {
+        var hash=Hash(bytes);
+        return hash==Hash(Data("combat")) || Encoding.ASCII.GetString(Data("known-dlls")).Split('\n').Contains(hash);
+    }
+
     static void Purge() {
         var dll=PlannedFile(Dll);
         if (dll!=null) {
-            string hash=Hash(dll);
-            var known=Encoding.ASCII.GetString(Data("known-dlls")).Split('\n');
-            if (hash!=Hash(Data("combat")) && !known.Contains(hash))
-                throw new Exception("无法确认 dinput8_Emma.dll 的版本，已停止清理。");
-            edits[Dll]=null;
+            if (KnownEmmaDll(dll)) edits[Dll]=null;
+            else if (Record(Dll)==null) throw new Exception("无法确认 dinput8_Emma.dll 的版本，已停止清理。");
         }
 
         var ini=PlannedFile(Ini);

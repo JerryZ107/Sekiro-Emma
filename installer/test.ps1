@@ -81,8 +81,13 @@ try {
     Copy-Item "$repo/../../chr/c7400.behbnd.dcx" $beh
     ChangeEntry $beh c9997.hkx
     $conflict=Hash $beh
-    RunSetup install 1
-    Assert ((Hash $beh) -eq $conflict) 'foreign behavior graph conflict'
+    RunSetup check
+    Assert ((Hash $beh) -eq $conflict) 'read-only conflict check'
+    RunSetup install
+    Assert ((Hash $beh) -ne $conflict -and (Hash "$box/Emma-backups/$conflict") -eq $conflict) 'backup before graph replacement'
+    RunSetup install
+    RunSetup uninstall
+    Assert ((Hash $beh) -eq $conflict) 'restore foreign behavior graph'
     Remove-Item -LiteralPath $beh
     $retained=[SoulsFormats.BND4]::Read($ani)
     Assert ($retained.Files.Count -eq 161 -and ($retained.Files | Where-Object Name -like '*\a000_003061.hkx').Bytes.Length -eq 4) 'created bundle undo'
@@ -225,12 +230,30 @@ try {
     Set-ActionByte $ani 3026 219
     RunSetup check
     ChangeEntry $ani a000_003068.hkx
-    RunSetup check 1
-    Assert ((Get-Content "$box/error.log" -Raw).Contains('3068')) 'protect foreign 3068'
-    Copy-Item $expected $ani -Force
     Set-ActionByte $ani 3040 219
-    RunSetup check 1
-    Assert ((Get-Content "$box/error.log" -Raw).Contains('3040')) 'action conflict detail'
+    Copy-Item $ani $expected -Force
+    Copy-Item "$repo/original.dcx" $ai
+    ChangeEntry $ai 740000_battle.lua
+    $originalAi=Hash $ai
+    RunSetup check
+    Assert ((Hash $ani) -eq (Hash $expected)) 'read-only animation check'
+    RunSetup install
+    Assert ((Hash $ani) -ne (Hash $expected) -and (Hash $ai) -ne $originalAi) 'apply conflicts'
+    Set-ActionByte $ani 505403 213
+    Set-ActionByte $expected 505403 213
+    ChangeEntry $ai goal_list.lua
+    RunSetup install
+    RunSetup uninstall
+    $actual=[SoulsFormats.BND4]::Read($ani)
+    $prior=[SoulsFormats.BND4]::Read($expected)
+    foreach ($leaf in 'c7400.tae','a000_003068.hkx') {
+        $a=($actual.Files | Where-Object Name -like "*\$leaf").Bytes
+        $b=($prior.Files | Where-Object Name -like "*\$leaf").Bytes
+        Assert ([Linq.Enumerable]::SequenceEqual[byte]($a,$b)) "restore foreign $leaf"
+    }
+    foreach ($leaf in '740000_battle.lua','goal_list.lua') {
+        Assert (([SoulsFormats.BND4]::Read($ai).Files | Where-Object Name -like "*\$leaf").Bytes.Length -eq 4) "restore $leaf"
+    }
     Copy-Item "$repo/original.dcx" $ai
     Copy-Item $stockAnimation $ani
     ChangeEntry $ai goal_list.lua
@@ -326,7 +349,25 @@ try {
     $unknown=Hash $dll
     RunSetup uninstall 1
     Assert ((Hash $dll) -eq $unknown) 'preserve unknown DLL'
+    New-Item "$box/other/sfx" -ItemType Directory -Force | Out-Null
+    $fx=[SoulsFormats.BND4]::Read("$PSScriptRoot/payload/petals.base")
+    $keep=@($fx.Files | Where-Object Name -match 'f000300(953|053)\.fxr$')
+    $fx.Files.Clear()
+    foreach ($entry in $keep) { $fx.Files.Add($entry) }
+    $fx.Write($sfx,[SoulsFormats.DCX+Type]::SekiroDFLT)
+    ChangeEntry $sfx f000300953.fxr
+    RunSetup install
+    Assert ((Hash $dll) -ne $unknown) 'managed component replacement'
+    Assert (([SoulsFormats.BND4]::Read($sfx).Files | Where-Object Name -like '*953.fxr').Bytes.Length -gt 4) 'replace foreign effect'
+    $fx=[SoulsFormats.BND4]::Read($sfx)
+    ($fx.Files | Where-Object Name -like '*053.fxr').Bytes=[byte[]](5,6,7)
+    $fx.Write($sfx,[SoulsFormats.DCX+Type]::SekiroDFLT)
+    RunSetup uninstall
+    Assert ((Hash $dll) -eq $unknown) 'restore foreign component'
+    $fx=[SoulsFormats.BND4]::Read($sfx)
+    Assert (($fx.Files | Where-Object Name -like '*953.fxr').Bytes.Length -eq 4 -and ($fx.Files | Where-Object Name -like '*053.fxr').Bytes.Length -eq 3) 'restore effect and preserve later edits'
     'Emma setup tests passed'
+
 } finally {
     if ((Split-Path $box -Leaf) -match '^Emma-[0-9a-f]{32}$' -and (Split-Path $box) -eq [IO.Path]::GetTempPath().TrimEnd('\')) {
         Remove-Item -LiteralPath $box -Recurse -Force

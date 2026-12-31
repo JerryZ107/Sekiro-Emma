@@ -12,8 +12,8 @@ using SoulsFormats;
 
 [assembly: AssemblyTitle(Setup.ModName + " 安装器")]
 [assembly: AssemblyProduct(Setup.ModName)]
-[assembly: AssemblyFileVersion("1.2.34.0")]
-[assembly: AssemblyInformationalVersion("1.2.34")]
+[assembly: AssemblyFileVersion("1.2.35.0")]
+[assembly: AssemblyInformationalVersion("1.2.35")]
 partial class Setup {
     internal const string ModName = "杀死一只知更鸟";
     const string Dll = "dinput8_Emma.dll";
@@ -168,9 +168,11 @@ partial class Setup {
         Observe(path);
         var record = Record(path);
         if (observed[path] == Hash(next)) return;
-        if (startup || (observed[path] != "-" && observed[path] != (string)(record == null ? null : record.Attribute("after"))
-            && !(path == Dll && observed[path] == Hash(Data("legacy")))))
-            throw new Exception("组件冲突，请检查 " + path);
+        if (startup) throw new Exception("组件已变化，请退出游戏后重新安装 " + path);
+        if (record!=null && observed[path]!="-" && observed[path]!=Field(record,"after")) {
+            record.Remove();
+            record=null;
+        }
         Plan(path,next,record);
     }
 
@@ -240,8 +242,13 @@ partial class Setup {
         byte[] output=input==null ? Data("petals.base") : Petals.Update(input,Data(Petals.Name+".new"),false);
         if(output!=input || repair) {
             if(!repair && record!=null && observed[path]!=(string)record.Attribute("after")) {
-                record.Remove();
-                record=null;
+                var effect=Find(BND4.Read(input),Petals.Name);
+                if(effect!=null && Hash(effect.Bytes)==Field(record.Element("entry"),"after"))
+                    record.SetAttributeValue("external",true);
+                else {
+                    record.Remove();
+                    record=null;
+                }
             }
             Plan(path,output,record);
             Record(path).ReplaceNodes(new XElement("entry",new XAttribute("name",Petals.Name),
@@ -262,6 +269,7 @@ partial class Setup {
         if (seen != null) seen.Remove();
         bool repair=input==null && record!=null && Field(record,"before")!="-";
         if (repair) input=Restore(Field(record,"before"));
+        var source = repair ? Field(record,"before") : observed[path];
         var package = BND4.Read(input ?? Data(kind+".base"));
         var owned = new List<XElement>();
         bool changed = false;
@@ -282,9 +290,10 @@ partial class Setup {
                 if (old != null && (string)old.Attribute("after") == Hash(desired)) owned.Add(old);
                 continue;
             }
+            bool retained=old!=null && entry!=null && Hash(entry.Bytes)==Field(old,"after");
             var item = new XElement("entry",new XAttribute("name",name));
             if (name=="c7400.tae" && entry!=null) {
-                var patched = PatchActions(entry.Bytes,old,item,false);
+                var patched = PatchActions(entry.Bytes,old,item,false,false,source);
                 if (patched==entry.Bytes) {
                     if (item.HasElements) owned.Add(old);
                     continue;
@@ -293,23 +302,17 @@ partial class Setup {
             } else if (entry == null) {
                 if (kind != "ai") throw new Exception("缺失动作条目 " + name);
                 int id = name == Scripts[0] ? 2211 : 2212;
-                if (package.Files.Any(f => f.ID == id)) throw new Exception("AI 编号冲突 " + id);
+                while (package.Files.Any(f => f.ID == id)) id=checked(id+1);
                 entry = new BinderFile(SoulsFormats.Binder.FileFlags.x40,id,@"N:\NTC\data\Target\INTERROOT_win64\script\ai\out\bin\"+name,desired);
                 int at = package.Files.FindIndex(f => f.ID > id);
                 package.Files.Insert(at < 0 ? package.Files.Count : at,entry);
             } else {
-                if (!PreviousClip(name,entry.Bytes) && !PreviousBattle(name,entry.Bytes) && !entry.Bytes.SequenceEqual(Data(name+".old")) &&
-                    (old == null || Hash(entry.Bytes) != (string)old.Attribute("after")))
-                    throw new Exception(path + " 与其他修改冲突\n" + name);
                 entry.Bytes = desired;
             }
             changed = true;
             item.SetAttributeValue("after",Hash(entry.Bytes));
             // Each entry can have a different baseline after a partial mod replacement.
-            var source = repair ? Field(record,"before") : observed[path];
-            if (old!=null && observed[path]==(string)record.Attribute("after"))
-                source=(string)old.Attribute("source") ?? (string)record.Attribute("before");
-            item.SetAttributeValue("source",source);
+            item.SetAttributeValue("source",retained ? Field(old,"source") ?? Field(record,"before") : source);
             owned.Add(item);
         }
         var output = changed ? Pack(package) : input;
@@ -319,7 +322,7 @@ partial class Setup {
         // A new mod may have replaced the whole bundle, or kept some patched entries.
         // Only an untouched installation can safely restore the old bundle wholesale.
         if (!repair && record != null && observed[path] != (string)record.Attribute("after")) {
-            if (owned.Any(item => item.Parent == record || RecordOwns(record,item))) record.SetAttributeValue("external",true);
+            if (owned.Any(item => item.Parent == record || Field(item,"source")!=source || RecordOwns(record,item))) record.SetAttributeValue("external",true);
             else { record.Remove(); record = null; }
         }
         Plan(path,output,record);
@@ -349,7 +352,9 @@ partial class Setup {
         }
         if (!record.HasElements) throw new Exception("安装后组件已更改 " + path);
         if (IsPetals(path)) {
-            var cleaned=Petals.Update(current,Data(Petals.Name+".new"),true);
+            var priorEffect=before==null ? null : Find(BND4.Read(before),Petals.Name);
+            var cleaned=Petals.Update(current,Data(Petals.Name+".new"),true,
+                priorEffect==null ? null : priorEffect.Bytes,Field(record.Element("entry"),"after"));
             if(cleaned!=current) edits.Add(path,cleaned);
             return;
         }

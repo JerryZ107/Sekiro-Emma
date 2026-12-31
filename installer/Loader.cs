@@ -156,14 +156,12 @@ partial class Setup {
         if (Paths.Equals(chain,Proxy) || Paths.Equals(chain,Engine)) throw new Exception("Mod Engine 循环链载 "+chain);
         bool direct=IsEngine(proxy);
         bool bi=IsSpirit(proxy);
-        if (direct && engine!=null && IsEngine(engine) && observed[Proxy]!=observed[Engine])
-            throw new Exception("加载器冲突：发现两份不同的 Mod Engine");
+        // A directly loaded engine does not use the alternate engine file.
         if (File.Exists(Chain) && (Record(Chain)==null || Hash(Read(Chain))!=(string)Record(Chain).Attribute("after")))
             throw new Exception("链载记录冲突 "+Chain);
         if (bi) {
             loaderStatus="魄术链载";
-            if (engine==null) Plan(Engine,Data("engine"),Record(Engine));
-            else if (!IsEngine(engine)) throw new Exception("加载器冲突 "+Engine);
+            if (!IsEngine(engine)) Component(Engine,Data("engine"));
             if (Paths.Equals(chain,Dll)) config.Require("chainDInput8DLLPath","\"\"",settings);
         } else {
             loaderStatus="独立 Mod Engine";

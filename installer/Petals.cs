@@ -41,39 +41,27 @@ public static class Petals {
         return result;
     }
 
-    public static byte[] Update(byte[] input,byte[] effect,bool remove) {
+    public static byte[] Update(byte[] input,byte[] effect,bool remove,byte[] prior=null,string installedHash=null) {
         var pkg=BND4.Read(input);
         var entry=pkg.Files.SingleOrDefault(f=>String.Equals(Path.GetFileName(f.Name),Name,StringComparison.OrdinalIgnoreCase));
         bool matches=entry!=null && entry.Bytes.SequenceEqual(effect);
-        if(entry!=null && !matches) {
-            // Upgrade only known releases, including the old position markers.
-            using(var sha=System.Security.Cryptography.SHA256.Create()) {
-                string hash=BitConverter.ToString(sha.ComputeHash(entry.Bytes)).Replace("-","");
-                if(hash!="3E28338B5717E20A33CD894248104F5123F934918BD8FF35EBE2FB69F6F17745" &&
-                   hash!="BACCDBF68B3CF57324C90785BD066D773209A6CD2EFADD264D9E6B6F0D178DA8" &&
-                   hash!="4AEF90FDB7252B563970CDEFF68324AFE44433E3FFF2229A81C72F52C2489237" &&
-                   hash!="E8893D5C42D0E92869EECFB1AE8583D73EFD03CE969C9438FD88F0C30C460609" &&
-                   hash!="CF3F17E65A1444F9BE750B42962C94889B51BF43EFF3D3968591D4515F18F02B" &&
-                   hash!="C4715545E3AF35659F7BC478A971B6B39B191F1E25BC920B5DA238093B051B9C" &&
-                   hash!="ABB1EC9A46CDC707CF583D2DAAD207D08119DBE201B398CCC81FFBAFF008D648" &&
-                   hash!="1B061767D8DF9F07EB066C5B647C823501427D46AFD083AD677416622BEE1776" &&
-                   hash!="D0A3039324C3AC1CE06C53DB6377420D87368FDB871A5A486D8685A794C2FFF5" &&
-                   hash!="42D976B8AC946C87C141F8D7D81C249F4E33DDE078AB356D0545E6425C8E535B" &&
-                   hash!="C4C78513E781F916B6494F94871A7ED0327F1DFB2DE63B7B36098C6BCCAD06F7" &&
-                   hash!="90DEEB79AD46393BD27F3CC36C8DE9AE68BFBA5D7F7435812ADED71B7AF99231")
-                    throw new InvalidDataException("公共特效编号 300953 已被其他修改使用");
-            }
-        }
         if(remove) {
             if(entry==null) return input;
-            pkg.Files.Remove(entry);
+            if(!matches) {
+                using(var sha=System.Security.Cryptography.SHA256.Create())
+                    if(BitConverter.ToString(sha.ComputeHash(entry.Bytes)).Replace("-","")!=installedHash)
+                        throw new InvalidDataException("卸载冲突 "+Name);
+            }
+            if(prior==null) pkg.Files.Remove(entry);
+            else entry.Bytes=prior;
         } else if(entry!=null) {
             if(matches) return input;
             entry.Bytes=effect;
         } else {
             var donor=pkg.Files.Single(f=>Path.GetFileName(f.Name)=="f000300053.fxr");
             int id=pkg.Files.Where(f=>f.Name.EndsWith(".fxr",StringComparison.OrdinalIgnoreCase)).Max(f=>f.ID)+1;
-            if(id>=100000 || pkg.Files.Any(f=>f.ID==id)) throw new InvalidDataException("公共特效包条目编号冲突");
+            while(id<100000 && pkg.Files.Any(f=>f.ID==id)) id++;
+            if(id>=100000) throw new InvalidDataException("公共特效包条目编号冲突");
             int at=pkg.Files.FindLastIndex(f=>f.Name.EndsWith(".fxr",StringComparison.OrdinalIgnoreCase))+1;
             pkg.Files.Insert(at,new BinderFile(donor.Flags,id,donor.Name.Replace("f000300053.fxr",Name),effect));
         }
