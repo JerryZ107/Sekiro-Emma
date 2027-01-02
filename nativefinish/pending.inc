@@ -29,7 +29,7 @@ static void updateBreathPosture(int remaining,int cap){
 }
 // Caller holds chainLock. Keep active playback separate from AI eligibility.
 static bool breathBlocked(ULONGLONG now){
- return postureBlocked || now<=breathUntil.load() || recovery.cooling(now);
+ return (chain.hold.enabled && now<sheathUntil.load()) || postureBlocked || now<=breathUntil.load() || recovery.cooling(now);
 }
 // Reasons 4/5: collapse and guarded final dance hit. Merge overlapping requests.
 static void forceBreath(int reason,ULONGLONG now,bool immediate){

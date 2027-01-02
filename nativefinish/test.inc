@@ -260,7 +260,65 @@ static void traceTest(){
  puts("Emma judge 71, collapse, protection, zero and nonzero HP writes passed");
  assert(!logfile);
 }
+static void sheathTest(){
+ assert(Sheath::longOdds(0,1000)==8500 && Sheath::longOdds(1000,1000)==1000);
+ for(int id:{3060,3080}){
+  for(int fps:{30,60,90,120}){
+   Sheath x;x.decide(id,200,4218,0);
+   int sp=200;
+   for(int i=0;i<=fps*3;i++){
+    int pulse=i==fps?20:0;
+    if(i==fps)sp-=50;
+    float b=Sheath::point(id)+float(i)/fps;
+    sp+=x.advance(id,b,sp,4218,pulse,9999)+pulse;
+    assert(sp==200+(i>=fps?-30:0)+(i*10/(3*fps))*3*4218/100);
+    assert(x.reason==(i==fps*3?3:0));
+    assert(!x.advance(id,b,sp,4218,0,9999));
+   }
+   assert(x.elapsed==3000 && x.next==3300);
+  }
+  Sheath plain;plain.decide(id,1000,1000,9999);
+  float release=(id==3060?66.f:61.f)/30;
+  plain.advance(id,release-.01f,90,100,0);assert(!plain.reason);
+  plain.advance(id,release,90,100,0);assert(plain.reason==5);
+  Sheath hit;hit.decide(id,990,1000,0);
+  assert(hit.advance(id,Sheath::point(id)+.3f,990,1000,0,0)==10 && hit.reason==1);
+ }
+ Sheath h;h.decide(3060,200,1000,0);
+ assert(h.slow && h.limit==3000);
+ assert(h.odds(0,1000,false)==20 && h.odds(1000,1000,true)==300);
+ h.advance(3060,2.09f,200,1000,0,9999);assert(h.next==300);
+ assert(h.advance(3060,2.1f,200,1000,0,9999)==30 && h.next==600);
+ assert(h.odds(0,1000,false)==50);
+ h.reason=0;h.animation(50100010,true);
+ assert(h.lastAction==300);
+ h.reason=0;h.elapsed+=80;h.activity(-2,300,1000);assert(h.lastAction==300);
+ h.elapsed+=10;h.animation(50100010,false);
+ h.elapsed+=90;h.animation(50100010,true);assert(h.lastAction==300);
+ h.motion(0,0);h.elapsed+=70;h.motion(.2f,0);assert(h.lastId==-3);
+ h.reason=0;h.elapsed+=140;h.motion(.4f,0);assert(h.lastAction==550);
+ h.motion(.4f,0);h.elapsed+=70;h.motion(.4f,.2f);assert(h.lastAction==760);
+ for(int id:{3060,3080}){
+  auto now=GetTickCount64();chain={};sheathUntil=now+1000;
+  chain.frame(id,0,.016f,now);pendingBreath.reason=4;
+  assert(number(1,740096)==1 && !pendingBreath.reason);
+  postureBlocked=false;assert(number(1,740073)==1);
+  chain.frame(id,1.64f,1.81f,now);chain.hold.decide(id,100,1000,0);
+  chain.frame(id,3.98f,4.f,now);
+  assert(chain.keepAttack(now)==id && number(1,740038)==1 && number(1,740096)==1);
+  assert(number(1,740114)==1 && !number(1,740114));
+  Chain restarted=chain;restarted.frame(id,0,.016f,now);
+  assert(!restarted.hold.decided && !restarted.hold.slow && !restarted.opening);
+  assert(number(1,740088)==1 && !number(1,740087));
+  chain.frame(8010,0,.02f,now);assert(!chain.hold.slow && !number(1,740096));
+  chain={};chain.frame(id,1.72f,1.73f,now);chain.hold.reason=3;
+  assert(number(1,740087)==1 && !number(1,740088));
+ }
+ chain={};sheathUntil=0;postureBlocked=true;
+ puts("Sheath: odds, 300ms cadence, cap, movement, restart, interruption and 10 x 3% passed");
+}
 static void chainTest(){
+ sheathTest();
  for(int id:{3006,3011,3012,3021,3022,3015,3016,3013,3008,3010,3017}){
   for(int fps:{30,60,90,120}){
    Chain v;

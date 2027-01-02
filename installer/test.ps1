@@ -109,6 +109,19 @@ try {
     }
     $one=Get-Item $ai
     Assert ((Hash $sfx) -eq (Hash "$repo/installer/payload/petals.base")) 'stock petals install'
+    # A missing stock effects bundle has no prior input to parse or restore.
+    Remove-Item -LiteralPath $sfx
+    $repair=Start-Process "$box/Emma-data/Emma.exe" -ArgumentList startup -PassThru -WindowStyle Hidden
+    # Successful startup repair prompts for one restart. Dismiss only this test worker.
+    for ($i=0; $i -lt 150 -and !$repair.WaitForExit(100); $i++) {
+        $repair.Refresh()
+        if ($repair.MainWindowTitle -eq '杀死一只知更鸟') {
+            $repair.CloseMainWindow() | Out-Null
+            break
+        }
+    }
+    if (!$repair.WaitForExit(5000)) { $repair.Kill(); throw 'repair timeout' }
+    Assert ($repair.ExitCode -eq 0 -and (Hash $sfx) -eq (Hash "$repo/installer/payload/petals.base")) 'startup petals repair'
     Assert ([SoulsFormats.BND4]::Read($ai).Files.Count -eq 108) 'vanilla AI'
     RunSetup install
     Assert ((Get-Item $ai).LastWriteTimeUtc -eq $one.LastWriteTimeUtc) 'repeat write'

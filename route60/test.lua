@@ -154,7 +154,7 @@ for _,s in ipairs({0,3061,-2,3080,5201,5202,5203}) do
     elseif pick==4 then target=nil -- 4 m
     elseif pick==5 or pick==6 then target=3019 end
    end
-   if s==3080 and i<=(v<0.5 and 80 or 50) then target=3040 end
+   -- Stage 3080 never grants a breath.
    if s==5201 and i<=60 then target=i<=30 and 3061 or 3060 end
    if (s==5202 or s==5203) and i<=60 then target=i<=(v<0.4 and 20 or 40) and 3061 or 3060 end
    if follow then assert(table.getn(actions)==2 and actions[1][1]==4 and actions[2][1]==3 and actions[2][3]==follow)
@@ -266,7 +266,7 @@ for _,kind in ipairs({"break","item","sheath"}) do
      local r=Goal.Interrupt(Goal,ai,ai)
      local want=kind=="break"
      if kind=="item" then want=i<=(v<0.5 and 100 or 50) end
-     if kind=="sheath" then want=d>2 and i<=(v<0.5 and 80 or 50) end
+     if kind=="sheath" then want=false end
      if want then assert(r) checkBreath()
 
      elseif kind=="item" then assert(r and actions[1][3]==3027)
@@ -556,3 +556,30 @@ do
  assert(clears==0 and table.getn(actions)==1)
 end
 print("Opening 3040 at full posture and interruption guards passed")
+
+do
+ local cards,ready,claim=0,false,0
+ flags={} actions={} clears=0 busy=true effects={[200004]=true,[110125]=true}
+ function ai:GetNumber(k)
+  if k==740096 then return 1 end
+  if k==740097 then cards=cards+1 end
+  if k==740114 then return claim end
+  if k==740087 or k==740088 then return ready and 1 or 0 end
+  assert(k~=743040 and k~=740070 and k~=740071 and k~=740084 and k~=740085)
+  return 0
+ end
+ function ai:SetTimer() error("sheath spent timer") end
+ event=INTERUPT_UseItem
+ assert(not Goal.Interrupt(Goal,ai,ai) and cards==1)
+ event=INTERUPT_ActivateSpecialEffect effect=COMMON_SP_EFFECT_PC_BREAK
+ assert(not Goal.Interrupt(Goal,ai,ai))
+ assert(Goal.Update(Goal,ai,ai)==10 and clears==0 and table.getn(actions)==0)
+ claim=1
+ assert(Goal.Update(Goal,ai,ai)==10 and clears==1 and actions[1][1]==GOAL_COMMON_Wait)
+ claim=0 actions={}
+ ready=true distance=20
+ assert(Goal.Update(Goal,ai,ai)==10 and actions[1][3]==3019)
+ actions={} event=INTERUPT_ParryTiming
+ assert(Goal.Interrupt(Goal,ai,ai) and actions[1][3]==3019)
+end
+print("Sheath: item, collapse, timer isolation and distant draw passed")

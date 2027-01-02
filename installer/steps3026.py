@@ -47,14 +47,21 @@ def motion(b, frames):
     assert abs(st.unpack_from('<f', b, DATA+244)[0] - (count-1)/30) < 1e-5
     assert abs(st.unpack_from('<f', b, DATA+index[10][1]+64)[0] - (count-1)/30) < 1e-5
     raw = b[DATA+START:DATA+START+index[14][2]]
-    p = masks
-    xyz = np.zeros((len(frames), TRACKS, 3))
-    rot = np.zeros((len(frames), TRACKS, 4))
+    xyz, rot, size = decode_block(raw, frames, count, TRACKS)
+    assert size == st.unpack_from('<I', b, DATA+4336)[0]
+    root = np.frombuffer(b, '<f4', count*4, DATA+index[180][1]).reshape(-1, 4)
+    return xyz, rot, root
+
+
+def decode_block(raw, frames, count, tracks, scale=None):
+    p = tracks*4
+    xyz = np.zeros((len(frames), tracks, 3))
+    rot = np.zeros((len(frames), tracks, 4))
     rot[:, :, 3] = 1
-    for j in range(TRACKS):
+    for j in range(tracks):
         fmt, tf, rf, sf = raw[4*j:4*j+4]
-        assert fmt == 69 and sf == 0
-        for flag, is_rot in ((tf, False), (rf, True)):
+        assert fmt == 69 and (not sf or scale is not None)
+        for flag, is_rot, dest in ((tf, False, xyz), (rf, True, rot), (sf, False, scale)):
             if not flag:
                 continue
             n = 1
@@ -77,42 +84,42 @@ def motion(b, frames):
                         bounds[axis] = st.unpack_from('<2f', raw, p)
                         p += 8
                     elif flag & (1 << axis):
-                        xyz[:, j, axis] = st.unpack_from('<f', raw, p)[0]
+                        dest[:, j, axis] = st.unpack_from('<f', raw, p)[0]
                         p += 4
                 if bounds:
                     data = np.frombuffer(raw, '<u2', n*len(bounds), p).reshape(n, -1)
                     p += data.size*2
                     values = BSpline(knots, data, degree)(frames)/65535
                     for col, (axis, (lo, hi)) in enumerate(bounds.items()):
-                        xyz[:, j, axis] = lo+(hi-lo)*values[:, col]
+                        dest[:, j, axis] = lo+(hi-lo)*values[:, col]
             p += -p % 4
-    assert p == st.unpack_from('<I', b, DATA+4336)[0]
-    root = np.frombuffer(b, '<f4', count*4, DATA+index[180][1]).reshape(-1, 4)
-    return xyz, rot, root
+    return xyz, rot, p
 
 
-def encode(pos, rot):
+def encode(pos, rot, tracks=TRACKS, scale=None):
     count = len(pos)
     prefix = st.pack('<HB', count-1, 1) + bytes([0, *range(count), count-1])
-    out = bytearray(TRACKS*4)
-    for j in range(TRACKS):
-        v = pos[:, j]
-        dynamic = np.ptp(v, axis=0) > 1e-7
-        tf = sum((16 if dynamic[k] else int(v[0,k] != 0)) << k for k in range(3))
-        if dynamic.any():
-            out.extend(prefix)
+    out = bytearray(tracks*4)
+    for j in range(tracks):
+        def vector(v, default):
+            dynamic = np.ptp(v, axis=0) > 1e-7
+            tf = sum((16 if dynamic[k] else int(v[0,k] != default)) << k for k in range(3))
+            if dynamic.any():
+                out.extend(prefix)
+                out.extend(bytes(-len(out)%4))
+            cols = []
+            for k in range(3):
+                if dynamic[k]:
+                    lo, hi = v[:,k].min(), v[:,k].max()
+                    out.extend(st.pack('<ff', lo, hi))
+                    cols.append(np.rint((v[:,k]-lo)*65535/(hi-lo)))
+                elif tf & (1 << k):
+                    out.extend(st.pack('<f', v[0,k]))
+            if cols:
+                out.extend(np.stack(cols, axis=1).astype('<u2').tobytes())
             out.extend(bytes(-len(out)%4))
-        cols = []
-        for k in range(3):
-            if dynamic[k]:
-                lo, hi = v[:,k].min(), v[:,k].max()
-                out.extend(st.pack('<ff', lo, hi))
-                cols.append(np.rint((v[:,k]-lo)*65535/(hi-lo)))
-            elif tf & (1 << k):
-                out.extend(st.pack('<f', v[0,k]))
-        if cols:
-            out.extend(np.stack(cols, axis=1).astype('<u2').tobytes())
-        out.extend(bytes(-len(out)%4))
+            return tf
+        tf = vector(pos[:, j], 0)
         q = rot[:, j].copy()
         # Consecutive quaternion controls must stay in the same hemisphere.
         sign = np.where(np.sum(q[:-1]*q[1:], axis=1)<0, -1, 1)
@@ -127,7 +134,8 @@ def encode(pos, rot):
             rf = 15
             out.extend(pack_rotation(q[0]))
         out.extend(bytes(-len(out)%4))
-        out[j*4:j*4+4] = bytes([69,tf,rf,0])
+        sf = vector(scale[:,j], 1) if scale is not None else 0
+        out[j*4:j*4+4] = bytes([69,tf,rf,sf])
     size = len(out)
     out.extend(bytes(-size%16))
     return out, size
@@ -144,18 +152,18 @@ def splice(attack, walk, rotation=False):
                            walk,bridge(walk[-1],attack[READY],BLEND),attack[READY:]))
 
 
-def rebuild(source, raw, size, root):
+def rebuild(source, raw, size, root, start=START, root_index=180):
     # DATA arrays are 16-byte aligned. Shift all later ITEM and PTCH references,
     # including the two objects preceding the motion array in the item index.
     index = items(source)
     old = index[14][2]
     delta = len(raw)-old
-    old_count = index[180][2]
+    old_count = index[root_index][2]
     total = delta + (len(root)-old_count)*16
     out = bytearray(source)
-    o = DATA+index[180][1]
+    o = DATA+index[root_index][1]
     out[o:o+old_count*16] = root.astype('<f4').tobytes()
-    out[DATA+START:DATA+START+old] = raw
+    out[DATA+start:DATA+start+old] = raw
     def fix(offset,fmt,value):
         st.pack_into(fmt,out,offset,value)
     for off in (0,24):
@@ -163,22 +171,22 @@ def rebuild(source, raw, size, root):
     assert len(out) == int.from_bytes(out[:4],'big')
     assert (int.from_bytes(out[24:28],'big') & 0x3fffffff)+28 == out.rindex(b'TCRF')
     fix(DATA+280,'<I',len(root))
-    fix(DATA+4336,'<I',size)
+    if size is not None: fix(DATA+4336,'<I',size)
     for offset in [244,index[10][1]+delta+64]:
         fix(DATA+offset,'<f',(len(root)-1)/30)
     base = out.rindex(b'ITEM')+4
     for i,(_,offset,count) in enumerate(index):
-        if offset>=START+old:
+        if offset>=start+old:
             fix(base+i*12+4,'<I',offset+delta)
     fix(base+14*12+8,'<I',len(raw))
-    fix(base+180*12+8,'<I',len(root))
+    fix(base+root_index*12+8,'<I',len(root))
     p = out.rindex(b'PTCH')+4
     while p<len(out):
         _,n = st.unpack_from('<II',out,p)
         p += 8
         for _ in range(n):
             val = st.unpack_from('<I',out,p)[0]
-            if val>=START+old:
+            if val>=start+old:
                 fix(p,'<I',val+delta)
             p += 4
     assert p == len(out)

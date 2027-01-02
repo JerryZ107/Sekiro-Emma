@@ -1,5 +1,7 @@
 static bool isSheath(int id){return id==3060 || id==3080;}
+#include "sheath.inc"
 struct Chain {
+ Sheath hold;
  int followSource=0;
  bool ichimonjiSpent=false;
  ULONGLONG followUntil=0;
@@ -68,6 +70,11 @@ struct Chain {
  ULONGLONG hit=0,expires=0;
  void frame(int id,float a,float b,ULONGLONG now,ULONGLONG strike=0) {
   if(id>=40000 || b<=a)return;
+  if((id<9000 || id>=10000) && (!isSheath(id) || source!=id || (a<.001f && hold.decided))){
+   if(hold.decided)record("HOLD_END,source=%d;next=%d;ms=%d;reason=%d",source,id,hold.elapsed,hold.reason);
+   hold={};
+  }
+  bool extended=isSheath(id) && hold.enabled && b<Sheath::close(id);
   if(id<9000 || id>=10000){
    if(followSource!=id || a<.001f)followSource=0;
    // Both openers spend the same follow-up at their own combo flag 23.
@@ -90,10 +97,10 @@ struct Chain {
    // hit reactions are still handled by the game.
    bool keep=(id==3019 && b<23.f/30) ||
              (id==3061 && b>=.6f-.00001f && b<1.2f-.00001f) ||
-             (isSheath(id) && b>=.8f-.00001f && b<2.f-.00001f);
+             (isSheath(id) && b>=.8f-.00001f && (extended || b<2.f-.00001f));
    committed=keep?id:0;
    commitUntil=keep?now+65:0;
-   bool winding=isSheath(id) && b<(id==3060?82.f:77.f)/30;
+   bool winding=isSheath(id) && b<(id==3060?82.f:77.f)/30+(hold.enabled?3.f:0.f);
    sheathStartupUntil=winding?now+80:0;
   }
   if(id==3061 || isSheath(id)){
@@ -101,7 +108,7 @@ struct Chain {
    int first=id==3061?18:24;
    int end=id==3061?36:60;
    if(source!=id || a<.001f){opening=0;switched=false;slashChosen=false;source=id;}
-   if(b<first/30.f-.00001f || b>=end/30.f-.00001f)opening=0;
+   if(b<first/30.f-.00001f || (!extended && b>=end/30.f-.00001f))opening=0;
    else {
     if(!opening)opening=now;
     seen=now;
@@ -149,11 +156,11 @@ struct Chain {
    float point=id==5201?.6f:.5f;
    if(a<point && b>=point){stage=id;expires=now+200;}
   }
-  // Keep the original 5025 breath decisions independent of the draw window.
+  // Legacy Lua only. New AI owns this event as the speed interval.
   if(isSheath(id)){
    float point=(id==3060?54.f:50.f)/30;
    if(a<point && b>=point){
-    stage=slashChosen?-1:3080;expires=now+300;
+    stage=hold.enabled || slashChosen?-1:3080;expires=now+300;
     record("SHEATH,source=%d;stage=%d",id,stage);
    }
   }

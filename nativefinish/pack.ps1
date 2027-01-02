@@ -25,21 +25,25 @@ if($tae.Count -ne 1 -or ![Linq.Enumerable]::SequenceEqual[byte]($tae[0].Bytes,[I
 $changes=@{'c7400.tae'='updated.tae';'a000_003075.hkx'='../instant/instant.hkx'}
 $temp=[IO.Directory]::CreateTempSubdirectory('emma-clips-').FullName
 try {
- foreach ($id in 3006,3066) {
+ $skeleton=@($orig.Files | Where-Object Name -like '*\skeleton.hkx')
+ if ($skeleton.Count -ne 1) { throw 'Missing Emma skeleton' }
+ [IO.File]::WriteAllBytes("$temp/skeleton.hkx",$skeleton[0].Bytes)
+ foreach ($id in 3006,3066,3060,3080) {
   $name="a000_00$id.hkx"
   $clip=@($orig.Files | Where-Object Name -like "*\$name")
   if ($clip.Count -ne 1) { throw "Missing $id" }
   [IO.File]::WriteAllBytes("$temp/source.hkx",$clip[0].Bytes)
   Push-Location ..
   try {
-   python -m nativefinish.retime3006 "$temp/source.hkx" "$temp/$name" $id
+   $module=if ($id -in 3060,3080) {'nativefinish.sheath_clip'} else {'nativefinish.retime3006'}
+   python -m $module "$temp/source.hkx" "$temp/$name" $id
    if ($LASTEXITCODE) { throw "$id resampling failed" }
   } finally { Pop-Location }
   $changes[$name]="$temp/$name"
  }
  Build-EmmaV5 $src ani.dcx $changes
 } finally {
- foreach ($leaf in 'source.hkx','a000_003006.hkx','a000_003066.hkx') {
+ foreach ($leaf in 'source.hkx','skeleton.hkx','a000_003006.hkx','a000_003066.hkx','a000_003060.hkx','a000_003080.hkx') {
   Remove-Item -LiteralPath "$temp/$leaf" -ErrorAction SilentlyContinue
  }
  Remove-Item -LiteralPath $temp

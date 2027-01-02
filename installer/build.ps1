@@ -23,11 +23,13 @@ $donor=([SoulsFormats.BND4]::Read($common).Files | Where-Object Name -like '*\f0
 node petals.mjs
 if ($LASTEXITCODE) { throw 'Petal effect build failed' }
 $effect=[IO.File]::ReadAllBytes("$pwd/payload/f000300953.fxr.new")
-[IO.File]::WriteAllBytes("$pwd/payload/petals.base",[Petals]::Update($common,$effect,$false))
+[IO.File]::WriteAllBytes("$pwd/payload/petals.base",[Petals]::Update($common,$effect,$false,$null,$null,8))
 function Bundle($kind,$base,$source,$names) {
     $stock=[SoulsFormats.BND4]::Read((Resolve-Path $base).Path)
     $mod=[SoulsFormats.BND4]::Read((Resolve-Path $source).Path)
-    $stock.Write("$pwd/payload/$kind.base",[SoulsFormats.DCX+Type]::SekiroDFLT)
+    # Keep the verified original KRAK stream. Pack() writes merged files as DFLT.
+    if ($kind -eq 'ani') { Copy-Item -LiteralPath $base -Destination "payload/ani.base" -Force }
+    else { $stock.Write("$pwd/payload/$kind.base",[SoulsFormats.DCX+Type]::SekiroDFLT) }
     if ($kind -eq 'ai') {
         $stock=[SoulsFormats.BND4]::Read((Resolve-Path ../original.dcx).Path)
     }
@@ -62,7 +64,7 @@ foreach ($map in 'm11_01_00_00.luabnd.dcx','m11_02_00_00.luabnd.dcx') {
     $stock.Write("$pwd/payload/$map.base",[SoulsFormats.DCX+Type]::SekiroDFLT)
 }
 . "$PSScriptRoot/stock-animation.ps1"
-Bundle ani (Get-StockAnimation) ../nativefinish/ani.dcx @('c7400.tae','a000_003006.hkx','a000_003066.hkx','a000_003068.hkx','a000_003040.hkx','a000_003075.hkx')
+Bundle ani (Get-StockAnimation) ../nativefinish/ani.dcx @('c7400.tae','a000_003006.hkx','a000_003066.hkx','a000_003060.hkx','a000_003080.hkx','a000_003068.hkx','a000_003040.hkx','a000_003075.hkx')
 # The project-root behavior bundle is a retired experiment. Verify the unpacked stock graph.
 $beh=[SoulsFormats.BND4]::Read((Resolve-Path ../../../chr/c7400.behbnd.dcx).Path)
 $graph=@($beh.Files | Where-Object Name -like '*\Behaviors\c9997.hkx')
@@ -76,9 +78,38 @@ try {
     python installer/test-ichimonji.py installer/payload/c9997.hkx.new
     if ($LASTEXITCODE) { throw 'Ichimonji graph verification failed' }
 } finally { Pop-Location }
-$known=Get-ChildItem ../*/dinput8_Emma.dll,../route60/backup/dinput8_Emma.dll -File | Get-FileHash | Select-Object -ExpandProperty Hash | Sort-Object -Unique
+$known=Get-ChildItem ../*/dinput8_Emma.dll -File | Get-FileHash | Select-Object -ExpandProperty Hash | Sort-Object -Unique
+# Retain the historical route60 backup and pre-hold native DLL without requiring backup files.
+$known=@($known) + @('D7F6D8954F3AF9A1F6A89A6D3235B65ADE7D7C7B8894C322F8E04FE04FF35E1D','FACC84C2DEFB5426E2F835DC45570C154B726D6C146581FD6E62765F578867F5','1A5A5BE58BB9D8260BEDFE7AD641DDED37F1D0D29F5B9889CFCA99963DDE8D6E')
+$known=$known | Sort-Object -Unique
 [IO.File]::WriteAllText("$pwd/payload/known-dlls",($known -join "`n"),[Text.Encoding]::ASCII)
-$resources=Get-ChildItem payload/*.new,payload/*.old,payload/*.base | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" }
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /platform:x64 /target:winexe /codepage:65001 /r:System.Xml.Linq.dll "/out:$Output" "/reference:$Library" "/resource:$Library,SoulsFormats.dll" /resource:payload/managed.dll,combat /resource:../nativefinish/dinput8_Emma.dll,legacy "/resource:$engine,engine" "/resource:$engineRoot/modengine.ini,modengine.ini" /resource:payload/known-dlls,known-dlls @resources Setup.cs Instances.cs Petals.cs Cleanup.cs InstallerWindow.cs Loader.cs Transactions.cs Tae.cs StartupCache.cs
+# Explicit membership keeps stale experiments and backups out of the installer.
+$resources=@()
+function Add-CompressedResource([string]$Name,[string]$Path) {
+    $file="$PSScriptRoot/payload/$Name.deflate"
+    $inputFile=[IO.File]::OpenRead((Resolve-Path -LiteralPath $Path).Path)
+    try {
+        $outputFile=[IO.File]::Create($file)
+        try {
+            $encoder=[IO.Compression.DeflateStream]::new($outputFile,[IO.Compression.CompressionLevel]::SmallestSize)
+            try { $inputFile.CopyTo($encoder) } finally { $encoder.Dispose() }
+        } finally { $outputFile.Dispose() }
+    } finally { $inputFile.Dispose() }
+    "/resource:$file,$Name.deflate"
+}
+$resources+=Add-CompressedResource 'SoulsFormats.dll' $Library
+$resources+=Add-CompressedResource 'combat' 'payload/managed.dll'
+$resources+=Add-CompressedResource 'engine' $engine
+$resources+=Add-CompressedResource 'modengine.ini' "$engineRoot/modengine.ini"
+$resources+=Add-CompressedResource 'known-dlls' 'payload/known-dlls'
+foreach ($name in '740000_battle.lua.old','740000_logic.lua.old','740000_battle.lua.new','740000_logic.lua.new',
+    'c7400.tae.new','c9997.hkx.new','f000300953.fxr.new','a000_003006.hkx.new','a000_003040.hkx.new',
+    'a000_003066.hkx.new','a000_003060.hkx.new','a000_003080.hkx.new','a000_003068.hkx.new','a000_003075.hkx.new') {
+    $resources+=Add-CompressedResource $name "payload/$name"
+}
+foreach ($name in 'ai.base','ani.base','beh.base','m11_01_00_00.luabnd.dcx.base','m11_02_00_00.luabnd.dcx.base','petals.base') {
+    $resources+="/resource:$PSScriptRoot/payload/$name,$name"
+}
+& "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /platform:x64 /target:winexe /codepage:65001 /r:System.Xml.Linq.dll "/out:$Output" "/reference:$Library" @resources Setup.cs Payload.cs Instances.cs Petals.cs Cleanup.cs InstallerWindow.cs Loader.cs Transactions.cs Tae.cs StartupCache.cs
 if ($LASTEXITCODE) { throw 'Setup build failed' }
 Get-Item -LiteralPath $Output

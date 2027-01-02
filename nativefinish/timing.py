@@ -132,4 +132,15 @@ event, = t.read('Q', t.anim(3027)[1][0] + 24*index + 16)
 params = event + 16
 assert t.read('i5f', params) == (1, 5., 4., 9., 0., 1.5)
 t.s.pack_into('<2f', t.b, params + 8, .5, 12.)
+# Stretch only the anticipation. Flags and native hitboxes follow the clip.
+for action, at in [(3060,54),(3080,50)]:
+    before=list(t.events(action))
+    _,_,times,_,_,_,n,_=t.anim(action)[1]
+    for off in range(times,times+4*n,4):
+        value,=t.read('f',off)
+        if value>at/30+1e-5:
+            t.s.pack_into('<f',t.b,off,value+3)
+    for old,new in zip(before,t.events(action)):
+        assert new[2:4]==tuple(round(v+3,3) if v>at/30+.001 else v for v in old[2:4])
+    assert any(gate(r)==(0,23) and r[3]>at/30+3 for r in t.events(action))
 Path("nativefinish/updated.tae").write_bytes(t.b)

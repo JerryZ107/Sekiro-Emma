@@ -34,6 +34,8 @@ Assert-CombatEntry sfx/sfxbnd_commoneffects.ffxbnd.dcx f000300953.fxr installer/
 Assert-CombatEntry chr/c7400.behbnd.dcx c9997.hkx installer/payload/c9997.hkx.new
 Assert-CombatEntry chr/c7400.anibnd.dcx a000_003006.hkx installer/payload/a000_003006.hkx.new
 Assert-CombatEntry chr/c7400.anibnd.dcx a000_003066.hkx installer/payload/a000_003066.hkx.new
+Assert-CombatEntry chr/c7400.anibnd.dcx a000_003060.hkx installer/payload/a000_003060.hkx.new
+Assert-CombatEntry chr/c7400.anibnd.dcx a000_003080.hkx installer/payload/a000_003080.hkx.new
 if ($ExactTimeline) {
     Assert-CombatEntry chr/c7400.anibnd.dcx c7400.tae nativefinish/updated.tae
 }

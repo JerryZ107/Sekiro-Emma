@@ -1,6 +1,6 @@
 -- Only replace the original EndureAttack decisions. Preserve other branches.
 function Parry(ai, goal, rate, back)
-    if ai:GetNumber(740075)>0 then return false end
+    if ai:GetNumber(740075)>0 or ai:GetNumber(740096)==1 then return false end
     if ai:GetNumber(740037)==1 then return false end
     local dist = ai:GetDist(TARGET_ENE_0)
     ai:GetNumber(740000)
@@ -84,7 +84,21 @@ end
 
 function Interrupt(self,ai,goal)
     local function native(self,ai,goal) end
-    if ai:GetNumber(740075)>0 or ai:GetStringIndexedNumber("EmmaDeathBreath")==2 then return false end
+    if ai:GetNumber(740075)>0 then return false end
+    -- During a draw neither native item punishment nor pending breath may
+    -- take the action. Attack interrupts share the one-shot with Update.
+    if ai:GetNumber(740096)==1 then
+        if (ai:IsInterupt(INTERUPT_ParryTiming) or ai:IsInterupt(INTERUPT_Damaged) or ai:IsInterupt(INTERUPT_ShootImpact))
+           and ai:GetNumber(740088)==1 then
+            goal:ClearSubGoal()
+            ai:GetNumber(743019)
+            goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3019,TARGET_ENE_0,9999,0,0)
+            return true
+        end
+        if ai:IsInterupt(INTERUPT_UseItem) then ai:GetNumber(740097) end
+        return false
+    end
+    if ai:GetStringIndexedNumber("EmmaDeathBreath")==2 then return false end
     if ai:IsInterupt(INTERUPT_ActivateSpecialEffect) and Interupt_PC_Break(ai) then
         if ai:GetNumber(740070)==1 then
             goal:ClearSubGoal()
@@ -146,17 +160,14 @@ function Interrupt(self,ai,goal)
         -- Missing, expired or not-yet-initialized bridge data must not restart a draw.
         if stage==-1 or stage==0 then return false end
         if stage==3080 then
-            -- A fresh attack at the breath decision takes priority.
+            -- Old DLLs may still emit stage 3080. Only permit the quick cut.
             if ai:GetDist(TARGET_ENE_0)<=6 and ai:GetNumber(740087)==1 then
                 goal:ClearSubGoal()
                 ai:GetNumber(743019)
                 goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3019,TARGET_ENE_0,9999,0,0)
                 return true
             end
-            if ai:GetDist(TARGET_ENE_0)>2 and ai:GetNumber(740073)~=1 then
-                local chance=ai:GetSpRate(TARGET_SELF)<0.5 and 80 or 50
-                if ai:GetRandam_Int(1,100)<=chance then ai:GetNumber(740089) nextId=3040 end
-            end
+            return false
         elseif stage==-2 then return false
         elseif stage==3061 then
             local rank=ai:GetRandam_Int(1,ai:GetNumber(740040))
@@ -214,6 +225,12 @@ end
 
 function Activate(self,ai,goal)
     local function native(self,ai,goal) end
+    -- Hold ownership precedes all ordinary replans, including a queued walk.
+    if ai:GetNumber(740096)==1 then
+        goal:ClearSubGoal()
+        goal:AddSubGoal(GOAL_COMMON_Wait,0.1,TARGET_SELF,0,0,0)
+        return
+    end
     -- Act28 right walk (405003). Replan without approaching or rolling direction.
     if ai:GetStringIndexedNumber("EmmaDeathBreath")==2 then
         goal:AddSubGoal(GOAL_COMMON_SidewayMove,1.5,TARGET_ENE_0,1,40,true,true,-1)
@@ -243,6 +260,18 @@ end
 
 function Update(self,ai,goal)
     if ai:GetNumber(740075)>0 then return Update_Default_NoSubGoal(self,ai,goal) end
+    if ai:GetNumber(740096)==1 then
+        if ai:GetNumber(740087)==1 then
+            goal:ClearSubGoal()
+            ai:GetNumber(743019)
+            goal:AddSubGoal(GOAL_COMMON_ComboFinal,5,3019,TARGET_ENE_0,9999,0,0)
+        elseif ai:GetNumber(740114)==1 then
+            -- Discard queued follow-ups once. Let the current clip play.
+            goal:ClearSubGoal()
+            goal:AddSubGoal(GOAL_COMMON_Wait,3,TARGET_SELF,0,0,0)
+        end
+        return GOAL_RESULT_Continue
+    end
     -- Death (110060) can precede revival standby (110010).
     if ai:GetStringIndexedNumber("EmmaDeathBreath")==2 then
         if ai:HasSpecialEffectId(TARGET_ENE_0,110010) then

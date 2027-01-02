@@ -112,7 +112,7 @@ static void applyPulse(Ptr data,VitalDelta amount){
   if(sp>=0 && sp<=maxSp){
    int next=sp+std::clamp(amount.sp,-sp,maxSp-sp);
    if(next!=sp)*(int*)(data+0x148)=next;
-   if(next>sp)record("SP_HEAL,old=%d;new=%d;max=%d",sp,next,maxSp);
+   if(next>sp && (detailed || !isSheath(currentAnim)))record("SP_HEAL,old=%d;new=%d;max=%d",sp,next,maxSp);
    if(amount.hp<0 || amount.sp<0)
     record("REVIVE_COST,id=20160;hp=%d;newHp=%d;sp=%d;newSp=%d",hp,at<int>(data+0x130),sp,next);
   }
@@ -122,6 +122,13 @@ using Tick=void(*)(int,float,float,float,Ptr);
 static Tick tick0;
 static std::atomic<bool> tickSeen{false};
 static std::atomic<ULONGLONG> wolfWindup{};
+static void sampleMotion(Sheath& h){
+ __try{
+  Ptr w=at<Ptr>(base+0x3D7A1E0);
+  Ptr p=w?physicsOf(at<Ptr>(w+0x88)):0;
+  if(p)h.motion(at<float>(p+0x80),at<float>(p+0x88));
+ }__except(EXCEPTION_EXECUTE_HANDLER){}
+}
 static void tick(int id,float a,float b,float duration,Ptr chr){
  if(detailed && !tickSeen.exchange(true))record("TICK_FIRST,id=%d",id);
  Ptr data=0;int hp=-1,maximum=-1;
@@ -132,6 +139,11 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
  if(who==1 && b>a && emmaData.load()){
   auto now=GetTickCount64();
   if(detailed)vitals("frame",id);
+  if(now<sheathUntil.load()){
+   AcquireSRWLockExclusive(&chainLock);
+   if(!chain.switched)chain.hold.animation(id,a<.001f);
+   ReleaseSRWLockExclusive(&chainLock);
+  }
   if(a<.001f && id>=50300000 && id<50400000)wolfWindup=now;
   if(a<.001f && ((id>=50300000&&id<=50300111)||(id>=50301000&&id<=50302111)||
        (id>=50313000&&id<=50315100)))wolfStrike=now;
@@ -145,7 +157,8 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
    openingFrame=opener.frame(id,a,b,now);
    if(b>a && id<40000){
     if(id==3040){breathUntil=now+120;pendingBreath.frame(now);}
-    sheathUntil=isSheath(id)?now+80:0;
+    if(id<9000 || id>=10000)
+     sheathUntil=isSheath(id) && b<(id==3060?82.f:77.f)/30+(chain.hold.enabled?3.f:0.f)?now+150:0;
    }
    int spCap=(std::max)(0,at<int>(data+0x14c));
    updateBreathPosture(at<int>(data+0x148),spCap);
@@ -158,6 +171,19 @@ static void tick(int id,float a,float b,float duration,Ptr chr){
    if(chain.lastBlocked){chain.lastBlocked=false;forceBreath(5,now,false);}
    if(!openingFrame)amount=recovery.advance(id,a,b,now,maximum,spCap);
    amount.sp+=opener.advance(openingFrame,a,b,now,spCap);
+   auto& h=chain.hold;
+   if(h.enabled && isSheath(id) && b>a && !chain.switched && chain.opening){
+    int sp=at<int>(data+0x148);
+    if(!h.decided && b>=Sheath::point(id)-.00001f){
+     h.decide(id,sp,spCap,sheathRoll(10000));
+     if(h.slow)record("HOLD,source=%d;limit=3000",id);
+    }
+    int gain=h.advance(id,b,sp,spCap,amount.sp);
+    if(healReady.load())amount.sp+=gain;
+    if(h.slow)sampleMotion(h);
+   }else if(h.expected>=0 && amount.sp){
+    h.expected=std::clamp(h.expected+amount.sp,0,h.maximum);
+   }
    if(!openingFrame && healReady.load())recovery.pausePosture(id,a,b,(volatile LONG*)(data+0x148),spCap,amount.sp);
   }
   ReleaseSRWLockExclusive(&chainLock);
@@ -233,6 +259,26 @@ static float number(Ptr ai,int key){
   ReleaseSRWLockExclusive(&chainLock);
   return float(result);
  }
+ // New Lua explicitly opts in per action. Other installed instances share the DLL.
+ if(key==740114){
+  AcquireSRWLockExclusive(&chainLock);
+  auto& h=chain.hold;
+  bool claim=h.slow && !h.claimed && !chain.switched && GetTickCount64()<sheathUntil.load();
+  if(claim)h.claimed=true;
+  ReleaseSRWLockExclusive(&chainLock);
+  return claim?1.f:0.f;
+ }
+ if(key==740096 || key==740097){
+  AcquireSRWLockExclusive(&chainLock);
+  bool live=isSheath(chain.source) && GetTickCount64()<sheathUntil.load();
+  if(live){
+   chain.hold.enabled=true;
+   pendingBreath={};standoff={};
+   if(key==740097)chain.hold.activity(-2,chain.hold.expected,chain.hold.maximum);
+  }
+  ReleaseSRWLockExclusive(&chainLock);
+  return live?1.f:0.f;
+ }
  if(key==740087 || key==740088 || key==740089){
   AcquireSRWLockExclusive(&chainLock);
   bool draw=isSheath(chain.source);
@@ -241,7 +287,13 @@ static float number(Ptr ai,int key){
    // Consume the breath roll, but a fresh attack may preempt it until 3040 starts.
    if(draw)chain.stage=-1;
   }else if(draw && !pendingBreath.reason){
-   selected=chain.route(GetTickCount64(),wolfStrike.load(),key==740088,wolfWindup.load());
+   auto& h=chain.hold;
+   auto now=GetTickCount64();
+   auto strike=wolfStrike.load();
+   bool attack=key==740088 || (strike>=chain.opening && now-strike<=100);
+   selected=chain.route(now,strike,attack || h.reason!=0,wolfWindup.load());
+   if(selected && attack)h.reason=4;
+   if(selected && h.enabled)record("DRAW,reason=%d;ms=%d;source=%d",attack?4:h.reason,h.elapsed,chain.source);
    if(selected){
     chain.slashChosen=true;
     if(chain.stage==3080)chain.stage=-1;
